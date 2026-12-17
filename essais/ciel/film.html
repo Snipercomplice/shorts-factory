@@ -1,13 +1,13 @@
 <!doctype html>
-<!-- Le ciel qui se vide (carte blanche de h, 17/12/2026). Chaque étoile = un jour passé avec ses parents.
-     Rendu : node tools/rendu_html.mjs essais/ciel/film.html sortie.mp4 [--to 8]
-     Chiffres : essais/ciel/sources.md (5 913 jours avant 18 ans, 350 après). -->
+<!-- Le ciel qui se vide (carte blanche de h, 17/12/2026, ép. 154). Chaque étoile = un jour passé avec ses parents.
+     Rendu : node tools/rendu_html.mjs essais/ciel/film.html muet.mp4 --timeline tl.json
+     Chiffres : essais/ciel/sources.md (5 913 jours avant 18 ans, 350 après). Minutage : voix.js (voix/montage.py). -->
 <html><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="voix.js"></script>   <!-- écrit par voix/montage.py ; sans lui le minutage est estimé -->
 <script>
 "use strict";
 const W = 1080, H = 1920, CX = 540;
 const cv = document.getElementById("c"), X = cv.getContext("2d");
-window.DUR = 28;
 
 // ---------- outils ----------
 function graine(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -18,28 +18,35 @@ const sm = (u) => { u = cl(u); return u * u * (3 - 2 * u); };
 const rampe = (t, a, b) => sm((t - a) / (b - a));
 const gauss = () => { let s = 0; for (let i = 0; i < 4; i++) s += R(); return (s - 2) / 0.58; };
 function toile(w, h) { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; }
+function cles(t, K) { if (t <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (t <= K[i][0]) return li(K[i - 1][1], K[i][1], sm((t - K[i - 1][0]) / (K[i][0] - K[i - 1][0]))); return K[K.length - 1][1]; }
 
-// ---------- temps du film ----------
-const T_DEPART = 9.6;      // « Then one day you move out. » : la pluie s'arrête
-const T_SEULE = 21.5;      // la dernière étoile se détache
+// ---------- temps du film, pris sur la voix ----------
+const MOTS = (typeof VOIX !== "undefined") ? VOIX.mots : null;
+const mot = (w, n = 0) => { const l = MOTS.filter((m) => m[2] === w); return l[Math.min(n, l.length - 1)]; };
+const T_DEPART = MOTS ? mot("out.")[1] + 0.05 : 9.6;        // « Then you move out. » : la chambre s'éteint
+const T_RESTE = MOTS ? mot("this")[0] : 17;                   // « this is all that's left »
+const T_SEULE = MOTS ? mot("One")[0] - 0.3 : 21.5;            // la dernière étoile se détache sur « One of them could be tonight. »
+const D_SEULE = 4.7;
+const T_PROCHE = MOTS ? mot("You're")[0] - 0.3 : 19;         // « You're a lot closer… » : la caméra revient vers la maison
+window.DUR = MOTS ? VOIX.dur : 28;
 const JOURS_ENFANCE = 5913, JOURS_RESTE = 350;
 
-// ---------- caméra : l'horizon reste à hy, on recule autour de la maison ----------
+// ---------- caméra : l'horizon reste à hy ; on recule quand on part, on revient jusqu'au cadre du début (la boucle) ----------
 function camera(t) {
-  const z = li(li(1.42, 1.16, rampe(t, -1, T_DEPART)), 0.70, rampe(t, T_DEPART - 0.4, T_DEPART + 5.5)) - 0.02 * rampe(t, 15, 28);
-  const hy = li(1215, 1330, rampe(t, T_DEPART - 0.4, T_DEPART + 5.5));
+  const z = cles(t, [[-1, 1.42], [T_DEPART - 0.3, 1.15], [T_DEPART + 6.0, 0.72], [T_PROCHE, 0.71], [window.DUR - 0.5, 1.40]]);
+  const hy = cles(t, [[-1, 1215], [T_DEPART - 0.3, 1215], [T_DEPART + 6.0, 1330], [T_PROCHE, 1330], [window.DUR - 0.5, 1217]]);
   return { z, hy };
 }
 
 // ---------- le ciel : une bande de Voie lactée qui passe au-dessus de la maison ----------
 const CIEL = { x0: -800, x1: 800, y0: -1960, y1: -6 };
-const BANDE = { ax: -620, ay: -60, bx: 520, by: -1960 };           // axe de la bande
+const BANDE = { ax: -620, ay: -60, bx: 520, by: -1960 };
 function distBande(x, y) { const dx = BANDE.bx - BANDE.ax, dy = BANDE.by - BANDE.ay, L = Math.hypot(dx, dy); return ((x - BANDE.ax) * dy - (y - BANDE.ay) * dx) / L; }
 function densite(x, y) { const d = distBande(x, y); return 0.16 + 0.84 * Math.exp(-d * d / (2 * 190 * 190)); }
 
 const CIBLE = { x: 0, y: -127 };                                  // la fenêtre de la chambre, sous le pignon
 const TEINTES = [[196, 214, 255], [232, 238, 255], [255, 246, 226], [255, 214, 170]];
-const etoiles = [];
+const etoiles = [], VISITES = [];
 (function semer() {
   const N = JOURS_ENFANCE + JOURS_RESTE;
   while (etoiles.length < N) {
@@ -47,33 +54,44 @@ const etoiles = [];
     if (R() > densite(x, y)) continue;
     if (Math.abs(x) < 120 && y > -200) continue;                    // pas derrière la maison
     const m = Math.pow(R(), 3.2);                                   // éclat : beaucoup de faibles, peu de fortes
-    etoiles.push({ x, y, m, c: R() < 0.34 ? 0 : R() < 0.6 ? 1 : R() < 0.85 ? 2 : 3, ph: R() * 6.283, w: 1.2 + R() * 2.6, td: 1e9, du: 0, k1: 0, k2: 0 });
+    etoiles.push({ x, y, m, c: R() < 0.34 ? 0 : R() < 0.6 ? 1 : R() < 0.85 ? 2 : 3, ph: R() * 6.283, w: 1.2 + R() * 2.6, td: 1e9, du: 0, k1: 0, k2: 0, gr: 0 });
   }
   // celles qui restent : plutôt visibles, éparpillées
   const ordre = etoiles.map((e, i) => i).sort(() => R() - 0.5);
-  const reste = new Set(); let i = 0;
-  while (reste.size < JOURS_RESTE) { const e = etoiles[ordre[i++ % N]]; if (e.m > 0.08 || R() < 0.25) reste.add(e); }
-  reste.forEach((e) => { e.reste = true; e.m = Math.max(e.m, 0.22 + 0.5 * R() * R()); });
-  // l'horaire de la pluie : déjà en vol à 0 s, dense de 1,5 à 8,5 s, les dernières au compte-gouttes
-  const T0 = -4.6, T1 = T_DEPART - 1.2;
-  const debit = (t) => t < 1.2 ? li(0.55, 1, cl((t - T0) / (1.2 - T0))) : t < 6.6 ? 1 : li(1, 0.04, Math.pow(cl((t - 6.6) / (T1 - 6.6)), 0.7));
+  const reste = []; let i = 0;
+  while (reste.length < JOURS_RESTE) { const e = etoiles[ordre[i++ % N]]; if (!e.reste && (e.m > 0.08 || R() < 0.25)) { e.reste = true; reste.push(e); } }
+  reste.forEach((e) => { e.m = Math.min(0.6, Math.max(e.m, 0.16 + 0.42 * R() * R())); });
+  // l'horaire de la pluie : déjà en vol à 0 s, dense, puis les dernières au compte-gouttes avant le départ
+  // (l'horaire est celui des ARRIVÉES dans la maison : les derniers jours tombent un à un avant que la chambre s'éteigne)
+  const T0 = -2.2, T1 = T_DEPART - 0.15, TP = T_DEPART - 3.6;
+  const debit = (t) => t < 2.2 ? li(0.6, 1, cl((t - T0) / (2.2 - T0))) : t < TP ? 1 : li(1, 0.015, Math.pow(cl((t - TP) / (T1 - TP)), 0.55));
   const pas = 0.01, cum = []; let s = 0;
   for (let t = T0; t < T1; t += pas) { s += debit(t); cum.push(s); }
   const quand = (u) => { const v = u * s; let a = 0, b = cum.length - 1; while (a < b) { const m = (a + b) >> 1; if (cum[m] < v) a = m + 1; else b = m; } return T0 + a * pas; };
-  const partent = etoiles.filter((e) => !e.reste).sort(() => R() - 0.5);
+  // les plus lointaines d'abord (elles entrent dans l'image par le haut), celles qu'on voit au-dessus de la maison en dernier :
+  // le ciel « a l'air plein » jusqu'à ce que la voix le dise, puis il se vide sous nos yeux
+  const partent = etoiles.filter((e) => !e.reste); partent.forEach((e) => { e.rang = R() * 0.8 - Math.hypot(e.x - CIBLE.x, (e.y - CIBLE.y) * 0.8) / 1500; }); partent.sort((a, b) => a.rang - b.rang);
   partent.forEach((e, k) => {
     const d = Math.hypot(e.x - CIBLE.x, e.y - CIBLE.y);
-    e.du = 1.5 + d / 800 + R() * 0.8;                               // durée de la chute
-    e.td = Math.min(quand((k + R()) / partent.length), T_DEPART + 0.45 - e.du);
-    e.k1 = 0.22 * R() * R(); e.k2 = 0.04 + 0.34 * R();             // point de contrôle : d'abord vers l'axe, puis tout droit
+    e.du = 1.5 + d / 800 + R() * 0.8;
+    e.td = quand((k + R()) / partent.length) - e.du;
+    e.k1 = 0.22 * R() * R(); e.k2 = 0.04 + 0.34 * R();             // d'abord vers l'axe, puis tout droit
   });
-  // la dernière : une de celles qui restent, haute, à gauche
-  let seule = null; reste.forEach((e) => { if (e.x < -90 && e.x > -330 && e.y < -640 && e.y > -1100 && (!seule || e.m > seule.m)) seule = e; });
-  seule.m = 0.95; seule.c = 2; seule.seule = true; seule.td = T_SEULE; seule.du = 4.6; seule.k1 = 0.5; seule.k2 = 0.5;
+  // après le départ : les visites, une étoile de loin en loin
+  const NV = 6, t0 = T_DEPART + 2.5, t1 = T_SEULE - 3.9;
+  const cand = reste.filter((e) => Math.abs(e.x) < 560 && Math.abs(e.x) > 80 && e.y < -330 && e.y > -1500);
+  for (let k = 0; k < NV; k++) {
+    const cote = k % 2 ? 1 : -1, bas = -420 - 150 * ((k * 3) % NV);
+    let e = null, best = 1e9; cand.forEach((c) => { if (c.gr || c.x * cote < 0) return; const d = Math.abs(c.y - bas) + Math.abs(Math.abs(c.x) - 300) * 0.5; if (d < best) { best = d; e = c; } });
+    e.gr = 0.75; e.m = 0.6; e.c = 2; e.du = 3.0; e.td = li(t0, t1, k / (NV - 1)) + (R() - 0.5) * 0.3; e.k1 = 0.35; e.k2 = 0.45; VISITES.push(e);
+  }
+  // la dernière : haute, à gauche
+  let seule = null; reste.forEach((e) => { if (!e.gr && e.x < -90 && e.x > -330 && e.y < -700 && e.y > -1150 && (!seule || e.m > seule.m)) seule = e; });
+  seule.m = 0.95; seule.c = 2; seule.gr = 1; seule.td = T_SEULE; seule.du = D_SEULE; seule.k1 = 0.5; seule.k2 = 0.5;
   window.SEULE = seule;
 })();
 const tombent = etoiles.filter((e) => e.td < 1e8).sort((a, b) => a.td - b.td);
-const arrivees = tombent.map((e) => e.td + e.du).sort((a, b) => a - b);
+const arrivees = tombent.filter((e) => !e.gr).map((e) => e.td + e.du).sort((a, b) => a - b);
 function arrive(t) { let a = 0, b = arrivees.length; while (a < b) { const m = (a + b) >> 1; if (arrivees[m] <= t) a = m + 1; else b = m; } return a; }
 
 // ---------- sprites ----------
@@ -98,16 +116,13 @@ const VOIE = (function () {
     tache(x, y, 70 + R() * 190, col, 0.035 + 0.075 * k * R());
   }
   for (let i = 0; i < 90; i++) { const u = R(), d = gauss() * 55, x = BANDE.ax + dx * u + nx * d, y = BANDE.ay + dy * u + ny * d; tache(x, y, 40 + R() * 80, "255,236,214", 0.05 + 0.06 * R()); }
-  // poussières sombres au cœur de la bande
-  g.globalCompositeOperation = "destination-out";
+  g.globalCompositeOperation = "destination-out";                    // poussières sombres au cœur de la bande
   for (let i = 0; i < 110; i++) { const u = R(), d = gauss() * 34 + 18, x = BANDE.ax + dx * u + nx * d, y = BANDE.ay + dy * u + ny * d; tache(x, y, 26 + R() * 70, "0,0,0", 0.10 + 0.22 * R()); }
-  // grain d'étoiles trop faibles pour être comptées
-  g.globalCompositeOperation = "lighter";
+  g.globalCompositeOperation = "lighter";                            // grain d'étoiles trop faibles pour être comptées
   for (let i = 0; i < 26000; i++) { const x = li(CIEL.x0, CIEL.x1, R()), y = li(CIEL.y0, CIEL.y1, R()); if (R() > densite(x, y) * 1.1) continue; g.fillStyle = `rgba(215,225,255,${0.10 + 0.30 * R() * R()})`; g.fillRect((x - CIEL.x0) / e, (y - CIEL.y0) / e, 0.6, 0.6); }
   return c;
 })();
 
-// grain de pellicule
 const GRAIN = (function () { const c = toile(360, 360), g = c.getContext("2d"), d = g.createImageData(360, 360); for (let i = 0; i < d.data.length; i += 4) { const v = 128 + (R() - 0.5) * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); return c; })();
 
 // ---------- paysage (unités du monde, sol à y = 0, maison en x = 0) ----------
@@ -115,23 +130,24 @@ const collines = (function () {
   const f = (amp, per, ph, base) => { const p = []; for (let x = -1700; x <= 1700; x += 20) p.push([x, -(base + amp * (0.5 + 0.5 * Math.sin(x / per + ph)) + amp * 0.35 * Math.sin(x / (per * 0.37) + ph * 2.1))]); return p; };
   return [f(120, 420, 0.6, 46), f(64, 260, 2.4, 20)];
 })();
+const monts = (function () { const p = []; let y = 0; for (let x = -1700; x <= 1700; x += 14) { const base = 118 + 62 * Math.sin(x / 610 + 2.6) + 40 * Math.sin(x / 230 + 0.4) + 20 * Math.sin(x / 83 + 2.2) + 12 * Math.sin(x / 31 + 1.3); y = y * 0.6 + (R() - 0.5) * 9; p.push([x, -(base + y)]); } return p; })();
 const sapins = (function () {
   const l = [];
-  for (let i = 0; i < 150; i++) { const x = li(-1650, 1650, R()); if (Math.abs(x) < 215) continue; l.push({ x, h: 46 + R() * 74 + (Math.abs(x) < 380 ? 0 : 20 * R()), w: 0.26 + 0.1 * R() }); }
+  for (let i = 0; i < 150; i++) { const x = li(-1650, 1650, R()); if (Math.abs(x) < 300) continue; l.push({ x, h: 46 + R() * 74 + (Math.abs(x) < 420 ? 0 : 20 * R()), w: 0.26 + 0.1 * R() }); }
   return l.sort((a, b) => a.h - b.h);
 })();
 function sapin(g, x, h, w) { g.beginPath(); g.moveTo(x, -h); const n = 5; for (let i = 1; i <= n; i++) { const y = -h + h * i / n, e = h * w * (i / n); g.lineTo(x + e, y); g.lineTo(x + e * 0.45, y); } for (let i = n; i >= 1; i--) { const y = -h + h * i / n, e = h * w * (i / n); g.lineTo(x - e * 0.45, y); g.lineTo(x - e, y); } g.closePath(); g.fill(); }
 
-// le grand arbre et sa balançoire
-const FEUILLES = [];
+// l'arbre grandit pendant l'enfance ; la balançoire arrive quand il est assez fort
+const AX = 190, FEUILLES = [];
 const ARBRE = (function () {
   const b = []; const pousse = (x, y, a, l, e, n) => { const x2 = x + Math.cos(a) * l, y2 = y + Math.sin(a) * l; b.push([x, y, x2, y2, e]); if (n <= 3) FEUILLES.push([x2 + (R() - 0.5) * 8, y2 + (R() - 0.5) * 8, 5 + R() * 8 + n * 1.5]); if (n > 0) { const k = n > 3 ? 2 : 2 + (R() < 0.5 ? 1 : 0); for (let i = 0; i < k; i++) pousse(x2, y2, a + (i - (k - 1) / 2) * 0.62 + (R() - 0.5) * 0.3, l * (0.66 + 0.14 * R()), e * 0.66, n - 1); } };
-  pousse(186, 0, -Math.PI / 2 - 0.05, 58, 10, 6); return b;
+  pousse(AX, 0, -Math.PI / 2 - 0.05, 58, 10, 6); return b;
 })();
+const grandi = (t) => li(0.34, 1, rampe(t, -3, T_DEPART - 1.5));
 
 function maison(g, t, lumiere) {
   const NUIT = "#070c16", TOIT = "#04070d";
-  // corps, pignon face à nous
   g.fillStyle = NUIT; g.fillRect(-76, -92, 152, 92);
   g.beginPath(); g.moveTo(-76, -92); g.lineTo(0, -172); g.lineTo(76, -92); g.closePath(); g.fill();
   g.fillStyle = TOIT; g.beginPath(); g.moveTo(-90, -86); g.lineTo(0, -181); g.lineTo(90, -86); g.lineTo(80, -84); g.lineTo(0, -168); g.lineTo(-80, -84); g.closePath(); g.fill();
@@ -143,8 +159,8 @@ function maison(g, t, lumiere) {
       const gr = g.createRadialGradient(x, y, 2, x, y, 120 + 90 * a); gr.addColorStop(0, `rgba(255,190,110,${0.50 * a})`); gr.addColorStop(0.25, `rgba(255,170,90,${0.16 * a})`); gr.addColorStop(1, "rgba(255,160,80,0)");
       g.save(); g.globalCompositeOperation = "lighter"; g.fillStyle = gr; g.fillRect(x - 220, y - 220, 440, 440); g.restore();
     }
-    g.fillStyle = a > 0.01 ? col : "#0b1120"; g.globalAlpha = a > 0.01 ? li(0.35, 1, a) : 1; g.fillRect(x - w / 2, y - h / 2, w, h); g.globalAlpha = 1;
-    if (a <= 0.01) { g.fillStyle = "rgba(120,150,210,0.10)"; g.fillRect(x - w / 2, y - h / 2, w, h); }
+    g.fillStyle = "#0b1120"; g.fillRect(x - w / 2, y - h / 2, w, h); g.fillStyle = "rgba(120,150,210,0.10)"; g.fillRect(x - w / 2, y - h / 2, w, h);
+    if (a > 0.01) { g.fillStyle = col; g.globalAlpha = cl(li(0.25, 1, a)); g.fillRect(x - w / 2, y - h / 2, w, h); g.globalAlpha = 1; }
     g.fillStyle = NUIT; g.fillRect(x - 1.1, y - h / 2, 2.2, h); g.fillRect(x - w / 2, y - 1.1, w, 2.2);
   };
   fen(-36, -46, 34, 36, lumiere.bas, "#ffd591");       // la pièce des parents, en bas
@@ -152,22 +168,40 @@ function maison(g, t, lumiere) {
 }
 
 function paysage(g, t, lumiere) {
-  // collines
+  g.fillStyle = "#0c1e33"; g.beginPath(); g.moveTo(-1700, 4); monts.forEach((p) => g.lineTo(p[0], p[1])); g.lineTo(1700, 4); g.fill();
+  g.strokeStyle = "rgba(150,190,225,0.10)"; g.lineWidth = 1.2; g.lineJoin = "round"; g.beginPath(); monts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke();
   g.fillStyle = "#0b1a2c"; g.beginPath(); g.moveTo(-1700, 4); collines[0].forEach((p) => g.lineTo(p[0], p[1])); g.lineTo(1700, 4); g.fill();
   g.fillStyle = "#07111e"; g.beginPath(); g.moveTo(-1700, 4); collines[1].forEach((p) => g.lineTo(p[0], p[1])); g.lineTo(1700, 4); g.fill();
   g.fillStyle = "#040a13"; sapins.forEach((s) => sapin(g, s.x, s.h, s.w));
-  // la butte de la maison
-  g.fillStyle = "#040911"; g.beginPath(); g.moveTo(-330, 4); g.bezierCurveTo(-180, -16, 180, -16, 330, 4); g.fill();
+  g.fillStyle = "#040911"; g.beginPath(); g.moveTo(-330, 4); g.bezierCurveTo(-180, -16, 180, -16, 330, 4); g.fill();      // la butte
   // l'arbre
+  const k = grandi(t);
+  g.save(); g.translate(AX, 0); g.scale(k, k); g.translate(-AX, 0);
   g.strokeStyle = "#03070d"; g.lineCap = "round";
   ARBRE.forEach((b) => { g.lineWidth = b[4]; g.beginPath(); g.moveTo(b[0], b[1]); g.lineTo(b[2], b[3]); g.stroke(); });
   g.fillStyle = "#03070d"; FEUILLES.forEach((f) => { g.beginPath(); g.arc(f[0], f[1], f[2], 0, 6.283); g.fill(); });
-  // la balançoire, qui bouge à peine
-  const a = 0.05 * Math.sin(t * 1.1) * (1 - 0.6 * rampe(t, T_DEPART, T_DEPART + 6)), bx = 246, by = -112, l = 80;
-  g.strokeStyle = "#02050a"; g.lineWidth = 1.6;
-  [-9, 9].forEach((d) => { g.beginPath(); g.moveTo(bx + d, by); g.lineTo(bx + d + Math.sin(a) * l, by + Math.cos(a) * l); g.stroke(); });
-  g.fillStyle = "#02050a"; g.fillRect(bx - 12 + Math.sin(a) * l, by + Math.cos(a) * l - 1, 24, 4);
+  g.restore();
+  // la balançoire : elle bouge tant qu'on est là, puis s'arrête
+  const pres = rampe(k, 0.6, 0.72);
+  if (pres > 0) {
+    const bx = AX + 60 * k, by = -112 * k, l = Math.max(10, -by - 30), a = 0.16 * Math.sin(t * 2.1) * (1 - rampe(t, T_DEPART - 2.5, T_DEPART + 3)) + 0.012 * Math.sin(t * 0.9);
+    g.globalAlpha = pres; g.strokeStyle = "#02050a"; g.lineWidth = 1.6;
+    [-9, 9].forEach((d) => { g.beginPath(); g.moveTo(bx + d, by); g.lineTo(bx + d + Math.sin(a) * l, by + Math.cos(a) * l); g.stroke(); });
+    g.fillStyle = "#02050a"; g.fillRect(bx - 12 + Math.sin(a) * l, by + Math.cos(a) * l - 1, 24, 4); g.globalAlpha = 1;
+  }
   maison(g, t, lumiere);
+  // la fumée de la cheminée : quelqu'un est là
+  for (let i = 0; i < 9; i++) {
+    const u = ((t * 0.11 + i / 9) % 1 + 1) % 1, x = 48 + 46 * u * u + 7 * Math.sin(u * 9 + i), y = -172 - 150 * u, r = 5 + 30 * u;
+    const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(150,172,205,${0.20 * (1 - u) * cl(u * 8)})`); gr.addColorStop(1, "rgba(150,172,205,0)"); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r);
+  }
+  // celui qui part : une petite lumière qui longe la rive et se perd dans les sapins
+  const up = (t - T_DEPART - 0.5) / 8.5;
+  if (up > 0 && up < 1) {
+    const x = li(36, 345, up), y = -9 + 1.2 * Math.sin(t * 7.5), a = cl(up * 10) * cl((1 - up) * 4);
+    g.save(); g.globalCompositeOperation = "lighter"; g.globalAlpha = a;
+    const gr = g.createRadialGradient(x, y, 0, x, y, 20); gr.addColorStop(0, "rgba(255,225,170,1)"); gr.addColorStop(0.12, "rgba(255,196,120,0.5)"); gr.addColorStop(0.4, "rgba(255,186,110,0.08)"); gr.addColorStop(1, "rgba(255,180,100,0)"); g.fillStyle = gr; g.fillRect(x - 20, y - 20, 40, 40); g.restore();
+  }
 }
 
 // ---------- la chute d'une étoile ----------
@@ -176,31 +210,40 @@ function trajet(e, u, o) {
   const v = 1 - u; o.x = v * v * e.x + 2 * v * u * c1x + u * u * CIBLE.x; o.y = v * v * e.y + 2 * v * u * c1y + u * u * CIBLE.y; return o;
 }
 const P = { x: 0, y: 0 }, Q = { x: 0, y: 0 };
+const arriveeVisite = (e) => e.td + e.du - 0.12;
+
+// la chambre : allumée pendant l'enfance, éteinte au départ, rallumée un instant à chaque visite, puis pour de bon
+function lumieres(t, f) {
+  let h = (0.62 + 0.38 * cl(f * 1.6)) * (1 - rampe(t, T_DEPART, T_DEPART + 0.09));
+  VISITES.forEach((e) => { const a = arriveeVisite(e); h += rampe(t, a, a + 0.18) * (1 - rampe(t, a + 0.75, a + 1.7)) * 0.85; });
+  h += rampe(t, T_SEULE + D_SEULE - 0.12, T_SEULE + D_SEULE + 0.5);
+  return { haut: cl(h), bas: 0.72 + 0.03 * Math.sin(t * 2.3) };
+}
 
 // ---------- le haut de l'image (tout ce qui est au-dessus de l'eau), rendu à part pour être reflété ----------
 const HAUT = toile(W, 1400), GH = HAUT.getContext("2d");
 function haut(t, cam) {
   const g = GH, z = cam.z, hy = cam.hy;
-  const nArr = arrive(t), part = nArr / JOURS_ENFANCE;                    // part de l'enfance déjà tombée dans la maison
-  let vides = 0; { let a = 0, b = tombent.length; while (a < b) { const m = (a + b) >> 1; if (tombent[m].td <= t) a = m + 1; else b = m; } vides = a / tombent.length; }
+  let vides; { let a = 0, b = tombent.length; while (a < b) { const m = (a + b) >> 1; if (tombent[m].td <= t) a = m + 1; else b = m; } vides = cl(a / JOURS_ENFANCE); }
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "source-over"; g.globalAlpha = 1;
-  // fond du ciel
   const gr = g.createLinearGradient(0, 0, 0, hy);
   gr.addColorStop(0, "#02040c"); gr.addColorStop(0.45, "#061126"); gr.addColorStop(0.8, "#0d2440"); gr.addColorStop(1, "#1a3c58");
   g.fillStyle = gr; g.fillRect(0, 0, W, hy + 4);
+  g.fillStyle = `rgba(1,2,7,${0.20 * vides})`; g.fillRect(0, 0, W, hy + 4);                 // le ciel s'assombrit en se vidant
   // Voie lactée, qui pâlit à mesure que le ciel se vide
-  g.save(); g.globalCompositeOperation = "lighter"; g.globalAlpha = 0.95 * Math.pow(1 - vides, 1.25) + 0.035;
+  g.save(); g.globalCompositeOperation = "lighter"; g.globalAlpha = 0.95 * Math.pow(1 - vides, 1.25) + 0.025;
   g.imageSmoothingQuality = "high"; g.drawImage(VOIE, CX + CIEL.x0 * z, hy + CIEL.y0 * z, (CIEL.x1 - CIEL.x0) * z, (CIEL.y1 - CIEL.y0) * z); g.restore();
 
   // les étoiles encore en place
   g.globalCompositeOperation = "lighter";
-  const ze = Math.pow(z, 0.45);
+  const ze = Math.pow(z, 0.45), souffle = 1 + 0.6 * rampe(t, T_RESTE - 0.2, T_RESTE + 0.5) * (1 - rampe(t, T_RESTE + 1.2, T_RESTE + 2.6));
   for (let i = 0; i < etoiles.length; i++) {
     const e = etoiles[i]; if (t >= e.td) continue;
     const sx = CX + e.x * z, sy = hy + e.y * z; if (sx < -20 || sx > W + 20 || sy < -20) continue;
     const sc = 0.72 + 0.28 * Math.sin(t * e.w + e.ph);
     let a = (0.34 + 0.66 * e.m) * sc * cl((hy - sy) / 60 + 0.25), r = (2.2 + 15 * e.m) * ze;
-    const av = e.td - t; if (av < 0.35) { const k = 1 - av / 0.35; a = Math.min(1, a * (1 + 1.6 * k)); r *= 1 + 0.9 * k; }   // elle s'allume avant de se détacher
+    if (e.reste) { a = Math.min(1, a * souffle); r *= 0.5 + 0.5 * souffle; }
+    const av = e.td - t, pre = e.gr ? 0.9 : 0.35; if (av < pre) { const k = 1 - av / pre; a = Math.min(1, a * (1 + 1.6 * k)); r *= 1 + (e.gr ? 1.6 * e.gr : 0.9) * k; }   // elle s'allume avant de se détacher
     g.globalAlpha = a; g.drawImage(HALOS[e.c], sx - r, sy - r, 2 * r, 2 * r);
     if (e.m > 0.86) { g.globalAlpha = a * 0.32; const b = r * 1.5; g.fillStyle = `rgb(${TEINTES[e.c]})`; g.fillRect(sx - b, sy - 0.6, 2 * b, 1.2); g.fillRect(sx - 0.6, sy - b, 1.2, 2 * b); }
   }
@@ -211,48 +254,39 @@ function haut(t, cam) {
   for (let i = 0; i < tombent.length; i++) {
     const e = tombent[i]; if (e.td > t) break;
     const u0 = (t - e.td) / e.du; if (u0 >= 1) continue;
-    const lente = e.seule;
-    const u = lente ? sm(u0) : Math.pow(u0, 2.3);
-    const lon = lente ? 0.035 : (0.012 + 0.15 * u0 * u0) * (0.7 + 0.5 * e.m);
+    const G = e.gr, u = G ? li(sm(u0), u0 * u0, 0.45) : Math.pow(u0, 2.3);
+    const lon = G ? 0.05 + 0.05 * u0 : (0.012 + 0.15 * u0 * u0) * (0.7 + 0.5 * e.m);
     trajet(e, u, P);
     const c = TEINTES[e.c], k = Math.pow(u, 1.3), cr = li(c[0], 255, k) | 0, cg = li(c[1], 206, k) | 0, cb = li(c[2], 138, k) | 0;
-    const al = (lente ? 1 : 0.42 + 0.58 * e.m) * cl(u0 * 9) * cl((1 - u0) * 14);
+    const al = (G ? 1 : 0.42 + 0.58 * e.m) * cl(u0 * 9) * cl((1 - u0) * 14);
     let px = CX + P.x * z, py = hy + P.y * z;
-    const hx = px, hyy = py, N = lente ? 9 : 5;
+    const hx = px, hyy = py, N = G ? 10 : 5;
     for (let s = 1; s <= N; s++) {
       trajet(e, Math.max(0, u - lon * s / N), Q); const qx = CX + Q.x * z, qy = hy + Q.y * z;
-      g.globalAlpha = al * Math.pow(1 - (s - 0.5) / N, 1.6); g.strokeStyle = `rgb(${cr},${cg},${cb})`; g.lineWidth = (lente ? 3.4 : 1.0 + 1.9 * e.m) * ze * (1 - 0.55 * s / N);
+      g.globalAlpha = al * Math.pow(1 - (s - 0.5) / N, 1.6); g.strokeStyle = `rgb(${cr},${cg},${cb})`; g.lineWidth = (G ? 3.6 * G : 1.0 + 1.9 * e.m) * ze * (1 - 0.55 * s / N);
       g.beginPath(); g.moveTo(px, py); g.lineTo(qx, qy); g.stroke(); px = qx; py = qy;
     }
-    const r = (lente ? 26 : 4 + 9 * e.m) * ze; g.globalAlpha = al; g.drawImage(u > 0.45 ? HALO_OR : HALOS[e.c], hx - r, hyy - r, 2 * r, 2 * r);
-    if (u0 > 0.7) flux++;
+    const r = (G ? 30 * G : 4 + 9 * e.m) * ze; g.globalAlpha = al; g.drawImage(G || u > 0.45 ? HALO_OR : HALOS[e.c], hx - r, hyy - r, 2 * r, 2 * r);
+    if (!G && u0 > 0.7) flux++;
   }
-  FLUX = li(FLUX_PREC(t), flux, 1);
 
-  // lueur là où tous les jours se rejoignent, au-dessus du toit
-  const f = cl(flux / 520);
-  if (f > 0.01) {
-    const x = CX + CIBLE.x * z, y = hy + (CIBLE.y - 20) * z, r = (170 + 90 * f) * z;
-    const gl = g.createRadialGradient(x, y, 0, x, y, r); gl.addColorStop(0, `rgba(255,214,150,${0.42 * f})`); gl.addColorStop(0.3, `rgba(255,190,120,${0.15 * f})`); gl.addColorStop(1, "rgba(255,180,110,0)");
+  // lueur là où tous les jours se rejoignent, au-dessus du toit ; un éclat à chaque visite
+  const f = cl(flux / 400);
+  let ecl = 0; VISITES.concat([SEULE]).forEach((e) => { const a = e.td + e.du - 0.12; ecl = Math.max(ecl, rampe(t, a - 0.1, a + 0.05) * (1 - rampe(t, a + 0.1, a + (e.gr === 1 ? 2.2 : 0.9))) * (e.gr === 1 ? 0.9 : 0.5)); });
+  const fl = Math.max(f, ecl);
+  if (fl > 0.01) {
+    const x = CX + CIBLE.x * z, y = hy + (CIBLE.y - 20) * z, r = (170 + 90 * fl) * z;
+    const gl = g.createRadialGradient(x, y, 0, x, y, r); gl.addColorStop(0, `rgba(255,214,150,${0.42 * fl})`); gl.addColorStop(0.3, `rgba(255,190,120,${0.15 * fl})`); gl.addColorStop(1, "rgba(255,180,110,0)");
     g.globalAlpha = 1; g.fillStyle = gl; g.save(); g.translate(x, y); g.scale(0.7, 1.9); g.translate(-x, -y); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore();
   }
 
   // brume claire sur l'horizon
   g.globalCompositeOperation = "source-over"; g.globalAlpha = 1;
-  const br = g.createLinearGradient(0, hy - 150 * z, 0, hy); br.addColorStop(0, "rgba(40,84,116,0)"); br.addColorStop(1, "rgba(52,100,130,0.34)"); g.fillStyle = br; g.fillRect(0, hy - 150 * z, W, 150 * z);
+  const br = g.createLinearGradient(0, hy - 150 * z, 0, hy); br.addColorStop(0, "rgba(40,84,116,0)"); br.addColorStop(1, `rgba(52,100,130,${0.34 - 0.14 * vides})`); g.fillStyle = br; g.fillRect(0, hy - 150 * z, W, 150 * z);
 
-  // le paysage
-  const lum = lumieres(t, part, f);
+  const lum = lumieres(t, f);
   g.save(); g.translate(CX, hy); g.scale(z, z); paysage(g, t, lum); g.restore();
-  return { part, vides, f, lum };
-}
-let FLUX = 0; const FLUX_PREC = () => FLUX;
-
-// la chambre s'éteint quand on part ; elle se rallume quand la dernière étoile arrive
-function lumieres(t, part, f) {
-  const retour = rampe(t, T_SEULE + 4.3, T_SEULE + 5.1);
-  const haut = (0.62 + 0.38 * cl(f * 1.6)) * (1 - rampe(t, T_DEPART + 0.5, T_DEPART + 0.62)) + retour;
-  return { haut: cl(haut), bas: 0.72 + 0.03 * Math.sin(t * 2.3) };
+  return { vides, flux, lum };
 }
 
 // ---------- le lac ----------
@@ -269,31 +303,47 @@ function lac(t, cam) {
   }
   g.globalAlpha = 1;
   const v = g.createLinearGradient(0, hy, 0, H); v.addColorStop(0, "rgba(6,18,34,0.10)"); v.addColorStop(0.5, "rgba(3,9,20,0.42)"); v.addColorStop(1, "rgba(1,3,8,0.86)"); g.fillStyle = v; g.fillRect(0, hy, W, H - hy);
-  // un filet de clarté sur la rive d'en face
   g.fillStyle = "rgba(120,170,200,0.10)"; g.fillRect(0, hy, W, 1.5);
   g.restore();
 }
 
 // ---------- premier plan : la rive où l'on se tient ----------
 const ROSEAUX = (function () { const l = []; for (let i = 0; i < 170; i++) { const cote = R() < 0.5 ? -1 : 1, x = cote < 0 ? R() * R() * 430 : W - R() * R() * 430; l.push({ x, h: 70 + R() * 210, c: (R() - 0.5) * 70, ph: R() * 6.28, e: 1.5 + R() * 2.4, epi: R() < 0.3 }); } return l; })();
-function rive(t) {
-  const g = X; g.save();
-  g.fillStyle = "#010307"; g.beginPath(); g.moveTo(0, H); g.lineTo(0, 1800); g.bezierCurveTo(200, 1770, 330, 1850, 540, 1872); g.bezierCurveTo(760, 1850, 900, 1775, W, 1790); g.lineTo(W, H); g.fill();
+function rive(t, cam) {
+  const g = X, dy = (cam.hy - 1215) * 0.35; g.save(); g.translate(0, dy);
+  g.fillStyle = "#010307"; g.beginPath(); g.moveTo(0, H + 80); g.lineTo(0, 1800); g.bezierCurveTo(200, 1770, 330, 1850, 540, 1872); g.bezierCurveTo(760, 1850, 900, 1775, W, 1790); g.lineTo(W, H + 80); g.fill();
   g.strokeStyle = "#010307"; g.lineCap = "round";
-  ROSEAUX.forEach((r) => { const base = 1830 + 40 * Math.abs(r.x - 540) / 540 * 0 + 30, v = Math.sin(t * 0.9 + r.ph) * 9; g.lineWidth = r.e; g.beginPath(); g.moveTo(r.x, base); g.quadraticCurveTo(r.x + r.c * 0.4, base - r.h * 0.6, r.x + r.c + v, base - r.h); g.stroke(); if (r.epi) { g.lineWidth = r.e + 3.5; g.beginPath(); g.moveTo(r.x + r.c + v, base - r.h); g.lineTo(r.x + r.c * 0.86 + v * 0.8, base - r.h * 0.86); g.stroke(); } });
+  ROSEAUX.forEach((r) => { const base = 1860, v = Math.sin(t * 0.9 + r.ph) * 9; g.lineWidth = r.e; g.beginPath(); g.moveTo(r.x, base); g.quadraticCurveTo(r.x + r.c * 0.4, base - r.h * 0.6, r.x + r.c + v, base - r.h); g.stroke(); if (r.epi) { g.lineWidth = r.e + 3.5; g.beginPath(); g.moveTo(r.x + r.c + v, base - r.h); g.lineTo(r.x + r.c * 0.86 + v * 0.8, base - r.h * 0.86); g.stroke(); } });
   g.restore();
 }
 
-// ---------- le texte ----------
-const LIGNES = [
-  { a: 0.5, b: 4.6, l: ["Every star up there", "is one day with your parents."] },
-];
+// ---------- le texte : chaque mot arrive quand il est dit ----------
+const COUPES = ["there", "kid,", "them,", null, "ten", "year,", "closer", null];
+const CARTES = (function () {
+  if (!MOTS) return [];
+  const C = []; let cur = [];
+  MOTS.forEach((m) => { cur.push(m); if (/[.?!]$/.test(m[2])) { C.push(cur); cur = []; } });
+  return C.map((mots, i) => {
+    const k = COUPES[i] ? mots.findIndex((m) => m[2] === COUPES[i]) : -1;
+    return { rangs: k >= 0 ? [mots.slice(0, k + 1), mots.slice(k + 1)] : [mots], a: mots[0][0] - 0.12, b: 0, fin: mots[mots.length - 1][1] };
+  }).map((c, i, L) => { c.b = Math.min(L[i + 1] ? L[i + 1].a - 0.1 : 1e9, c.fin + (i === L.length - 1 ? 2.4 : 1.7)); return c; });
+})();
 function texte(t) {
-  const g = X; g.save(); g.textAlign = "center"; g.textBaseline = "middle";
-  LIGNES.forEach((L) => {
-    const a = rampe(t, L.a, L.a + 0.5) * (1 - rampe(t, L.b - 0.5, L.b)); if (a <= 0) return;
-    g.font = "italic 54px 'Bitstream Charter', Charter, Georgia, serif";
-    L.l.forEach((s, i) => { const y = 1492 + i * 72 + (1 - rampe(t, L.a, L.a + 0.8)) * 10; g.globalAlpha = a * 0.5; g.fillStyle = "#000"; g.fillText(s, CX, y + 3); g.globalAlpha = a; g.fillStyle = "#f4ead8"; g.fillText(s, CX, y); });
+  const g = X; g.save(); g.textBaseline = "middle"; g.textAlign = "left";
+  g.font = "italic 56px 'Bitstream Charter', Charter, Georgia, serif";
+  const esp = g.measureText(" ").width;
+  CARTES.forEach((c) => {
+    if (t < c.a || t > c.b) return;
+    const sortie = 1 - rampe(t, c.b - 0.45, c.b);
+    c.rangs.forEach((rang, i) => {
+      const larg = rang.reduce((s, m) => s + g.measureText(m[2]).width, 0) + esp * (rang.length - 1);
+      let x = CX - larg / 2; const y = (c.rangs.length === 1 ? 1486 : 1450 + i * 74);
+      rang.forEach((m) => {
+        const a = rampe(t, m[0] - 0.08, m[0] + 0.22) * sortie, dy = (1 - rampe(t, m[0] - 0.08, m[0] + 0.4)) * 8;
+        if (a > 0) { g.globalAlpha = a * 0.55; g.fillStyle = "#000"; g.fillText(m[2], x + 1, y + dy + 3); g.globalAlpha = a; g.fillStyle = "#f4ead8"; g.fillText(m[2], x, y + dy); }
+        x += g.measureText(m[2]).width + esp;
+      });
+    });
   });
   g.restore();
 }
@@ -307,20 +357,27 @@ window.draw = function (t) {
   g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
   g.drawImage(HAUT, 0, 0, W, cam.hy, 0, 0, W, cam.hy);
   lac(t, cam);
-  // halo doux sur toute l'image
-  GF.globalCompositeOperation = "source-over"; GF.filter = "blur(5px)"; GF.drawImage(cv, 0, 0, 270, 480); GF.filter = "none";
+  GF.globalCompositeOperation = "source-over"; GF.filter = "blur(5px)"; GF.drawImage(cv, 0, 0, 270, 480); GF.filter = "none";      // halo doux
   g.save(); g.globalCompositeOperation = "lighter"; g.globalAlpha = 0.34; g.imageSmoothingQuality = "high"; g.drawImage(FLOU, 0, 0, W, H); g.restore();
-  rive(t);
-  // vignette
-  const v = g.createRadialGradient(CX, cam.hy - 120, 420, CX, cam.hy - 120, 1300); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,0.62)"); g.fillStyle = v; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 7; i++) {      // brume qui dérive au ras de l'eau, devant la rive d'en face
+    const x = ((i * 263 + t * (9 + 3 * (i % 3))) % 1500) - 210, y = cam.hy + 10 + 9 * Math.sin(i * 2.3), rx = 300 + 60 * (i % 3), ry = 20 + 5 * (i % 2);
+    g.save(); g.translate(x, y); g.scale(rx / ry, 1); const gr = g.createRadialGradient(0, 0, 0, 0, 0, ry); gr.addColorStop(0, "rgba(120,160,195,0.085)"); gr.addColorStop(1, "rgba(120,160,195,0)"); g.fillStyle = gr; g.fillRect(-ry, -ry, 2 * ry, 2 * ry); g.restore();
+  }
+  rive(t, cam);
+  const v = g.createRadialGradient(CX, cam.hy - 120, 420, CX, cam.hy - 120, 1300); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,0.55)"); g.fillStyle = v; g.fillRect(0, 0, W, H);
   texte(t);
-  // grain
   g.save(); g.globalCompositeOperation = "overlay"; g.globalAlpha = 0.07; const ox = (Math.floor(t * 30) * 97) % 360, oy = (Math.floor(t * 30) * 53) % 360;
   for (let y = -oy; y < H; y += 360) for (let x = -ox; x < W; x += 360) g.drawImage(GRAIN, x, y); g.restore();
-  // fondu final
-  const fin = rampe(t, window.DUR - 1.0, window.DUR - 0.1); if (fin > 0) { g.fillStyle = `rgba(0,0,0,${fin})`; g.fillRect(0, 0, W, H); }
   return etat;
 };
-window.timeline = () => ({ dur: window.DUR, depart: T_DEPART, seule: T_SEULE, arrivee_seule: T_SEULE + 4.6 });
+
+// pour la bande-son : les moments, et le débit de la pluie (arrivées par dixième de seconde)
+window.timeline = function () {
+  const pluie = []; for (let t = 0; t < window.DUR; t += 0.1) pluie.push(arrive(t + 0.1) - arrive(t));
+  const ev = [{ name: "eteint", t: T_DEPART }, { name: "reste", t: T_RESTE }, { name: "seule_part", t: T_SEULE }, { name: "seule_arrive", t: T_SEULE + D_SEULE - 0.12 }];
+  ev.push({ name: "part", t: T_DEPART + 0.5 });
+  VISITES.forEach((e, i) => { ev.push({ name: "visite_part_" + i, t: e.td }); ev.push({ name: "visite_" + i, t: arriveeVisite(e) }); });
+  return { dur: window.DUR, events: ev.sort((a, b) => a.t - b.t), pluie };
+};
 draw(0);
 </script></body></html>
