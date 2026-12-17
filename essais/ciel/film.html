@@ -266,6 +266,12 @@ function cuisine(g, t) {      // fenêtre du bas : x de -53 à -19, y de -64 à 
     }
     g.globalAlpha = 1;
   }
+  a = rampe(t, T_PORTES - 0.2, T_PORTES + 0.05) * (1 - rampe(t, T_BLAGUES - 0.4, T_BLAGUES - 0.2));
+  if (a > 0.01) {      // « on slammed doors » : en bas, elle sursaute quand ça claque à l'étage, lève la tête, puis la secoue
+    g.globalAlpha = a; const k = clac(t), leve = rampe(t, T_CLAC, T_CLAC + 0.16), non = Math.sin((t - T_CLAC - 0.45) * 7) * rampe(t, T_CLAC + 0.45, T_CLAC + 0.6), xm = -23.4, ym = -49.5 - 1.5 * k;
+    torse(g, xm, ym, 5.4, -27); tete(g, xm - 0.8 + 0.5 * non, ym - 1.7, 3.5, "mere", -0.12 - 0.22 * leve + 0.06 * non);
+    g.globalAlpha = 1;
+  }
   a = rampe(t, T_BLAGUES - 0.25, T_BLAGUES - 0.03) * (1 - rampe(t, T_RIRE + 0.25, T_RIRE + 0.55));
   if (a > 0.01) {      // « on my dad's terrible jokes » : lui, bras ouverts, secoué par son propre rire ; l'enfant, la main sur le front, qui secoue la tête
     g.globalAlpha = a; const rire = rampe(t, T_BLAGUES + 0.5, T_BLAGUES + 0.85), sec = 0.7 * rire * Math.sin(t * 19), ou = rampe(t, T_BLAGUES - 0.05, T_BLAGUES + 0.32);
@@ -318,7 +324,10 @@ function maison(g, t, lumiere) {
     g.strokeStyle = `rgba(255,206,150,${0.26 * po})`; g.lineWidth = 0.9; g.strokeRect(20.3, -52.7, 31.4, 53);      // le chambranle, pris par la lumière
     g.save(); g.globalAlpha = rampe(po, 0.35, 1); gens(g, t, lumiere, "rgba(255,188,110,0.6)", 3.4);
     if (lumiere.eclat > 0.02) { g.save(); g.translate(0.62, -0.12); gens(g, t, lumiere, `rgba(255,238,206,${cl(1.1 * lumiere.eclat)})`, 0); g.restore(); }      // les phares les prennent de côté
-    gens(g, t, lumiere, "#07090f", 0); g.restore();      // sur le seuil, devant la porte : un bras peut dépasser du cadre
+    gens(g, t, lumiere, "#07090f", 0); g.restore();
+    g.save(); g.globalCompositeOperation = "lighter"; g.fillStyle = "rgba(255,236,196,0.85)";      // des papillons de nuit dans la lumière : on ne les voit que de près
+    for (let i = 0; i < 6; i++) { const mx = 36 + (9 + 3 * Math.sin(i * 1.7)) * Math.sin(t * (1.1 + 0.23 * i) + i * 2.1) + 1.2 * Math.sin(t * 7.3 + i), my = -47 + 6 * Math.sin(t * (1.7 + 0.19 * i) + i * 1.3) + 1.0 * Math.sin(t * 9.1 + i * 2); g.globalAlpha = po * (0.5 + 0.5 * Math.sin(t * 23 + i * 3)); g.beginPath(); g.arc(mx, my, 0.26, 0, 6.283); g.fill(); }
+    g.restore();      // sur le seuil, devant la porte : un bras peut dépasser du cadre
   }
   const fen = (x, y, w, h, a, col, portee, ombres) => {
     if (a > 0.01) {
@@ -485,7 +494,7 @@ function haut(t, cam) {
 
   // brume claire sur l'horizon
   g.globalCompositeOperation = "source-over"; g.globalAlpha = 1;
-  const br = g.createLinearGradient(0, hy - 170 * z, 0, hy); br.addColorStop(0, "rgba(44,92,126,0)"); br.addColorStop(1, "rgba(58,112,146,0.36)"); g.fillStyle = br; g.fillRect(0, hy - 170 * z, W, 170 * z);
+  const br = g.createLinearGradient(0, hy - 170 * z, 0, hy); br.addColorStop(0, "rgba(44,92,126,0)"); br.addColorStop(1, `rgba(58,112,146,${0.36 * (1 - 0.8 * rampe(z, 1.8, 4.5))})`);      // de près, la brume ne doit pas délaver le ciel g.fillStyle = br; g.fillRect(0, hy - 170 * z, W, 170 * z);
 
   // les étoiles tombent devant les montagnes, derrière l'arbre et la maison, et le dernier mètre devant la façade : on les suit jusque dans la vitre
   let flux = 0;
