@@ -73,9 +73,9 @@ def main():
     coup(fx, "bulle", e("impulsion"), -18)
     coup(fx, "antenne", e("antenne") - 0.1, -17, lo=200, fo=0.8, dur=2.4)
     coup(fx, "lumiere", e("antenne") + 0.2, -24, lo=300, dur=2.2, fo=0.8)
-    # --- quelques longueurs de voiture ; la simulation
+    # --- quelques longueurs de voiture
     coup(fx, "sparkle", e("longueurs") - 0.05, -25, lo=800, dur=1.2, fo=0.6)
-    coup(fx, "chime", e("simulation"), -21, fo=0.6)
+    coup(fx, "onde", e("plan_cercles") + 0.05, -24, lo=600, dur=1.2, fo=0.5)      # v4 : les deux anneaux (main, tête) partent ensemble ; la source s'écrit sans son
     # --- tout le parking : une goutte de lumière pour chaque onde, de plus en plus loin, et des bips lointains
     k = 0
     while e(f"goutte{k}") is not None:

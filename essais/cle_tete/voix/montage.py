@@ -13,10 +13,18 @@ P = sys.argv[1] if len(sys.argv) > 1 else 'A'
 RACINE = os.path.join(H, '..', '..', '..')
 SCRIPT = json.load(open(os.path.join(RACINE, 'episodes', 'en_ep152_fobhead', 'script.json')))
 # silence voulu APRÈS le mot (secondes) ; les autres pauses de la prise sont ramenées à 0,13 s
-GAPS = {'car.': 0.20, 'christmas.': 0.40, 'nothing.': 0.24, 'nothing,': 0.24, 'far.': 0.40, 'hard.': 0.30, 'hard,': 0.30, 'blinked.': 0.45, 'it.': 0.18, 'first,': 0.12, 'temple.': 0.16, 'temple,': 0.16, 'back.': 0.55, 'water.': 0.18, 'water,': 0.18, 'antenna.': 0.40, 'lengths.': 0.20, 'it.': 0.50, 'around.': 0.35, 'hard.': 0.80}
+GAPS = {'car.': 0.20, 'christmas.': 0.40, 'nothing.': 0.24, 'nothing,': 0.24, 'far.': 0.40, 'hard.': 0.30, 'hard,': 0.30, 'blinked.': 0.45, 'it.': 0.18, 'first,': 0.12, 'temple.': 0.16, 'temple,': 0.16, 'back.': 0.55, 'water.': 0.18, 'water,': 0.18, 'antenna.': 0.40, 'lengths.': 0.45, 'it.': 0.50, 'around.': 0.35, 'hard.': 0.80}
 GAPS.update(json.loads(os.environ.get('GAPS_JSON', '{}')))
 FIN = 1.1                      # image tenue après le dernier mot
 mots = json.load(open(f'{H}/mots_{P}.json'))
+# v4 (17/12, h 15:30 « la manière de l'expliquer ») : une phrase dite dans la prise et retirée du film ; la source reste écrite à l'écran
+COUPE = os.environ.get('COUPE', 'Engineers even simulated it.')
+mots_w = [list(m) for m in mots]
+_nz = lambda w: re.sub(r'[^a-z0-9]', '', w.lower())
+_cw = [_nz(w) for w in COUPE.split()] if COUPE else []
+I_COUPE = next((i for i in range(1, len(mots) - len(_cw)) if [_nz(m[2]) for m in mots[i:i + len(_cw)]] == _cw), None) if _cw else None
+if I_COUPE is not None: mots = mots[:I_COUPE] + mots[I_COUPE + len(_cw):]      # retirée avant le recalage sur le script
+elif COUPE: print('ATTENTION : phrase à couper introuvable :', COUPE, file=sys.stderr)
 # les sous-titres portent le texte du script : on recale l'orthographe quand le compte de mots est le même
 texte = (' '.join(l['text'] for l in SCRIPT['lines']) + ' ' + SCRIPT['envoi']).split()
 if len(texte) == len(mots): mots = [[m[0], m[1], t] for m, t in zip(mots, texte)]
@@ -35,8 +43,25 @@ raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{H}/prise_{P}.mp3', '-ac'
 a = np.frombuffer(raw, np.float32)
 fr = 480; n = len(a) // fr; db = 20 * np.log10(np.sqrt((a[:n * fr].reshape(n, fr) ** 2).mean(1)) + 1e-9)
 # une coupe par écart entre deux mots (≥ 0,18 s) : le plus long creux (< -35 dBFS, souffles compris) trouvé dans l'écart
+def creux(t0, t1):
+    i0, i1 = max(0, int(t0 * 100)), min(n, int(t1 * 100)); best = None; i = i0
+    while i < i1:
+        if db[i] < -35:
+            j = i
+            while j < i1 and db[j] < -35: j += 1
+            if best is None or j - i > best[1] - best[0]: best = (i, j)
+            i = j
+        else: i += 1
+    return (best[0] / 100, best[1] / 100) if best else (t0, t1)
+COUPE_T = None
+if I_COUPE is not None:
+    i = I_COUPE
+    if i is not None:      # whisper place mal ces bords (0,4 s) : on cherche le creux sur toute la durée des deux mots qui l'entourent
+        j = i + len(_cw); c0 = creux(mots_w[i - 1][0], mots_w[i][1]); c1 = creux(mots_w[j - 1][0], mots_w[j][1])
+        COUPE_T = (c0[0], c1[1]); print(f'coupé dans la prise : {COUPE_T[0]:.2f}-{COUPE_T[1]:.2f} s « {COUPE} »', file=sys.stderr)
 runs = []
 for k, (m0, m1) in enumerate(zip(mots, mots[1:])):
+    if COUPE_T and m0[1] <= COUPE_T[0] + 0.3 and m1[0] >= COUPE_T[1] - 0.3: runs.append((COUPE_T[0], COUPE_T[1], k)); continue
     if m1[0] - m0[1] < 0.18: continue
     i0, i1 = max(0, int((m0[1] - 0.08) * 100)), min(n, int((m1[0] + 0.08) * 100)); best = None; i = i0
     while i < i1:

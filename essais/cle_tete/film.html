@@ -1,11 +1,13 @@
 <!doctype html>
-<!-- Reel « la clé contre la tête » (en_ep152_fobhead), le film, 17/12/2026.
+<!-- Reel « la clé contre la tête » (en_ep152_fobhead), le film, v4 du 17/12/2026.
      Sujet : sur le parking du centre commercial, deux jours avant Noël, on ne retrouve plus sa voiture et la clé ne porte pas assez loin.
      Une dame met sa clé contre sa tête, sa voiture répond au bout de la rangée. Contre la poitrine : rien. À plat contre la tempe : la mienne répond.
      La tête, pleine d'eau, sert d'antenne : quelques longueurs de voiture en plus (Snopes, Siemens Simcenter, Mueller).
-     Idée d'image : le parking enneigé la nuit vu de très haut, une mer de toits blancs identiques ; le signal de la clé est une onde de lumière
-     qui s'étale sur la neige et allume les toits qu'elle traverse ; une tête qui s'allume comme une lanterne ; à la fin, tout le parking
-     se couvre d'ondes qui se croisent comme des gouttes de pluie sur un étang.
+     v4 (h 17/12 15:30 : « on a downgrade en production level ») : le parking n'est plus une carte vue d'en haut ; c'est un monde en perspective
+     (le moteur de la tirette) : des rangées de voitures enneigées jusqu'au centre commercial illuminé, des lampadaires au sodium, la neige qui tombe.
+     Le signal de la clé est un anneau de lumière qui court sur la neige et traverse les voitures ; les voitures qui répondent clignotent en grand.
+     Les gros plans gardent les bustes, devant ce même monde, flou. Un seul schéma reste : la tête en transparence.
+     Un seul décor, en mètres : X vers la droite, Y vers le haut, Z vers le centre commercial. Les allées courent selon Z.
      Rendu : node tools/rendu_html.mjs essais/cle_tete/film.html muet.mp4 [--frames 0,1.5 --out dossier] [--timeline tl.json]
      Son : python3 essais/cle_tete/son.py tl.json mix.wav -->
 <html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
@@ -23,8 +25,8 @@ const OFF = mkc(1080 + 96, 1920 + 96), og = OFF.getContext('2d');
 function flou(px, fn) {
   const m = g.getTransform(), main = g; og.setTransform(1, 0, 0, 1, 0, 0); og.clearRect(0, 0, OFF.width, OFF.height); og.setTransform(m.a, m.b, m.c, m.d, m.e + 48, m.f + 48);
   g = og; try { fn(); } finally { g = main; } main.save(); main.setTransform(1, 0, 0, 1, 0, 0); if (px > 0.4) main.filter = `blur(${px}px)`; main.drawImage(OFF, -48, -48); main.restore(); }
-const LM = mkc(1080, 1920), lg = LM.getContext('2d');
 const kf = (t, K) => { if (t <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (t < K[i][0]) { let k = (t - K[i - 1][0]) / (K[i][0] - K[i - 1][0]); const e = K[i][2] || 'io'; k = e === 'lin' ? k : e === 'in' ? k * k : e === 'out' ? 1 - (1 - k) * (1 - k) : e === 'out3' ? 1 - Math.pow(1 - k, 3) : k * k * (3 - 2 * k); return K[i - 1][1] + (K[i][1] - K[i - 1][1]) * k; } return K[K.length - 1][1]; };
+const kf3 = (t, K) => [0, 1, 2].map(j => kf(t, K.map(k => [k[0], k[1][j], k[2]])));
 const rebond = u => { u = cl(u, 0, 1); const k = 1.9; return 1 + (k + 1) * Math.pow(u - 1, 3) + k * Math.pow(u - 1, 2); };
 const coupSec = (t, t0, d = 0.16) => { const u = (t - t0) / d; return u <= 0 || u >= 1 ? 0 : Math.sin(Math.PI * Math.pow(u, 0.6)); };
 
@@ -35,105 +37,338 @@ const T = { lost: Wd(/^lost/)[0], mall: Wd(/^Mall/)[0], christmas: Wd(/^Christma
   so: Wd(/^So$/)[0], tried: Wd(/^tried/)[0], chest: Wd(/^chest/)[0], nothing2: Wd(/^Nothing/, 1)[0], nothing2F: Wd(/^Nothing/, 1)[1],
   then2: Wd(/^Then$/, 1)[0], flat: Wd(/^flat/)[0], temple: Wd(/^temple/)[0], three: Wd(/^Three/)[0], lights: Wd(/^lights/)[0], blinked2: Wd(/^blinked/, 1)[0], back: Wd(/^back/)[1],
   your: Wd(/^Your$/)[0], water: Wd(/^water/)[0], hold: Wd(/^Hold/)[0], it1: Wd(/^it,/)[0], whole: Wd(/^whole/)[0], antenna: Wd(/^antenna/)[0], antennaF: Wd(/^antenna/)[1],
-  only: Wd(/^only/)[0], few: Wd(/^few/)[0], lengths: Wd(/^lengths/)[1], engineers: Wd(/^Engineers/)[0], simulated: Wd(/^simulated/)[0],
+  only: Wd(/^only/)[0], few: Wd(/^few/)[0], lengths: Wd(/^lengths/)[1],
   then3: Wd(/^Then$/, 2)[0], looked: Wd(/^looked/)[0], half: Wd(/^Half/)[0], thinking2: Wd(/^thinking/, 1)[0], hard2F: Wd(/^hard/, 1)[1] };
-// plans : 1 le parking vu de haut (on monte), 2 la clé qui ne porte pas, 2b vu de haut, l'onde meurt, 3 la dame, 4 l'onde de la dame traverse la rangée,
-// 5 contre la poitrine, 6 contre la tempe, 6b l'onde traverse trois rangées, 7 la tête-antenne (rayons X), 8 quelques longueurs de voiture et la simulation, 9 tout le parking
-const C2 = T.pressed - 0.20, C2B = T.nothing1 + 0.12, C3 = T.then1 - 0.12, C4 = T.and1 - 0.18, C5 = T.so - 0.14, C6 = T.then2 - 0.14, C6B = T.three - 0.10, C7 = T.your - 0.18, C8 = T.it1 ? T.only - 0.22 : 0, C9 = T.then3 - 0.14;
+// plans : 1 à hauteur d'yeux, perdu, puis la grue monte sur la mer de voitures ; 2 la clé (buste) ; 2b l'anneau meurt avant les voitures ; 3 la dame (buste) ;
+// 4 au ras de la neige, l'anneau descend la rangée, sa voiture clignote ; 5 la poitrine ; 6 la tempe ; 6b l'anneau passe trois rangées, ma voiture répond ;
+// 7 la tête-antenne (rayons X) ; 8 la main s'arrête, la tête va quelques voitures plus loin ; 9 la grue : tout le parking pense très fort
+const C2 = T.pressed - 0.20, C2B = T.key1 + 0.22, C3 = T.then1 - 0.12, C4 = T.and1 - 0.18, C5 = T.so - 0.14, C6 = T.then2 - 0.14, C6B = T.three - 0.10, C7 = T.your - 0.18, C8 = T.only - 0.22, C9 = T.then3 - 0.14;
 const ENVOI = V.envoi || [FINV + 0.4, FINV + 2.2], TCART = ENVOI[0] - 0.42, TCLIN = ENVOI[1] - 0.75;
 // les appuis sur la clé
-const P2 = [T.key1 - 0.10, T.nothing1 - 0.04], P3 = T.thinking1 + 0.05, P5 = T.chest + 0.10, P6 = T.temple + 0.10;
+const P2 = [T.key1 - 0.10, T.nothing1 - 0.04], P3D = T.thinking1 + 0.05, P5 = T.chest + 0.10, P6 = T.temple + 0.10;
 
-// ================= le parking, vu de haut (unités : pixels à l'échelle 1) =================
-const SX = 200, CW = 158, CL = 330, BLK = 1060;                       // pas d'une place, largeur et longueur d'une voiture, pas d'un double rang
-const rowY = (k, b) => k * BLK + (b ? 175 : -175);                    // centre d'un rang de voitures (bloc k, rang 0 ou 1)
-const laneY = k => k * BLK + 530;                                     // milieu de l'allée sous le bloc k
-const COULEURS = ['#7a1f24', '#1f2f4e', '#2b2e33', '#5c6470', '#14161a', '#8b8f96', '#3c4d3a', '#6b4a2a', '#d8d6d0', '#41526b'];
-const occupe = (i, k, b) => rnd2(i * 7 + 3, k * 13 + b * 5 + 101) < 0.88;
-const MOI = [0, laneY(-1)], DAME = [150, laneY(-1) + 40];                // le raton et la dame, dans l'allée
-const SAVOITURE = [7 * SX, rowY(0, 0)], MAVOITURE = [1 * SX, rowY(1, 0)]; // sa voiture au bout de la rangée, la mienne trois rangées plus loin
-const FEUX = [];                                                       // voitures qui clignotent : {x, y, t0, n}
-function voitureHaut(x, y, i, k, b, eclat) {                           // eclat : lumière de l'onde qui passe (0..1) ; l'avant regarde l'allée (+y local)
-  const col = COULEURS[Math.floor(rnd2(i * 3 + 1, k * 7 + b + 55) * COULEURS.length)], nv = rnd2(i, k * 3 + b + 9);
-  g.save(); g.translate(x + (rnd2(i, k + 77) - 0.5) * 18, y); g.rotate((b ? 0 : Math.PI) + (rnd2(i, k + 91) - 0.5) * 0.05);
-  g.fillStyle = 'rgba(20,26,40,0.5)'; g.beginPath(); g.roundRect(-CW / 2 - 8, -CL / 2 - 2, CW + 22, CL + 14, 46); g.fill();     // ombre portée
-  g.fillStyle = col; g.beginPath(); g.roundRect(-CW / 2, -CL / 2, CW, CL, [40, 40, 52, 52]); g.fill();
-  g.fillStyle = 'rgba(255,255,255,0.10)'; g.beginPath(); g.roundRect(-CW / 2 + 6, -CL / 2 + 6, 14, CL - 12, 7); g.fill();       // reflet sur le flanc
-  // vitres : pare-brise (vers l'avant), lunette arrière
-  g.fillStyle = '#0d1420'; g.beginPath(); g.moveTo(-CW / 2 + 16, 52); g.lineTo(CW / 2 - 16, 52); g.lineTo(CW / 2 - 26, 6); g.lineTo(-CW / 2 + 26, 6); g.closePath(); g.fill();
-  g.beginPath(); g.moveTo(-CW / 2 + 20, -86); g.lineTo(CW / 2 - 20, -86); g.lineTo(CW / 2 - 28, -112); g.lineTo(-CW / 2 + 28, -112); g.closePath(); g.fill();
-  // la neige : épaisse sur le toit, une couche fine et cassée sur le capot et le coffre
-  g.fillStyle = '#f4f7fb'; g.beginPath(); g.roundRect(-CW / 2 + 14, -84, CW - 28, 92, 26); g.fill();
-  g.fillStyle = 'rgba(244,247,251,0.85)'; g.beginPath(); g.roundRect(-CW / 2 + 12, 62, CW - 24, 78 - 30 * nv, 22); g.fill();
-  g.fillStyle = 'rgba(244,247,251,0.8)'; g.beginPath(); g.roundRect(-CW / 2 + 14, -CL / 2 + 12, CW - 28, 36, 14); g.fill();
-  g.fillStyle = 'rgba(244,247,251,0.55)'; g.beginPath(); g.ellipse(-20 + 30 * nv, 30, 40, 14, 0, 0, TAU); g.fill();           // un peu de neige sur le pare-brise
-  // phares (avant) et feux (arrière), éteints
-  for (const sd of [-1, 1]) { g.fillStyle = 'rgba(230,235,240,0.75)'; g.beginPath(); g.ellipse(sd * 52, CL / 2 - 12, 18, 7, 0, 0, TAU); g.fill(); g.fillStyle = 'rgba(150,30,30,0.9)'; g.beginPath(); g.ellipse(sd * 54, -CL / 2 + 8, 16, 6, 0, 0, TAU); g.fill(); }
-  if (eclat > 0.01) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = eclat; g.fillStyle = '#9fd8ff'; g.beginPath(); g.roundRect(-CW / 2, -CL / 2, CW, CL, 40); g.fill(); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; }
+// ================= la caméra et la perspective (le moteur de la tirette) =================
+const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = a => { const n = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / n, a[1] / n, a[2] / n]; }, mix3 = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+const CB = { p: [0, 10, -10], f: [0, 0, 1], r: [1, 0, 0], u: [0, 1, 0], F: 1200, vy: 960 }; const SHK = { x: 0, y: 0 };
+function setCam(p, tg, F, vy = 960) { const f = norm(sub(tg, p)); let r = cross([0, 1, 0], f); if (Math.hypot(...r) < 1e-4) r = [1, 0, 0]; r = norm(r); CB.p = p; CB.f = f; CB.r = r; CB.u = cross(f, r); CB.F = F; CB.vy = vy; }
+const P3 = (X, Y, Z) => { const v = [X - CB.p[0], Y - CB.p[1], Z - CB.p[2]], d = dot(v, CB.f), s = CB.F / Math.max(d, 0.02); return { x: 540 + SHK.x + dot(v, CB.r) * s, y: CB.vy + SHK.y - dot(v, CB.u) * s, s, d }; };
+const Pv = p => P3(p[0], p[1], p[2]);
+const NEAR = 0.25;
+function clipNear(pts) { const out = [], dd = p => dot(sub(p, CB.p), CB.f); for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length], da = dd(a), db = dd(b); if (da >= NEAR) out.push(a); if ((da >= NEAR) !== (db >= NEAR)) out.push(mix3(a, b, (NEAR - da) / (db - da))); } return out; }
+function path3(pts) { const c = clipNear(pts); g.beginPath(); if (c.length < 3) return false; c.forEach((p, i) => { const q = Pv(p); i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y); }); g.closePath(); return true; }
+function poly3(pts, fill, stroke, lw = 2) { if (!path3(pts)) return; if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw; g.lineJoin = 'round'; g.stroke(); } }
+const hex = c => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
+const versMonde = (po, lx, ly, lz) => { const a = po.psi * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return [po.x + lx * c + lz * s, (po.y || 0) + ly, po.z - lx * s + lz * c]; };
+function enveloppe(pts) { pts = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), lo = [], up = [];
+  for (const p of pts) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); } for (const p of pts.slice().reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); } return lo.slice(0, -1).concat(up.slice(0, -1)); }
+
+// ================= la lumière : nuit bleue, lampadaires au sodium =================
+const LUM = { sol: norm([0.15, 0.9, -0.35]), amb: [0.58, 0.66, 0.96], chaud: [1.0, 0.66, 0.36] };
+let LAMPK = 0.4;      // la part de lumière orange des lampadaires, à l'endroit de ce qu'on dessine
+const rgb = a => `rgb(${Math.round(cl(a[0], 0, 255))},${Math.round(cl(a[1], 0, 255))},${Math.round(cl(a[2], 0, 255))})`;
+function ton(c, n, k = 1) { const q = typeof c === 'string' ? hex(c) : c, d = Math.max(0, dot(n, LUM.sol)), up = 0.5 + 0.5 * n[1], A = LUM.amb, C = LUM.chaud;
+  return rgb([0, 1, 2].map(j => q[j] * k * (A[j] * (0.36 + 0.30 * up) + C[j] * (0.12 + 0.70 * d) * LAMPK))); }
+const SOLN = [0, 1, 0];
+
+// ================= le parking : des allées selon Z, des voitures garées de part et d'autre, nez vers l'allée =================
+const AIS = 17.4, SP = 2.75, XR = 5.6, ZMALL = 205;      // pas des allées, pas des places, demi-largeur allée + demi-voiture, façade du centre commercial
+const MOI = [-0.9, 0], DAME = [1.5, 1.6];
+const placeDe = (k, sd, j) => ({ x: k * AIS + sd * XR, z: j * SP, psi: sd > 0 ? -90 : 90 });
+const SA = { k: 0, sd: 1, j: 14 }, MA = { k: 2, sd: -1, j: 8 };       // sa voiture au bout de la rangée ; la mienne, trois rangées plus loin
+const POS_SA = placeDe(SA.k, SA.sd, SA.j), POS_MA = placeDe(MA.k, MA.sd, MA.j);
+const MAIN_R = 30, TETE_R = 40.5;      // la main porte à 30 m ; la tête un tiers plus loin (≈ +35 %, « a few car lengths »)
+const cleV = (k, sd, j) => `${k},${sd},${j}`;
+const PALV = ['#7a1f24', '#1f2f4e', '#2b2e33', '#5c6470', '#14161a', '#8b8f96', '#3c4d3a', '#6b4a2a', '#d8d6d0', '#41526b', '#9aa3ad', '#2d3a52'];
+function specV(k, sd, j) { if (k === SA.k && sd === SA.sd && j === SA.j) return { type: 'suv', col: '#8c2f39' }; if (k === MA.k && sd === MA.sd && j === MA.j) return { type: 'berline', col: '#2f8a84' };
+  const r = rnd2(k * 97 + j, sd * 31 + 7), bas_ = ((k === 1) || (k === 0 && sd > 0) || (k === 2 && sd < 0)) && Math.abs(j - 8) <= 5; if (bas_) return { type: 'berline', col: PALV[Math.floor(rnd2(k * 53 + j, sd + 11) * PALV.length)] }; return { type: r < 0.52 ? 'berline' : r < 0.84 ? 'suv' : r < 0.93 ? 'pickup' : 'van', col: PALV[Math.floor(rnd2(k * 53 + j, sd + 11) * PALV.length)] }; }
+const occupe = (k, sd, j) => (k === SA.k && sd === SA.sd && j === SA.j) || (k === MA.k && sd === MA.sd && j === MA.j) || rnd2(k * 131 + j, sd * 17 + 3) < 0.86;
+const LAMPES = (() => { const L = []; for (let k = -6; k <= 8; k++) for (let m = -2; m <= 6; m++) L.push([k * AIS + 8.7, m * 33 + 7]); return L; })();
+function lampK(x, z) { let s = 0; for (const [lx, lz] of LAMPES) { const d2 = (x - lx) ** 2 + (z - lz) ** 2; if (d2 < 900) s += Math.exp(-d2 / 160); } return 0.12 + 0.75 * Math.min(1, s); }
+
+// ================= les voitures (la tirette), sous la neige =================
+const BAS = [[-2.0, 0.26], [-2.05, 0.62], [-1.97, 0.94], [0.86, 1.0], [1.86, 0.86], [2.05, 0.62], [2.0, 0.26]];
+const HAUT = [[-1.92, 0.94], [-1.48, 1.46], [0.12, 1.5], [0.9, 1.0]];
+const TYPES = {
+  berline: { bas: BAS, haut: HAUT, w: 1.74, wh: 1.50, R: 0.31, rz: [1.28, -1.28], rx: 0.80, h: 1.5, vitres: [[[-1.66, 1.03], [-1.36, 1.38], [-0.52, 1.41], [-0.52, 1.04]], [[-0.40, 1.04], [-0.40, 1.42], [0.08, 1.43], [0.70, 1.05]]] },
+  suv: { bas: [[-2.15, 0.32], [-2.2, 0.7], [-2.12, 1.12], [0.95, 1.16], [1.98, 1.0], [2.2, 0.72], [2.15, 0.32]], haut: [[-2.08, 1.12], [-1.92, 1.74], [0.15, 1.78], [0.98, 1.16]], w: 1.88, wh: 1.64, R: 0.37, rz: [1.36, -1.36], rx: 0.86, h: 1.78, vitres: [[[-1.85, 1.2], [-1.74, 1.63], [-0.55, 1.67], [-0.55, 1.2]], [[-0.42, 1.2], [-0.42, 1.67], [0.12, 1.68], [0.78, 1.22]]] },
+  pickup: { bas: [[-2.7, 0.36], [-2.75, 0.8], [-2.7, 1.2], [1.35, 1.22], [2.35, 1.06], [2.55, 0.78], [2.5, 0.36]], haut: [[-0.3, 1.2], [-0.24, 1.8], [0.85, 1.82], [1.42, 1.22]], w: 1.92, wh: 1.70, R: 0.39, rz: [1.6, -1.7], rx: 0.88, h: 1.82, vitres: [[[-0.12, 1.26], [-0.08, 1.69], [0.78, 1.71], [1.25, 1.28]]], benne: true },
+  van: { bas: [[-2.7, 0.34], [-2.72, 0.9], [-2.7, 1.3], [1.55, 1.3], [2.4, 1.12], [2.58, 0.8], [2.52, 0.34]], haut: [[-2.68, 1.3], [-2.66, 2.34], [0.85, 2.36], [1.72, 1.32]], w: 1.96, wh: 1.90, R: 0.37, rz: [1.7, -1.6], rx: 0.90, h: 2.36, vitres: [[[0.72, 1.4], [0.72, 2.14], [0.95, 2.16], [1.56, 1.42]]] } };
+function extrude(po, prof, w, nom) {
+  const F = [], c2 = [prof.reduce((a, p) => a + p[0], 0) / prof.length, prof.reduce((a, p) => a + p[1], 0) / prof.length], M = (lx, p) => versMonde(po, lx, p[1], p[0]);
+  [-1, 1].forEach(sd => { const pts = prof.map(p => M(sd * w / 2, p)), n = norm(sub(versMonde(po, sd, 0, 0), versMonde(po, 0, 0, 0))); F.push({ pts, n, k: 'flanc', sd }); });
+  for (let i = 0; i < prof.length; i++) { const a = prof[i], b = prof[(i + 1) % prof.length]; let nz = -(b[1] - a[1]), ny = (b[0] - a[0]); const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; if (nz * (mid[0] - c2[0]) + ny * (mid[1] - c2[1]) < 0) { nz = -nz; ny = -ny; }
+    const n = norm(sub(versMonde(po, 0, ny, nz), versMonde(po, 0, 0, 0))); F.push({ pts: [M(-w / 2, a), M(w / 2, a), M(w / 2, b), M(-w / 2, b)], n, k: 'bande', i, a, b }); }
+  return F.map(f => { const c = f.pts.reduce((a, p) => add(a, p), [0, 0, 0]).map(x => x / f.pts.length); return { ...f, c, nom, vis: dot(f.n, sub(CB.p, c)) > 0, dist: Math.hypot(...sub(CB.p, c)) }; }).filter(f => f.vis);
+}
+function roue(po, r, R, E) {
+  const ctr = [r[0], R, r[1]], pt = (sx, a, k = 1) => versMonde(po, ctr[0] + sx * E / 2, ctr[1] + R * k * Math.sin(a), ctr[2] + R * k * Math.cos(a));
+  const N = 14, pr = []; for (let i = 0; i < N; i++) { pr.push(Pv(pt(1, i / N * TAU)), Pv(pt(-1, i / N * TAU))); } if (pr.some(q => q.d < NEAR)) return; const h = enveloppe(pr.map(q => [q.x, q.y]));
+  g.fillStyle = '#1a1d24'; g.beginPath(); h.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill(); }
+const NEIGE = '#f1f5fb';
+const vitreC = (n, k = 1) => ton('#2a3a50', n, k * (0.8 + 1.1 * Math.max(0, n[1])));
+// v : { po, spec, eclat (lumière de l'anneau 0..1), cli (feux de détresse 0..1), ph (phares) }
+function voiture(v, t) {
+  const po = v.po, S = v.spec, Ty = TYPES[S.type], col = S.col, w = Ty.w, ctr = versMonde(po, 0, 0.7, 0), dC = Math.hypot(...sub(CB.p, ctr)), pres = dC < 34;
+  LAMPK = v.lk ?? 0.4;
+  if (dC > 70) {      // loin : deux blocs, le toit blanc
+    const z0 = Ty.bas[0][0], z1 = Ty.bas[5][0], hz = Ty.haut.map(p => p[0]), y1 = Ty.bas[2][1], y2 = Ty.h;
+    const F = [...extrude(po, [[z0, 0.3], [z0, y1], [z1, y1], [z1, 0.3]], w, 'bas'), ...extrude(po, [[Math.min(...hz), y1], [Math.min(...hz) + 0.3, y2], [Math.max(...hz) - 0.6, y2], [Math.max(...hz), y1]], Ty.wh, 'haut')].sort((a, b) => b.dist - a.dist);
+    F.forEach(f => poly3(f.pts, f.n[1] > 0.5 ? ton(NEIGE, f.n) : f.nom === 'haut' && f.k === 'flanc' ? vitreC(f.n) : ton(col, f.n)));
+    if (v.eclat > 0.02) { g.save(); g.globalCompositeOperation = 'lighter'; F.forEach(f => poly3(f.pts, `rgba(90,195,255,${0.85 * v.eclat})`)); g.restore(); }
+    if (v.cli > 0.02) { const q = Pv(ctr); glow(q.x, q.y, 3.2 * q.s, 'rgba(255,165,40,1)', 0.9 * v.cli); }
+    return; }
+  const R4 = [[-Ty.rx, Ty.rz[0]], [Ty.rx, Ty.rz[0]], [-Ty.rx, Ty.rz[1]], [Ty.rx, Ty.rz[1]]].map(r => ({ r, d: Math.hypot(...sub(CB.p, versMonde(po, r[0], Ty.R, r[1]))) }));
+  if (pres) R4.filter(q => q.d >= dC).forEach(q => roue(po, q.r, Ty.R, 0.22));
+  const faces = [...extrude(po, Ty.bas, w, 'bas'), ...extrude(po, Ty.haut, Ty.wh, 'haut')].sort((a, b) => b.dist - a.dist);
+  const cli = v.cli || 0;
+  faces.forEach(f => {
+    const sur = (x0, x1, u0, u1) => [[x0, u0], [x1, u0], [x1, u1], [x0, u1]].map(([x, u]) => add(versMonde(po, x, f.a[1] + (f.b[1] - f.a[1]) * u, f.a[0] + (f.b[0] - f.a[0]) * u), f.n, 0.012));
+    const m = f.pts.reduce((a, p) => add(a, p), [0, 0, 0]).map(x => x / f.pts.length);
+    if (f.k === 'flanc' && f.nom === 'haut') { poly3(f.pts, ton(col, f.n, 0.97)); Ty.vitres.forEach(q => poly3(q.map(p => versMonde(po, f.sd * (Ty.wh / 2 + 0.003), p[1], p[0])), vitreC(f.n, 1.2))); }
+    else if (f.k === 'bande' && f.nom === 'haut') {
+      poly3(f.pts, ton(col, f.n)); if (f.i === 0 || f.i === 2) { const q = f.pts.map(p => add(mix3(m, p, 0.86), f.n, 0.008)); poly3(q, vitreC(f.n)); poly3([q[0], q[1], mix3(q[1], q[2], 0.42), mix3(q[0], q[3], 0.30)], ton(NEIGE, f.n, 0.95)); }      // un peu de neige en bas du pare-brise
+      if (f.i === 1) poly3(f.pts.map(p => add(mix3(m, p, 1.02), f.n, 0.06)), ton(NEIGE, f.n, 1.02));      // le toit : une couche épaisse
+    } else poly3(f.pts, ton(col, f.n, f.k === 'bande' && f.n[1] < -0.5 ? 0.4 : 1));
+    if (f.k === 'bande' && f.nom === 'bas' && f.n[1] > 0.5) poly3(f.pts.map(p => add(mix3(m, p, 0.93), f.n, 0.03)), ton(NEIGE, f.n, 0.97));      // capot et coffre enneigés
+    if (f.k === 'flanc' && f.nom === 'bas') Ty.rz.forEach(z => { const a = []; for (let i = 0; i <= 8; i++) { const an = Math.PI * i / 8; a.push(versMonde(po, f.sd * (w / 2 + 0.003), Ty.bas[0][1] + (Ty.R + 0.11) * Math.sin(an), z + (Ty.R + 0.11) * Math.cos(an))); } poly3(a, '#0e1116'); });
+    if (f.k === 'bande' && f.nom === 'bas') {
+      if (f.i === 1) for (const sd of [-1, 1]) { poly3(sur(sd * (w / 2 - 0.44), sd * (w / 2 - 0.05), 0.12, 0.78), ton('#9a2015', f.n, 1.1)); poly3(sur(sd * (w / 2 - 0.3), sd * (w / 2 - 0.02), 0.05, 0.9), cli > 0.3 ? '#ffc04a' : '#7a4a18'); }
+      if (f.i === 4) for (const sd of [-1, 1]) { poly3(sur(sd * (w / 2 - 0.46), sd * (w / 2 - 0.06), 0.25, 0.85), v.ph > 0.3 ? '#fffbe6' : ton('#dfe6ee', f.n, 1.25)); poly3(sur(sd * (w / 2 - 0.16), sd * (w / 2 - 0.04), 0.25, 0.85), cli > 0.3 ? '#ffb53a' : '#7a4a18'); }
+      if (f.i === 5) poly3(sur(-(w / 2 - 0.5), w / 2 - 0.5, 0.18, 0.62), '#14171c');
+    } });
+  if (pres) R4.filter(q => q.d < dC).forEach(q => roue(po, q.r, Ty.R, 0.22));
+  if (v.eclat > 0.02) { g.save(); g.globalCompositeOperation = 'lighter'; faces.forEach(f => poly3(f.pts, `rgba(90,195,255,${0.8 * v.eclat})`)); g.restore(); }
+  if (cli > 0.02) for (const zz of [Ty.bas[1][0], Ty.bas[4][0]]) for (const sd of [-1, 1]) { const q = Pv(versMonde(po, sd * (w / 2 - 0.12), 0.8, zz)); if (q.d > 0.5) { glow(q.x, q.y, 2.6 * q.s, 'rgba(255,165,40,1)', 0.95 * cli); glow(q.x, q.y, 0.5 * q.s, 'rgba(255,240,200,1)', cli); } }
+  if (v.ph > 0.02) for (const sd of [-1, 1]) { const q = Pv(versMonde(po, sd * (w / 2 - 0.26), 0.75, Ty.bas[4][0] + 0.05)); if (q.d > 0.5) glow(q.x, q.y, 2.0 * q.s, 'rgba(255,248,220,1)', 0.8 * v.ph); }
+}
+// les feux de détresse : n clignotements, une période de 0,62 s, allumés la moitié du temps
+function feuA(f, t) { const u = t - f.t0; if (u < 0 || u > f.n * 0.62) return 0; const ph = (u % 0.62) / 0.62; return ph < 0.55 ? Math.pow(Math.sin(Math.PI * ph / 0.55), 0.5) : 0; }
+
+// ================= le décor : ciel, neige au sol, lampadaires, le centre commercial =================
+function ciel() {
+  const hor = CB.f[1] > -0.97 ? P3(CB.p[0] + CB.f[0] * 6000, 0, CB.p[2] + CB.f[2] * 6000).y : -50;
+  if (hor > 0) { g.fillStyle = lin(0, Math.max(0, hor - 1100), 0, hor, [[0, '#04070f'], [0.7, '#141a2c'], [1, '#3a3040']]); g.fillRect(0, 0, 1080, hor + 2); }
+  LAMPK = 0.16; g.fillStyle = ton('#e9eff7', SOLN); g.fillRect(0, Math.max(0, hor), 1080, 1920);
+  return hor; }
+function bande(x0, x1, z0, z1, col, y = 0) { poly3([[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]], col); }
+function solDetails() {      // les traces de pneus dans les allées, l'éclairage des lampadaires sur la neige
+  const z0 = Math.max(-80, CB.p[2] - 60), z1 = ZMALL - 4;
+  for (let k = -6; k <= 8; k++) { const x = k * AIS; if (Math.abs(x - CB.p[0]) > 220) continue; for (const o of [-1.6, 1.6]) bande(x + o - 0.5, x + o + 0.5, z0, z1, 'rgba(70,82,110,0.10)'); }
+  flou(9, () => { g.save(); g.globalCompositeOperation = 'lighter';
+  for (const [lx, lz] of LAMPES) { const q = P3(lx, 0, lz); if (q.d > 260 || q.x < -1500 || q.x > 2600) continue;
+    for (const [r, al] of [[15, 0.05], [11, 0.06], [7.5, 0.07], [4.5, 0.08]]) { const pts = []; for (let i = 0; i < 24; i++) { const a = i / 24 * TAU; pts.push([lx + r * Math.cos(a), 0.01, lz + r * Math.sin(a)]); } poly3(pts, `rgba(255,165,85,${al})`); } }
+  g.restore(); }); }
+function lampadaire(lx, lz) {
+  const b = P3(lx, 0, lz), h = P3(lx, 8.5, lz); if (b.d < 1) return; LAMPK = 1.2;
+  g.strokeStyle = ton('#3a4150', [0, 0, -1]); g.lineWidth = Math.max(1, 0.22 * b.s); g.beginPath(); g.moveTo(b.x, b.y); g.lineTo(h.x, h.y); g.stroke();
+  const a = P3(lx - 1.4, 8.5, lz); g.lineWidth = Math.max(1, 0.14 * b.s); g.beginPath(); g.moveTo(h.x, h.y); g.lineTo(a.x, a.y); g.moveTo(h.x, h.y); g.lineTo(P3(lx + 1.4, 8.5, lz).x, a.y); g.stroke();
+  for (const sd of [-1, 1]) { const q = P3(lx + sd * 1.4, 8.35, lz); if (q.d < 1) continue; glow(q.x, q.y, Math.max(6, 2.6 * q.s), 'rgba(255,190,120,1)', 0.9); glow(q.x, q.y, Math.max(2, 0.35 * q.s), 'rgba(255,240,210,1)', 1); } }
+function lueursLampes() { for (const [lx, lz] of LAMPES) for (const sd of [-1, 1]) { const q = P3(lx + sd * 1.4, 8.35, lz); if (q.d < 1 || q.d > 320) continue; glow(q.x, q.y, Math.max(6, 2.6 * q.s), 'rgba(255,190,120,1)', 0.9); glow(q.x, q.y, Math.max(2, 0.35 * q.s), 'rgba(255,240,210,1)', 1); } }
+function centreCommercial(t) {      // une longue façade basse, des vitrines chaudes, des guirlandes, un grand sapin illuminé
+  const z = ZMALL, x0 = -150, x1 = 170, H = 11; if (P3(0, 0, z).d < 2) return; LAMPK = 0.3;
+  poly3([[x0, 0, z], [x1, 0, z], [x1, H, z], [x0, H, z]], '#1d2230');
+  for (let i = 0; i < 24; i++) { const xa = x0 + 6 + i * 13.2; poly3([[xa, 0.4, z - 0.05], [xa + 9, 0.4, z - 0.05], [xa + 9, 4.2, z - 0.05], [xa, 4.2, z - 0.05]], i === 11 || i === 12 ? '#ffe2a8' : '#d9934e'); }
+  for (let i = 0; i < 24; i++) { const q = P3(x0 + 10 + i * 13.2, 2.3, z - 0.1); glow(q.x, q.y, 9 * q.s, 'rgba(255,170,90,1)', 0.35); }
+  for (let i = 0; i < 160; i++) { const q = P3(x0 + i * 2, H - 0.4 - 0.5 * Math.abs(Math.sin(i * 0.5)), z - 0.1); const c = ['#ff4d4d', '#ffd54d', '#4dff88', '#4dc3ff'][i % 4]; glow(q.x, q.y, Math.max(2.5, 0.9 * q.s), c, 0.55 + 0.4 * Math.sin(t * 3 + i)); }
+}
+function sapin(t) { const x = 8, z = ZMALL - 9, b = P3(x, 0, z), h = P3(x, 13, z); if (b.d < 2) return; const L = b.y - h.y, W = 0.42 * L;
+  g.fillStyle = '#0f2a22'; g.beginPath(); g.moveTo(h.x, h.y); g.lineTo(b.x + W, b.y); g.lineTo(b.x - W, b.y); g.closePath(); g.fill();
+  for (let i = 0; i < 90; i++) { const u = rnd2(i, 401), v = rnd2(i, 402) * 2 - 1, px = h.x + (b.x - h.x) * u + v * W * u, py = h.y + L * u; glow(px, py, Math.max(2, 0.012 * L), ['#ffd54d', '#ff5a5a', '#fff3c8'][i % 3], 0.6 + 0.4 * Math.sin(t * 4 + i * 1.7)); }
+  glow(h.x, h.y, 0.06 * L, 'rgba(255,230,140,1)', 1); }
+
+// ================= les personnages, debout dans le monde, toujours de face =================
+// p : x, z, H (m), manteau, bonnet, lunettes, raton (la queue), bras ('bas' | 'main' tendue | 'tete'), yeux, bouche, lookX, lueur, cle (diode 0..1)
+function bonhomme(t, p) {
+  const b = P3(p.x, 0, p.z), h = P3(p.x, p.H || 1.5, p.z); if (b.d < 0.6) return; const k = (b.y - h.y) / 1000; if (k < 0.004) return;
+  g.save(); g.translate(b.x, b.y); g.scale(k, k);
+  g.fillStyle = 'rgba(15,22,45,0.38)'; g.beginPath(); g.ellipse(20, 0, 240, 50, 0, 0, TAU); g.fill();
+  if (p.raton) { g.save(); g.translate(150, -360); g.rotate(1.0 + 0.12 * Math.sin(t * 2.3 + p.x)); for (let i = 0; i < 6; i++) { g.fillStyle = i % 2 ? MASK : FUR; g.beginPath(); g.ellipse(0, 40 + i * 44, 50 - i * 3, 30, 0, 0, TAU); g.fill(); } g.restore(); }
+  for (const sd of [-1, 1]) { g.fillStyle = '#20242d'; g.beginPath(); g.roundRect(sd * 72 - 50, -360, 100, 330, 40); g.fill(); g.fillStyle = '#111318'; g.beginPath(); g.roundRect(sd * 72 - 60, -70, 124, 72, 28); g.fill(); }
+  const col = p.manteau || HOOD; g.fillStyle = lin(0, -780, 0, -300, [[0, col], [1, p.manteau2 || HOOD_D]]);
+  g.beginPath(); g.moveTo(-140, -780); g.quadraticCurveTo(-205, -770, -210, -690); g.lineTo(-240, -310); g.quadraticCurveTo(0, -280, 240, -310); g.lineTo(210, -690); g.quadraticCurveTo(205, -770, 140, -780); g.closePath(); g.fill();
+  if (p.echarpe) { g.fillStyle = p.echarpe; g.beginPath(); g.roundRect(-150, -800, 300, 70, 30); g.fill(); g.fillRect(60, -760, 60, 200); }
+  const leve = p.bras === 'tete', tend = p.bras === 'main';
+  const brasG = () => { const ep = [-170, -720], main = leve ? [-150, -915] : [-215, -420], ctl = leve ? [-360, -760] : [-245, -590]; bras(ep, main, col, ctl); patte(main[0], main[1], 0.95, leve ? 0.5 : 0); if (leve) cle(main[0] + 10, main[1] - 26, 0.85, 0.4, p.cle || 0); };
+  const brasD = () => { const ep = [170, -720], main = tend ? [390, -620] : [215, -420], ctl = tend ? [290, -600] : [245, -590]; bras(ep, main, col, ctl); patte(main[0], main[1], 0.95, tend ? -1.2 : 0); if (tend) cle(main[0] + 12, main[1] - 52, 0.9, -0.2, p.cle || 0); };
+  if (!leve) brasG(); brasD();
+  g.save(); g.translate(0, -900); raccoon(t, { baseX: 0, headDy: 175, eyes: p.yeux || 'open', mouth: p.bouche || 'flat', lookX: p.lookX || 0, lookY: p.lookY || 0, brow: p.brow || 0, tilt: p.tilt || 0 }); if (p.lunettes) lunettes(); if (p.bonnet) bonnet(); g.restore();
+  if (leve) brasG();
   g.restore();
+  if (p.lueur > 0.01) { const q = P3(p.x, (p.H || 1.5) * 0.9, p.z); glow(q.x, q.y, 1.6 * q.s, 'rgba(130,205,255,1)', 0.7 * p.lueur); glow(q.x, q.y, 0.7 * q.s, 'rgba(210,240,255,1)', 0.45 * p.lueur); }
 }
-function sol(x0, y0, x1, y1) {
-  g.fillStyle = '#d9e1ea'; g.fillRect(x0, y0, x1 - x0, y1 - y0);
-  // traces de pneus dans les allées
-  const k0 = Math.floor(y0 / BLK) - 1, k1 = Math.ceil(y1 / BLK) + 1;
-  for (let k = k0; k <= k1; k++) { const ly = laneY(k);
-    for (let j = 0; j < 4; j++) { const oy = ly + [-120, -70, 70, 120][j]; g.strokeStyle = 'rgba(110,125,150,0.30)'; g.lineWidth = 26; g.beginPath(); for (let x = x0 - 200; x <= x1 + 200; x += 200) { const yy = oy + 10 * Math.sin(x * 0.0015 + j + k); x === x0 - 200 ? g.moveTo(x, yy) : g.lineTo(x, yy); } g.stroke(); }
-    g.fillStyle = 'rgba(150,165,185,0.25)'; for (let i = Math.floor(x0 / SX) - 1; i <= Math.ceil(x1 / SX) + 1; i++) { for (const b of [0, 1]) { g.fillRect(i * SX + SX / 2 - 3, rowY(k, b) - CL / 2 - 10, 6, CL + 20); } } }
-}
-const LAMPES = (() => { const L = []; for (let k = -8; k <= 8; k++) for (let i = -10; i <= 10; i++) if ((i + k) % 2 === 0) L.push([i * 1100 + 300 * (k % 2), laneY(k) - 0]); L.push([-260, laneY(-1) - 60]); return L; })();
-function camHaut(cx, cy, z, rot) { g.setTransform(1, 0, 0, 1, 0, 0); g.translate(540, 960); g.rotate(rot); g.scale(z, z); g.translate(-cx, -cy); }
-// une onde : du point (x, y), partie à t0, rayon max R (le signal meurt), durée d, intensité a
+
+// ================= le signal de la clé : un anneau de lumière qui court sur la neige, avec un rideau de lumière qui monte =================
 function ondeR(o, t) { const u = (t - o.t0) / o.d; return u <= 0 ? 0 : o.R * (1 - Math.pow(1 - cl(u), 2.2)); }
-function ondeA(o, t) { const u = (t - o.t0) / o.d; return u <= 0 || u >= 1.25 ? 0 : (u < 0.08 ? u / 0.08 : 1) * Math.pow(1 - cl(u / 1.25), 1.3) * (o.a || 1); }
-function vueHaut(t, cam, ondes, persos, opts = {}) {
-  const [cx, cy, z, rot] = cam; camHaut(cx, cy, z, rot);
-  const inv = g.getTransform().inverse(); const pts = [[0, 0], [1080, 0], [0, 1920], [1080, 1920]].map(([x, y]) => { const p = inv.transformPoint(new DOMPoint(x, y)); return [p.x, p.y]; });
-  const x0 = Math.min(...pts.map(p => p[0])) - 300, x1 = Math.max(...pts.map(p => p[0])) + 300, y0 = Math.min(...pts.map(p => p[1])) - 300, y1 = Math.max(...pts.map(p => p[1])) + 300;
-  sol(x0, y0, x1, y1);
-  // le centre commercial en haut du parking
-  const MY = -7200; if (y0 < MY + 900) mall(t, MY);
-  // les voitures
-  for (let k = Math.max(-6, Math.floor(y0 / BLK) - 1); k <= Math.min(6, Math.ceil(y1 / BLK) + 1); k++) for (const b of [0, 1]) { const y = rowY(k, b); if (y < y0 || y > y1) continue;
-    for (let i = Math.max(-22, Math.floor(x0 / SX)); i <= Math.min(22, Math.ceil(x1 / SX)); i++) { const x = i * SX; if (!occupe(i, k, b) && !(x === SAVOITURE[0] && y === SAVOITURE[1]) && !(x === MAVOITURE[0] && y === MAVOITURE[1])) continue;
-      let e = 0; for (const o of ondes) { const R = ondeR(o, t), A = ondeA(o, t); if (A <= 0) continue; const d = Math.hypot(x - o.x, y - o.y); e += A * 0.55 * Math.exp(-Math.pow((d - R) / 110, 2)); }
-      if (opts.eclatFn) e += opts.eclatFn(x, y); voitureHaut(x, y, i, k, b, Math.min(0.8, e)); } }
-  // les lampadaires (vus d'en haut : le pied est un point, la lampe un disque)
-  for (const [lx, ly] of LAMPES) { if (lx < x0 || lx > x1 || ly < y0 || ly > y1) continue; g.fillStyle = '#2c3442'; g.beginPath(); g.arc(lx, ly, 22, 0, TAU); g.fill(); }
-  // les personnages
-  persos.forEach(p => perso(t, p));
-  // ---- la lumière : nuit bleue, flaques orange sous les lampadaires, ondes, feux de détresse
-  const m = g.getTransform(); lg.setTransform(1, 0, 0, 1, 0, 0); lg.globalCompositeOperation = 'source-over'; lg.fillStyle = opts.nuit || '#46557a'; lg.fillRect(0, 0, 1080, 1920);
-  lg.setTransform(m); lg.globalCompositeOperation = 'lighter';
-  for (const [lx, ly] of LAMPES) { if (lx < x0 - 900 || lx > x1 + 900 || ly < y0 - 900 || ly > y1 + 900) continue; const gr = lg.createRadialGradient(lx, ly, 0, lx, ly, 820); gr.addColorStop(0, 'rgba(255,190,120,0.95)'); gr.addColorStop(0.45, 'rgba(230,150,90,0.40)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); lg.fillStyle = gr; lg.fillRect(lx - 820, ly - 820, 1640, 1640); }
-  FEUX.forEach(f => { const a = feuA(f, t); if (a <= 0) return; const gr = lg.createRadialGradient(f.x, f.y, 0, f.x, f.y, 480); gr.addColorStop(0, `rgba(255,170,40,${0.9 * a})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); lg.fillStyle = gr; lg.fillRect(f.x - 480, f.y - 480, 960, 960); });
-  ondes.forEach(o => { const R = ondeR(o, t), A = ondeA(o, t); if (A <= 0 || R < 2) return; const w = 150; const gr = lg.createRadialGradient(o.x, o.y, Math.max(0, R - w), o.x, o.y, R + w); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.5, `rgba(120,200,255,${0.75 * A})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); lg.fillStyle = gr; lg.beginPath(); lg.arc(o.x, o.y, R + w, 0, TAU); lg.fill(); });
-  if (opts.lumiereExtra) opts.lumiereExtra(lg);
-  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'multiply'; g.drawImage(LM, 0, 0); g.restore();
-  // ---- par-dessus : le liseré net des ondes, les feux de détresse, la tête qui luit
-  g.setTransform(m);
-  ondes.forEach(o => { const R = ondeR(o, t), A = ondeA(o, t); if (A <= 0 || R < 2) return; g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = `rgba(170,225,255,${0.85 * A})`; g.lineWidth = 7 / z ** 0.5; g.beginPath(); g.arc(o.x, o.y, R, 0, TAU); g.stroke();
-    g.strokeStyle = `rgba(120,200,255,${0.35 * A})`; g.lineWidth = 26 / z ** 0.5; g.stroke(); if (o.trace) { g.strokeStyle = `rgba(140,210,255,${0.22 * A})`; g.lineWidth = 3 / z ** 0.5; for (let j = 1; j <= 2; j++) { const r = R - j * 120; if (r > 10) { g.beginPath(); g.arc(o.x, o.y, r, 0, TAU); g.stroke(); } } } g.restore(); });
-  FEUX.forEach(f => { const a = feuA(f, t); if (a <= 0) return; for (const [dx, dy] of [[-62, -150], [62, -150], [-62, 150], [62, 150]]) { glow(f.x + dx, f.y + dy, 200 / z ** 0.6, 'rgba(255,170,50,1)', a); glow(f.x, f.y, 260, 'rgba(255,160,40,1)', 0.5 * a); g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = a; g.fillStyle = '#fff1c4'; g.beginPath(); g.arc(f.x + dx, f.y + dy, 12 / z ** 0.5, 0, TAU); g.fill(); g.restore(); } });
-  persos.forEach(p => { if (p.lueur > 0.01) glow(p.x, p.y, 160, 'rgba(140,210,255,1)', p.lueur); });
-  if (opts.dessus) opts.dessus();
-  g.setTransform(1, 0, 0, 1, 0, 0);
+function ondeA(o, t) { const u = (t - o.t0) / o.d; return u <= 0 || u >= 1.25 ? 0 : (u < 0.06 ? u / 0.06 : 1) * (u < 0.75 ? 1 : Math.pow(1 - (u - 0.75) / 0.5, 1.2)) * (o.a || 1); }
+const ondeCol = o => o.col || '90,200,255';
+function anneauSol(o, t) { anneauTrace(o, ondeR(o, t), ondeA(o, t)); }
+function anneauTrace(o, R, A) {
+  if (A < 0.01 || R < 0.3) return; const N = 120, c = ondeCol(o);
+  if (o.plein) { g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < N; i++) { const a0 = i / N * TAU, a1 = (i + 1) / N * TAU, r0 = o.plein, r1 = R; poly3([[o.x + r0 * Math.cos(a0), 0.02, o.z + r0 * Math.sin(a0)], [o.x + r1 * Math.cos(a0), 0.02, o.z + r1 * Math.sin(a0)], [o.x + r1 * Math.cos(a1), 0.02, o.z + r1 * Math.sin(a1)], [o.x + r0 * Math.cos(a1), 0.02, o.z + r0 * Math.sin(a1)]], `rgba(${c},${0.16 * A})`); } g.restore(); }
+  g.save(); g.globalCompositeOperation = 'lighter';
+  for (const [w, al] of [[3.2, 0.30], [1.1, 0.5], [0.35, 1.0]]) { for (let i = 0; i < N; i++) { if (o.pointille && i % 4 > 1) continue; const a0 = i / N * TAU, a1 = (i + 1) / N * TAU, r0 = Math.max(0, R - w), r1 = R + w;
+      poly3([[o.x + r0 * Math.cos(a0), 0.02, o.z + r0 * Math.sin(a0)], [o.x + r1 * Math.cos(a0), 0.02, o.z + r1 * Math.sin(a0)], [o.x + r1 * Math.cos(a1), 0.02, o.z + r1 * Math.sin(a1)], [o.x + r0 * Math.cos(a1), 0.02, o.z + r0 * Math.sin(a1)]], `rgba(${c},${al * A})`); } }
+  g.restore(); }
+function rideaux(o, t, L) {      // le rideau, découpé en segments rangés avec les voitures (il passe devant les plus lointaines, derrière les plus proches)
+  const R = ondeR(o, t), A = ondeA(o, t), Hc = o.h || 1.7; if (A < 0.02 || R < 0.4) return; const N = 120, c = ondeCol(o);
+  for (let i = 0; i < N; i++) { if (o.pointille && i % 4 > 1) continue; const a0 = i / N * TAU, a1 = (i + 1) / N * TAU, p0 = [o.x + R * Math.cos(a0), 0, o.z + R * Math.sin(a0)], p1 = [o.x + R * Math.cos(a1), 0, o.z + R * Math.sin(a1)], m = mix3(p0, p1, 0.5);
+    const d = Math.hypot(m[0] - CB.p[0], m[2] - CB.p[2]); if (d > 190) continue;
+    L.push({ d, f: () => { const qb = P3(m[0], 0, m[2]), qh = P3(m[0], Hc, m[2]); if (qb.d < NEAR || qh.d < NEAR) return; g.save(); g.globalCompositeOperation = 'lighter';
+      const gr = g.createLinearGradient(qb.x, qb.y, qh.x, qh.y); gr.addColorStop(0, `rgba(${c},${0.9 * A})`); gr.addColorStop(0.35, `rgba(${c},${0.4 * A})`); gr.addColorStop(1, `rgba(${c},0)`);
+      poly3([p0, p1, [p1[0], Hc, p1[2]], [p0[0], Hc, p0[2]]], gr); g.restore(); } }); }
 }
-function feuA(f, t) { const u = t - f.t0; if (u < 0 || u > f.n * 0.62) return 0; const ph = (u % 0.62) / 0.62; return ph < 0.62 ? Math.pow(Math.sin(Math.PI * ph / 0.62), 0.6) : 0; }
-function mall(t, MY) {      // le centre commercial : un long toit plat, des vitrines chaudes, des guirlandes
-  g.fillStyle = '#9aa6b6'; g.fillRect(-4600, MY - 1400, 9200, 1400); g.fillStyle = '#eef3f8'; g.fillRect(-4500, MY - 1360, 9000, 1240);
-  for (let i = 0; i < 9; i++) { g.fillStyle = 'rgba(160,175,195,0.5)'; g.fillRect(-4300 + i * 1000, MY - 1200, 600, 900); }
-  g.fillStyle = '#5b6576'; g.fillRect(-4600, MY - 120, 9200, 120);
-  for (let i = 0; i < 60; i++) { const x = -4500 + i * 150, c = ['#ff4d4d', '#ffd54d', '#4dff88', '#4dc3ff'][i % 4], a = 0.6 + 0.4 * Math.sin(t * 3 + i); glow(x, MY - 60, 90, c, a); }
+
+// ================= le monde entier, pour une caméra donnée =================
+// o : { ondes, persos, feux: [{v: clé de voiture, t0, n, ph}], eclatFn(x, z), marque (anneau orange autour du raton) }
+function monde(t, o = {}) {
+  const ondes = o.ondes || [], persos = o.persos || [], feux = o.feux || [];
+  const hor = ciel(); centreCommercial(t); solDetails();
+  if (hor > -20) { g.fillStyle = lin(0, hor - 60, 0, hor + 120, [[0, 'rgba(58,48,64,0)'], [0.4, 'rgba(70,60,80,0.55)'], [1, 'rgba(70,60,80,0)']]); g.fillRect(0, hor - 60, 1080, 180); }
+  ondes.forEach(w => anneauSol(w, t));
+  (o.traces || []).forEach(w => anneauTrace(w, w.R, w.A));
+  if (o.marque > 0.01) { const q = P3(MOI[0], 0.02, MOI[1]); g.save(); g.globalAlpha = o.marque; g.strokeStyle = '#ff6b1a'; g.lineWidth = Math.max(3, 0.12 * q.s); const pts = []; for (let i = 0; i <= 40; i++) { const a = i / 40 * TAU, r = 1.6 + 0.25 * Math.sin(t * 6); pts.push(P3(MOI[0] + r * Math.cos(a), 0.02, MOI[1] + r * Math.sin(a))); } g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)); g.stroke(); g.restore(); }
+  const FX = new Map(feux.map(f => [f.v, f])), L = [], HALOS = [];
+  for (let k = -6; k <= 8; k++) for (const sd of [-1, 1]) for (let j = -22; j <= 72; j++) {
+    if (!occupe(k, sd, j)) continue; const po = placeDe(k, sd, j), q = P3(po.x, 0.8, po.z); if (q.d < 1.2 || q.d > 240) continue; const m = 3.0 * q.s; if (q.x < -m || q.x > 1080 + m || q.y < -m || q.y > 1920 + m * 0.8) continue;
+    let e = 0; for (const w of ondes) { const A = ondeA(w, t); if (A <= 0) continue; const R = ondeR(w, t), dd = Math.hypot(po.x - w.x, po.z - w.z); e += A * 0.95 * Math.exp(-Math.pow((dd - R) / 2.4, 2)); }
+    if (o.eclatFn) e += o.eclatFn(po.x, po.z);
+    const f = FX.get(cleV(k, sd, j)), cli = f ? feuA(f, t) : 0;
+    const v = { po, spec: specV(k, sd, j), eclat: Math.min(1, e), cli, ph: f && f.ph ? cli : 0, lk: lampK(po.x, po.z) };
+    L.push({ d: q.d, f: () => { g.save(); g.globalAlpha = cl((240 - q.d) / 70, 0, 1); voiture(v, t); g.restore(); } });
+    if (cli > 0.02) { const qq = P3(po.x, 0, po.z); glow(qq.x, qq.y, 9 * qq.s, 'rgba(255,150,40,1)', 0.6 * cli); HALOS.push([po, cli]); }
+  }
+  for (const [lx, lz] of LAMPES) { const q = P3(lx, 0, lz); if (q.d < 1 || q.d > 300 || q.x < -400 || q.x > 1480) continue; L.push({ d: q.d, f: () => lampadaire(lx, lz) }); }
+  L.push({ d: P3(8, 0, ZMALL - 9).d, f: () => sapin(t) });
+  persos.forEach(p => { const q = P3(p.x, 0, p.z); L.push({ d: q.d, f: () => bonhomme(t, p) }); });
+  ondes.forEach(w => rideaux(w, t, L));
+  L.sort((a, b) => b.d - a.d).forEach(x => x.f());
+  HALOS.forEach(([po, a]) => { const q = P3(po.x, 1.0, po.z); glow(q.x, q.y, Math.max(70, 4.5 * q.s), 'rgba(255,160,40,1)', 0.55 * a); glow(q.x, q.y, Math.max(22, 1.3 * q.s), 'rgba(255,225,150,1)', 0.7 * a); });
 }
-function perso(t, p) {      // un personnage vu d'en haut : le dos du manteau, la tête qui regarde vers nous (le ciel)
-  g.save(); g.translate(p.x, p.y); g.rotate(p.rot || 0); const s = (p.s || 1) * 1.5;
-  g.fillStyle = 'rgba(20,26,40,0.45)'; g.beginPath(); g.ellipse(14, 22, 70 * s, 56 * s, 0, 0, TAU); g.fill();
-  g.fillStyle = p.manteau || HOOD; g.beginPath(); g.ellipse(0, 8, 64 * s, 46 * s, 0, 0, TAU); g.fill();
-  if (p.queue) { g.save(); g.rotate(0.5); for (let i = 0; i < 5; i++) { g.fillStyle = i % 2 ? MASK : FUR; g.beginPath(); g.ellipse(0, 52 * s + i * 14 * s, 20 * s, 10 * s, 0, 0, TAU); g.fill(); } g.restore(); }
-  g.save(); g.scale(0.40 * s, 0.40 * s); raccoon(t, { baseX: 0, headDy: 175, eyes: p.yeux || 'open', mouth: p.bouche || 'flat', lookX: 0, lookY: 0, brow: p.brow || 0 });
-  if (p.bonnet) bonnet(); g.restore();
-  if (p.cle) { g.fillStyle = '#16181c'; g.beginPath(); g.roundRect(p.cle[0] - 10, p.cle[1] - 16, 20, 32, 6); g.fill(); }
+
+// ================= les gros plans : les bustes, devant le vrai parking, flou =================
+function fondMonde(t, p, tg, F, vy = 980, px = 12) { flou(px, () => { setCam(p, tg, F, vy); monde(t, {}); }); g.fillStyle = 'rgba(8,12,26,0.22)'; g.fillRect(-200, -200, 1480, 2320); }
+const cam3 = (t, K) => { const p = kf3(t, K.map(k => [k[0], k[1], k[5]])), tg = kf3(t, K.map(k => [k[0], k[2], k[5]])); setCam(p, tg, kf(t, K.map(k => [k[0], k[3], k[5]])), kf(t, K.map(k => [k[0], k[4], k[5]]))); };
+const RATON = (o = {}) => ({ x: MOI[0], z: MOI[1], H: 1.5, raton: 1, manteau: HOOD, manteau2: HOOD_D, ...o });
+const LADY = (o = {}) => ({ x: DAME[0], z: DAME[1], H: 1.62, manteau: '#6a3a5c', manteau2: '#43233b', echarpe: '#c9b37a', bonnet: 1, lunettes: 1, ...o });
+
+// plan 1 : « I lost my car. Mall parking lot, two days before Christmas. » : à hauteur d'yeux, il cherche ; puis la grue monte sur la mer de voitures
+function plan1(t) {
+  cam3(t, [[0, [-0.25, 1.32, -3.3], [-0.9, 1.12, 0], 1750, 1000], [0.95, [-0.4, 1.4, -3.6], [-0.9, 1.18, 0], 1750, 1000], [3.0, [0.4, 23, -21], [0.6, 0, 34], 1150, 760], [C2, [0.5, 26, -23.5], [0.7, 0, 36], 1120, 760, 'lin']]);
+  const cherche = 11 * Math.sin(t * 3.1);
+  monde(t, { persos: [RATON({ lookX: cherche, lookY: -2, brow: 0.35, bouche: 'flat' })], marque: ss(1.5, 2.2, t) });
+  flocons(t, 90, false, 0.85);
+}
+// plan 2 : « I pressed the key. » : de face, la patte tendue
+function plan2(t) {
+  const u = t - C2; fondMonde(t, [0.5 - 0.2 * u, 1.55, -5.5], [2.5, 1.1, 40], 1350, 980);
+  g.save(); g.translate(0, 30 * Math.sin(u * 0.8));
+  standing(540, 860, { s: 1.6, eyes: 'open', mouth: 'flat', lookX: -4, lookY: -4, brow: 0 });
+  const ap = coupSec(t, P2[0], 0.2);
+  bras([700, 1180], [820 + 10 * ap, 1010 - 8 * ap], HOOD); patte(820, 1010, 1.25, -0.3); cle(820, 960 - 6 * ap, 1.2, -0.25, ap);
   g.restore();
+  onde2D(820, 905, t, P2[0], 320, 0.7, 0.9);
+  flocons(t, 80);
+}
+// plan 2b : « Nothing. Too far. » : derrière lui, l'anneau part sur la neige et meurt avant les voitures
+function plan2b(t) {
+  cam3(t, [[C2B, [-2.2, 2.6, -7.0], [1.6, 0.4, 22], 1250, 760], [C3, [-2.0, 2.7, -6.3], [1.8, 0.4, 23], 1300, 760, 'lin']]);
+  const ondes = [{ x: MOI[0], z: MOI[1], t0: P2[0], d: 1.15, R: MAIN_R, a: 0.7 }, { x: MOI[0], z: MOI[1], t0: P2[1], d: 1.15, R: MAIN_R, a: 1 }];
+  monde(t, { ondes, persos: [RATON({ bras: 'main', cle: coupSec(t, P2[1], 0.25), lookX: 8, brow: ss(T.too, T.far, t) * 0.4 })] });
+  flocons(t, 80, false, 0.8);
+}
+// plan 3 : la dame, son bonnet, sa clé contre la tête ; « Like she was thinking really hard. »
+function plan3(t) {
+  const u = t - C3; const zp = kf(t, [[C3, 1.0], [C4, 1.22]]); g.save(); g.translate(600, 900); g.scale(zp, zp); g.rotate(kf(t, [[C3, -0.02], [C4, 0.025]])); g.translate(-600 + 40 * u, -900);
+  fondMonde(t, [3.0 + 0.25 * u, 1.6, -4.5], [-1.5, 1.2, 40], 1350, 980);
+  const leve = ss(T.held, T.head1 - 0.1, t), pense = ss(T.like - 0.1, T.like + 0.25, t), effort = ss(T.thinking1, T.hard1, t);
+  flou(6, () => { standing(130, 900, { s: 1.45, eyes: 'open', mouth: 'flat', lookX: 10, lookY: 2, browUp: ss(T.like, T.like + 0.3, t) * 0.9 }); });
+  const hx = 640, hy = 820 + 6 * Math.sin(u * 1.3), s = 1.7;
+  lanterne(hx, hy, 170, pense * (0.5 + 0.5 * effort));
+  g.save(); g.translate(hx, hy); const w = 128 * s; g.beginPath(); g.moveTo(-w, 210); g.quadraticCurveTo(-w * 0.95, 140, -w * 0.55, 128); g.quadraticCurveTo(0, 112, w * 0.55, 128); g.quadraticCurveTo(w * 0.95, 140, w, 210); g.quadraticCurveTo(w * 1.08, 500, w * 0.95, 1200); g.lineTo(-w * 0.95, 1200); g.quadraticCurveTo(-w * 1.08, 500, -w, 210); g.closePath(); g.fillStyle = lin(0, 110, 0, 900, [[0, '#6a3a5c'], [1, '#43233b']]); g.fill();
+  for (let i = 0; i < 4; i++) { g.fillStyle = '#d8c48a'; g.beginPath(); g.arc(-22, 300 + i * 110, 11, 0, TAU); g.fill(); }
+  g.fillStyle = '#c9b37a'; g.beginPath(); g.roundRect(-150, 110, 300, 80, 36); g.fill(); g.fillStyle = 'rgba(120,90,40,0.35)'; for (let i = 0; i < 6; i++) g.fillRect(-140 + i * 50, 116, 8, 68);
+  g.restore();
+  g.save(); g.translate(hx, hy); g.scale(s, s); raccoon(t, { baseX: 0, headDy: 175, eyes: pense > 0.5 ? (effort > 0.5 ? 'squeeze' : 'closed') : 'open', mouth: pense > 0.5 ? 'flat' : 'smile', brow: 0.6 * effort, lookX: -6 * (1 - leve), lookY: 0, tilt: -0.10 * leve }); lunettes(); bonnet(); g.restore();
+  const ep = [hx - 175, hy + 190], main = [lerp(hx - 150, hx - 168, leve), lerp(hy + 560, hy - 10, leve)];
+  bras(ep, main, '#5a2f4e', [lerp(hx - 210, hx - 330, leve), lerp(hy + 400, hy + 230, leve)]); if (leve > 0.02) { patte(main[0], main[1], 1.15, 0.4); cle(main[0] + 14, main[1] - 30, 1.0, 0.35, coupSec(t, P3D, 0.25)); }
+  onde2D(hx, hy, t, P3D, 900, 1.2, 1);
+  g.restore();
+  flocons(t, 80);
+}
+// plan 4 : « And way down the row, her car blinked. » : au ras de la neige, l'anneau descend la rangée ; au bout, sa voiture clignote
+function plan4(t) {
+  cam3(t, [[C4, [1.4, 1.6, 0.2], [3.0, 0.7, 38.5], 1400, 880], [T.blinked1 - 0.35, [1.5, 1.6, 3.5], [3.1, 0.7, 38.5], 1750, 880], [C5, [1.6, 1.58, 6.0], [3.2, 0.7, 38.5], 2200, 880]]);
+  monde(t, { ondes: [{ x: DAME[0], z: DAME[1], t0: C4 - 0.25, d: 2.05, R: TETE_R, a: 1, h: 2.0 }], feux: [{ v: cleV(SA.k, SA.sd, SA.j), t0: T.blinked1 - 0.30, n: 3, ph: 1 }] });
+  flocons(t, 100, false, 0.85);
+  const u = t - C4; flou(2.5, () => dosDame(t, 330 - 30 * u, 1590 + 20 * u, 1.35 + 0.04 * u));
+}
+function dosDame(t, x, y, s) {      // la dame de dos, au premier plan, la clé contre la tête : on regarde la rangée par-dessus son épaule
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.fillStyle = lin(0, 150, 0, 600, [[0, '#4e2944'], [1, '#24101e']]); g.beginPath(); g.moveTo(-270, 760); g.quadraticCurveTo(-260, 250, -150, 175); g.quadraticCurveTo(0, 140, 150, 175); g.quadraticCurveTo(260, 250, 270, 760); g.closePath(); g.fill();
+  g.strokeStyle = '#4e2944'; g.lineWidth = 96; g.lineCap = 'round'; g.beginPath(); g.moveTo(-170, 260); g.quadraticCurveTo(-330, 150, -150, 10); g.stroke();      // le bras levé
+  g.strokeStyle = 'rgba(140,210,255,0.35)'; g.lineWidth = 10; g.beginPath(); g.moveTo(-205, 255); g.quadraticCurveTo(-365, 150, -190, 10); g.stroke();
+  g.fillStyle = rad(0, 30, 20, 120, [[0, '#6f737b'], [1, '#43464d']]); g.beginPath(); g.ellipse(0, 20, 104, 100, 0, 0, TAU); g.fill();      // l'arrière de la tête
+  g.fillStyle = '#a8955f'; g.beginPath(); g.roundRect(-150, 110, 300, 90, 40); g.fill(); g.fillStyle = 'rgba(80,60,20,0.3)'; for (let i = 0; i < 6; i++) g.fillRect(-140 + i * 50, 116, 8, 78);      // l'écharpe
+  g.save(); g.translate(0, 30); bonnet(); g.restore();
+  patte(-140, 0, 0.9, 0.5); cle(-138, -36, 0.8, 0.3, 0);
+  g.restore(); }
+// plan 5 : « So I tried it. Against my chest first. Nothing. »
+function plan5(t) {
+  const u = t - C5; fondMonde(t, [-1.0 + 0.2 * u, 1.5, -5], [-4, 1.1, 40], 1350, 980);
+  const pose = ss(T.tried, T.chest - 0.05, t), rien = ss(T.nothing2, T.nothing2 + 0.2, t);
+  g.save(); g.translate(0, 10 * Math.sin(u));
+  standing(540, 780, { s: 1.75, eyes: rien > 0.5 ? 'open' : (pose > 0.6 ? 'closed' : 'open'), eyeO: 1 - 0.35 * rien, mouth: 'flat', lookX: rien > 0.5 ? 0 : -3, lookY: rien > 0.5 ? 0 : 6, brow: 0.15 * rien });
+  const main = [lerp(860, 590, pose), lerp(1500, 1110, pose)];
+  bras([735, 970], main, HOOD, [lerp(790, 820, pose), lerp(1250, 1200, pose)]); patte(main[0], main[1], 1.2, -0.2); cle(main[0] - 10, main[1] - 40, 1.1, -0.15, coupSec(t, P5, 0.25));
+  g.restore();
+  onde2D(580, 1070, t, P5, 120, 0.45, 0.6);
+  flocons(t, 80);
+}
+// plan 6 : « Then flat on my temple. » : la clé à plat contre la tempe, la tête s'allume
+function plan6(t) {
+  const u = t - C6; fondMonde(t, [0.6 - 0.2 * u, 1.6, -5], [3, 1.2, 40], 1350, 980);
+  const leve = ss(T.then2, T.temple - 0.02, t), lum = ss(P6 - 0.05, P6 + 0.25, t);
+  const hx = 540, hy = 820, s = 1.85;
+  lanterne(hx, hy, 190, lum);
+  g.save(); g.translate(0, 8 * Math.sin(u * 1.4));
+  standing(hx, hy, { s, eyes: leve > 0.6 ? 'squeeze' : 'open', mouth: 'flat', brow: 0.5 * leve, tilt: 0.12 * leve, lookX: 0, lookY: 0 });
+  const main = [lerp(820, 760, leve), lerp(1500, 830, leve)];
+  bras([740, 1000], main, HOOD, [lerp(820, 900, leve), lerp(1300, 1080, leve)]); patte(main[0], main[1], 1.2, -0.5 * leve); cle(main[0] + 6, main[1] - 26, 1.05, -0.4 - 0.9 * leve, coupSec(t, P6, 0.25));
+  g.restore();
+  onde2D(hx, hy, t, P6, 1100, 1.1, 1);
+  flocons(t, 80);
+}
+// plan 6b : « Three rows away, my lights blinked back. » : de haut derrière lui, l'anneau passe trois rangées, ma voiture répond
+function plan6b(t) {
+  cam3(t, [[C6B, [-7.0, 9.5, -12.5], [19, 0, 19], 1150, 860], [C7, [-5.6, 8.8, -9.2], [22, 0, 21], 1330, 860, 'lin']]);
+  monde(t, { ondes: [{ x: MOI[0], z: MOI[1], t0: C6B - 0.15, d: 2.35, R: TETE_R, a: 1, h: 2.0 }], feux: [{ v: cleV(MA.k, MA.sd, MA.j), t0: T.blinked2 - 0.05, n: 3, ph: 1 }],
+    persos: [RATON({ bras: 'tete', yeux: 'squeeze', brow: 0.5, lueur: 1 - 0.6 * ss(C6B, C7, t), cle: 0.6 }), LADY({ x: DAME[0] + 0.6, z: DAME[1] + 0.8, lookX: 8 })] });
+  flocons(t, 90, false, 0.8);
+}
+// plan 8 : « It only buys you a few car lengths. Engineers even simulated it. » : la main s'arrête, la tête va quelques voitures plus loin
+const TM0 = C8 + 0.05, TM1 = TM0 + 1.3, TT0 = T.only - 0.05, TT1 = TT0 + 1.5;
+const tPasse = d => TT0 + (1 - Math.pow(1 - cl(d / TETE_R, 0, 0.999), 1 / 2.2)) * (TT1 - TT0);
+function plan8(t) {
+  cam3(t, [[C8, [-16, 21, -15], [5, 0, 17], 1050, 900], [C9, [-15, 20, -13], [5.5, 0, 18], 1100, 900, 'lin']]);
+  const ondes = [{ x: MOI[0], z: MOI[1], t0: TM0, d: TM1 - TM0, R: MAIN_R, a: 0.85, col: '226,232,246', pointille: 1, h: 1.3 }, { x: MOI[0], z: MOI[1], t0: TT0, d: TT1 - TT0, R: TETE_R, a: 1, h: 2.0 }];
+  const traces = [{ x: MOI[0], z: MOI[1], R: MAIN_R, A: 0.85 * ss(TM1 - 0.3, TM1, t), col: '236,240,250', pointille: 1 }, { x: MOI[0], z: MOI[1], R: TETE_R, A: 0.85 * ss(TT1 - 0.4, TT1, t), plein: MAIN_R }];
+  monde(t, { ondes, traces, persos: [RATON({ bras: 'tete', yeux: 'squeeze', brow: 0.4, lueur: 0.7, cle: 0.4 })],
+    eclatFn: (x, z) => { const d = Math.hypot(x - MOI[0], z - MOI[1]); if (d <= MAIN_R) return 0.10 * ss(TM1 - 0.4, TM1, t); if (d > TETE_R) return 0; const tp = tPasse(d); return 0.62 * ss(tp, tp + 0.3, t); } });
+  flocons(t, 70, false, 0.7);
+  const sim = ss(T.few + 0.25, T.few + 0.6, t);      // la source, écrite (la phrase « Engineers even simulated it. » est coupée de la voix en v4) if (sim > 0.01 && !window.NOTXT) { g.save(); g.globalAlpha = sim; g.font = '700 38px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.lineWidth = 8; g.strokeStyle = 'rgba(8,12,26,0.85)'; g.lineJoin = 'round'; g.strokeText('Based on a Siemens Simcenter simulation', 540, 250); g.fillStyle = 'rgba(230,240,255,0.95)'; g.fillText('Based on a Siemens Simcenter simulation', 540, 250); g.restore(); }
+}
+// plan 9 : « Then I looked around. Half the parking lot was thinking really hard. » : la grue monte ; partout des têtes s'allument et des anneaux s'ouvrent comme la pluie sur un étang
+const FOULE = (() => { const F = []; for (let n = 0; n < 30; n++) { const k = Math.floor(rnd2(n, 61) * 8) - 3; F.push({ x: k * AIS + (rnd2(n, 62) - 0.5) * 3.6, z: 5 + rnd2(n, 63) * 100, k, n, t0: T.looked + 0.2 + rnd2(n, 64) * (TCART - T.looked - 1.2), col: PALV[n % PALV.length], bonnet: n % 4 === 0 }); } return F; })();
+function plan9(t) {
+  cam3(t, [[C9, [-2.6, 3.0, -7.5], [0, 1.0, 8], 1500, 860], [T.half, [-1.2, 21, -23], [2, 0, 32], 1150, 800], [TCART, [0, 38, -38], [4, 0, 46], 1060, 800, 'lin']]);
+  const ondes = [], persos = [RATON({ lookX: 10 * Math.sin((t - C9) * 2.2), brow: 0.3 + 0.3 * ss(T.half, T.half + 0.4, t), bouche: 'flat' })], feux = [];
+  FOULE.forEach(f => { const on = t > f.t0 - 0.35; persos.push({ x: f.x, z: f.z, H: 1.5 + 0.2 * rnd2(f.n, 70), manteau: f.col, manteau2: '#1a1e28', bonnet: f.bonnet, bras: on ? 'tete' : 'bas', yeux: on ? 'squeeze' : 'open', lueur: ss(f.t0 - 0.3, f.t0, t) * (1 - 0.6 * ss(f.t0 + 1.2, f.t0 + 2, t)) });
+    ondes.push({ x: f.x, z: f.z, t0: f.t0, d: 1.6, R: 20, a: 0.9, h: 1.3 });
+    if (f.n % 2 === 0) { const sd = rnd2(f.n, 66) < 0.5 ? -1 : 1, j = Math.round(f.z / SP) + Math.floor((rnd2(f.n, 65) - 0.5) * 8); feux.push({ v: cleV(f.k, sd, j), t0: f.t0 + 0.5 + 0.4 * rnd2(f.n, 68), n: 2, ph: 1 }); } });
+  monde(t, { ondes, persos, feux });
+  flocons(t, 80, false, 0.75);
 }
 function bonnet() {      // le bonnet tricoté rouge à pompon de la dame (dans le repère de la tête du raton, avant mise à l'échelle)
   g.fillStyle = lin(0, -140, 0, -40, [[0, '#c23a3a'], [1, '#8f2228']]); g.beginPath(); g.moveTo(-96, -40); g.quadraticCurveTo(-96, -140, 0, -142); g.quadraticCurveTo(96, -140, 96, -40); g.closePath(); g.fill();
@@ -151,20 +386,6 @@ function flocons(t, n = 90, haut = false, a = 1) {
     if (haut) { const ph = (t * (0.25 + 0.4 * prof) + rnd2(i, 4)) % 1; const sc = 0.4 + 2.4 * ph; x = 540 + (rnd2(i, 1) - 0.5) * 1400 * sc; y = 960 + (rnd2(i, 3) - 0.5) * 2400 * sc; g.globalAlpha = a * Math.min(1, ph * 4) * (1 - ph) * 0.9; g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, r * sc * 0.8, 0, TAU); g.fill(); continue; }
     g.globalAlpha = a * (0.35 + 0.6 * prof); g.fillStyle = '#ffffff'; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
   g.restore();
-}
-
-// ================= le décor des gros plans : le parking la nuit, flou derrière =================
-function fondNuit(t, dx = 0, chaud = 1) {
-  flou(16, () => {
-    g.fillStyle = lin(0, 0, 0, 1920, [[0, '#0b1424'], [0.45, '#1c2a44'], [0.62, '#3a3f52'], [1, '#c9d3df']]); g.fillRect(-100, -100, 1280, 2120);
-    // le centre commercial au loin : vitrines et guirlandes
-    g.fillStyle = '#1a2236'; g.fillRect(-200 + dx * 0.3, 640, 1500, 260);
-    for (let i = 0; i < 9; i++) { g.fillStyle = 'rgba(255,190,120,0.55)'; g.fillRect(-120 + i * 160 + dx * 0.3, 700, 100, 120); }
-    for (let i = 0; i < 26; i++) { const c = ['#ff5a5a', '#ffd54d', '#5dff92', '#5dc8ff'][i % 4]; glow(-150 + i * 58 + dx * 0.3, 650 + 14 * Math.sin(i * 0.9), 34, c, 0.55 + 0.35 * Math.sin(t * 3 + i)); }
-    // des toits de voitures enneigés, des lampadaires
-    for (let i = 0; i < 8; i++) { const x = -120 + i * 190 + dx * 0.6, y = 980 + 30 * rnd2(i, 2); g.fillStyle = COULEURS[i % COULEURS.length]; g.beginPath(); g.roundRect(x - 90, y, 180, 120, 40); g.fill(); g.fillStyle = '#eef3f8'; g.beginPath(); g.ellipse(x, y + 8, 86, 34, 0, Math.PI, TAU); g.fill(); g.fillRect(x - 86, y + 6, 172, 14); }
-    for (const lx of [120, 860]) { g.fillStyle = '#20283a'; g.fillRect(lx + dx * 0.5, 220, 16, 900); glow(lx + 8 + dx * 0.5, 230, 260 * chaud, 'rgba(255,180,110,1)', 0.9); }
-  });
 }
 function cle(x, y, sc, rot, led = 0) {      // la télécommande : boîtier noir, trois boutons, la diode rouge
   g.save(); g.translate(x, y); g.rotate(rot); g.scale(sc, sc);
@@ -187,99 +408,6 @@ function bras(ep, main, col = HOOD, ctl) {      // le bras de l'épaule à la pa
 function patte(x, y, sc = 1, rot = 0) { g.save(); g.translate(x, y); g.rotate(rot); g.scale(sc, sc); g.fillStyle = FUR_D; g.beginPath(); g.ellipse(0, 0, 46, 40, 0, 0, TAU); g.fill(); for (let i = 0; i < 4; i++) { g.fillStyle = '#3A3E45'; g.beginPath(); g.roundRect(-30 + i * 18, -48, 15, 34, 7); g.fill(); } g.restore(); }
 function lanterne(x, y, R, a) {      // la tête qui s'allume : un halo bleu froid, comme une lanterne
   if (a < 0.01) return; glow(x, y, R * 2.2, 'rgba(120,200,255,1)', 0.55 * a); glow(x, y, R * 1.2, 'rgba(200,235,255,1)', 0.35 * a);
-}
-
-// ================= les plans =================
-// plan 1 : « I lost my car. Mall parking lot, two days before Christmas. » : de très près vu du ciel, puis on monte, la mer de toits blancs
-function plan1(t) {
-  const z = kf(t, [[0, 3.4], [0.30, 3.2], [2.9, 0.16, 'io'], [C2, 0.13, 'lin']]), cy = kf(t, [[0, MOI[1]], [1.3, MOI[1] - 150], [2.9, MOI[1] - 1900], [C2, MOI[1] - 2100, 'lin']]), rot = kf(t, [[0, 0.05], [C2, -0.22]]);
-  vueHaut(t, [MOI[0], cy, z, rot], [], [{ x: MOI[0], y: MOI[1], queue: 1, bouche: 'flat', s: 1, lueur: 0 }], { nuit: '#3f4d70' });
-  // un repère discret sur le raton quand il devient minuscule : un anneau orange qui bat
-  const a = ss(1.2, 1.8, t); if (a > 0.01) { camHaut(MOI[0], cy, z, rot); g.strokeStyle = `rgba(255,107,26,${0.85 * a})`; g.lineWidth = 6 / z; g.beginPath(); g.arc(MOI[0], MOI[1], (90 + 20 * Math.sin(t * 6)) / z ** 0.5 * 1.2, 0, TAU); g.stroke(); g.setTransform(1, 0, 0, 1, 0, 0); }
-  flocons(t, 70, true, 0.9);
-}
-// plan 2 : « I pressed the key. Nothing. » : de face, la patte tendue, l'onde ne va nulle part
-function plan2(t) {
-  const u = t - C2; fondNuit(t, -20 * u);
-  g.save(); g.translate(0, 30 * Math.sin(u * 0.8));
-  standing(540, 860, { s: 1.6, eyes: 'open', mouth: 'flat', lookX: -4, lookY: -4, brow: u > T.nothing1 - C2 ? 0.25 : 0 });
-  const ap = P2.map(p => coupSec(t, p, 0.2)).reduce((a, b) => Math.max(a, b), 0);
-  bras([700, 1180], [820 + 10 * ap, 1010 - 8 * ap], HOOD); patte(820, 1010, 1.25, -0.3); cle(820, 960 - 6 * ap, 1.2, -0.25, ap);
-  g.restore();
-  P2.forEach((p, k) => onde2D(820, 905, t, p, k ? 220 : 320, 0.7, 0.9));
-  flocons(t, 80);
-}
-// plan 2b : « Too far. » : vu de haut, l'onde s'éteint à deux voitures
-function plan2b(t) {
-  const z = kf(t, [[C2B, 0.34], [C3, 0.30, 'lin']]), cy = MOI[1] + 600;
-  vueHaut(t, [MOI[0] + 300, cy, z, -0.12], [{ x: MOI[0], y: MOI[1], t0: C2B - 0.05, d: 1.0, R: MAIN_R, a: 0.9 }], [{ x: MOI[0], y: MOI[1], queue: 1, bouche: 'flat' }]);
-  flocons(t, 60, true, 0.7);
-}
-// plan 3 : la dame, son bonnet, sa clé contre la tête ; « Like she was thinking really hard. »
-function plan3(t) {
-  const u = t - C3; const zp = kf(t, [[C3, 1.0], [C4, 1.22]]); g.save(); g.translate(600, 900); g.scale(zp, zp); g.rotate(kf(t, [[C3, -0.02], [C4, 0.025]])); g.translate(-600 + 40 * u, -900); fondNuit(t, 30 * u);
-  const leve = ss(T.held, T.head1 - 0.1, t), pense = ss(T.like - 0.1, T.like + 0.25, t), effort = ss(T.thinking1, T.hard1, t);
-  // le raton, à gauche, flou et coupé par le cadre : il la regarde
-  flou(6, () => { standing(130, 900, { s: 1.45, eyes: 'open', mouth: 'flat', lookX: 10, lookY: 2, browUp: ss(T.like, T.like + 0.3, t) * 0.9 }); });
-  // la dame
-  const hx = 640, hy = 820 + 6 * Math.sin(u * 1.3), s = 1.7;
-  lanterne(hx, hy, 170, pense * (0.5 + 0.5 * effort));
-  g.save(); g.translate(hx, hy + 175); g.translate(0, -175); g.translate(0, 0);
-  g.restore();
-  g.save(); g.translate(0, 0);
-  // manteau prune et écharpe
-  g.save(); g.translate(hx, hy); const w = 128 * s; g.beginPath(); g.moveTo(-w, 210); g.quadraticCurveTo(-w * 0.95, 140, -w * 0.55, 128); g.quadraticCurveTo(0, 112, w * 0.55, 128); g.quadraticCurveTo(w * 0.95, 140, w, 210); g.quadraticCurveTo(w * 1.08, 500, w * 0.95, 1200); g.lineTo(-w * 0.95, 1200); g.quadraticCurveTo(-w * 1.08, 500, -w, 210); g.closePath(); g.fillStyle = lin(0, 110, 0, 900, [[0, '#6a3a5c'], [1, '#43233b']]); g.fill();
-  for (let i = 0; i < 4; i++) { g.fillStyle = '#d8c48a'; g.beginPath(); g.arc(-22, 300 + i * 110, 11, 0, TAU); g.fill(); }
-  g.fillStyle = '#c9b37a'; g.beginPath(); g.roundRect(-150, 110, 300, 80, 36); g.fill(); g.fillStyle = 'rgba(120,90,40,0.35)'; for (let i = 0; i < 6; i++) g.fillRect(-140 + i * 50, 116, 8, 68);
-  g.restore();
-  g.save(); g.translate(hx, hy); g.scale(s, s); raccoon(t, { baseX: 0, headDy: 175, eyes: pense > 0.5 ? (effort > 0.5 ? 'squeeze' : 'closed') : 'open', mouth: pense > 0.5 ? 'flat' : 'smile', brow: 0.6 * effort, lookX: -6 * (1 - leve), lookY: 0, tilt: -0.10 * leve }); lunettes(); bonnet(); g.restore();
-  // le bras levé, la clé contre la tempe droite (gauche à l'image)
-  const ep = [hx - 175, hy + 190], main = [lerp(hx - 150, hx - 168, leve), lerp(hy + 560, hy - 10, leve)];
-  bras(ep, main, '#5a2f4e', [lerp(hx - 210, hx - 330, leve), lerp(hy + 400, hy + 230, leve)]); if (leve > 0.02) { patte(main[0], main[1], 1.15, 0.4); cle(main[0] + 14, main[1] - 30, 1.0, 0.35, coupSec(t, P3, 0.25)); }
-  g.restore();
-  onde2D(hx, hy, t, P3, 900, 1.2, 1);
-  g.restore();
-  flocons(t, 80);
-}
-// plan 4 : « And way down the row, her car blinked. » : vu de haut, l'onde court le long de la rangée, on la suit
-function plan4(t) {
-  const z = kf(t, [[C4, 0.55], [C5, 0.34]]), cx = kf(t, [[C4, DAME[0] + 100], [T.blinked1 - 0.2, SAVOITURE[0] - 120, 'io'], [C5, SAVOITURE[0] - 80, 'lin']]), cy = kf(t, [[C4, DAME[1] - 60], [C5, SAVOITURE[1] - 60]]);
-  if (!FEUX.some(f => f.id === 'sa')) FEUX.push({ id: 'sa', x: SAVOITURE[0], y: SAVOITURE[1], t0: T.blinked1 - 0.30, n: 3 });
-  vueHaut(t, [cx, cy, z, -0.08], [{ x: DAME[0], y: DAME[1], t0: P3, d: 2.2, R: TETE_R + 80, a: 1, trace: 1 }], [{ x: MOI[0], y: MOI[1], queue: 1 }, { x: DAME[0], y: DAME[1], bonnet: 1, manteau: '#5a2f4e', yeux: 'closed', lueur: 0.6 * (1 - ss(C4, C4 + 1, t)) }]);
-  flocons(t, 60, true, 0.7);
-}
-// plan 5 : « So I tried it. Against my chest first. Nothing. »
-function plan5(t) {
-  const u = t - C5; fondNuit(t, -10 * u, 0.9);
-  const pose = ss(T.against1 ? T.tried : T.tried, T.chest - 0.05, t), rien = ss(T.nothing2, T.nothing2 + 0.2, t);
-  g.save(); g.translate(0, 10 * Math.sin(u));
-  standing(540, 780, { s: 1.75, eyes: rien > 0.5 ? 'open' : (pose > 0.6 ? 'closed' : 'open'), eyeO: 1 - 0.35 * rien, mouth: 'flat', lookX: rien > 0.5 ? 0 : -3, lookY: rien > 0.5 ? 0 : 6, brow: 0.15 * rien });
-  const main = [lerp(860, 590, pose), lerp(1500, 1110, pose)];
-  bras([735, 970], main, HOOD, [lerp(790, 820, pose), lerp(1250, 1200, pose)]); patte(main[0], main[1], 1.2, -0.2); cle(main[0] - 10, main[1] - 40, 1.1, -0.15, coupSec(t, P5, 0.25));
-  g.restore();
-  onde2D(580, 1070, t, P5, 120, 0.45, 0.6);
-  flocons(t, 80);
-}
-// plan 6 : « Then flat on my temple. » : la clé à plat contre la tempe, la tête s'allume
-function plan6(t) {
-  const u = t - C6; fondNuit(t, 10 * u, 0.9);
-  const leve = ss(T.then2, T.temple - 0.02, t), lum = ss(P6 - 0.05, P6 + 0.25, t);
-  const hx = 540, hy = 820, s = 1.85;
-  lanterne(hx, hy, 190, lum);
-  g.save(); g.translate(0, 8 * Math.sin(u * 1.4));
-  standing(hx, hy, { s, eyes: leve > 0.6 ? 'squeeze' : 'open', mouth: 'flat', brow: 0.5 * leve, tilt: 0.12 * leve, lookX: 0, lookY: 0 });
-  const main = [lerp(820, 760, leve), lerp(1500, 830, leve)];
-  bras([740, 1000], main, HOOD, [lerp(820, 900, leve), lerp(1300, 1080, leve)]); patte(main[0], main[1], 1.2, -0.5 * leve); cle(main[0] + 6, main[1] - 26, 1.05, -0.4 - 0.9 * leve, coupSec(t, P6, 0.25));
-  g.restore();
-  onde2D(hx, hy, t, P6, 1100, 1.1, 1);
-  flocons(t, 80);
-}
-// plan 6b : « Three rows away, my lights blinked back. » : vu de haut, l'onde passe trois rangées, ma voiture répond
-function plan6b(t) {
-  const z = kf(t, [[C6B, 0.52], [T.lights, 0.30], [C7, 0.27, 'lin']]), cy = kf(t, [[C6B, MOI[1] + 200], [T.lights, (MOI[1] + MAVOITURE[1]) / 2 + 100], [C7, (MOI[1] + MAVOITURE[1]) / 2 + 160, 'lin']]);
-  if (!FEUX.some(f => f.id === 'moi')) FEUX.push({ id: 'moi', x: MAVOITURE[0], y: MAVOITURE[1], t0: T.blinked2 - 0.05, n: 3 });
-  vueHaut(t, [MOI[0] + 120, cy, z, 0.10], [{ x: MOI[0], y: MOI[1], t0: P6, d: 2.2, R: TETE_R + 80, a: 1, trace: 1 }], [{ x: MOI[0], y: MOI[1], queue: 1, yeux: 'squeeze', lueur: 0.7 }, { x: DAME[0] + 60, y: DAME[1] - 10, bonnet: 1, manteau: '#5a2f4e', rot: 0.4 }]);
-  flocons(t, 60, true, 0.7);
 }
 // plan 7 : « Your head is mostly water. … your whole head becomes the antenna. » : la tête en transparence, l'eau, la tête-antenne
 function plan7(t) {
@@ -306,36 +434,6 @@ function plan7(t) {
   if (tout > 0.01) for (let j = 0; j < 7; j++) { const v = ((t - T.whole) * 0.9 - j * 0.28); if (v < 0) continue; const r = 360 + v * 900, A = tout * Math.max(0, 1 - v / 1.6);
     g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = `rgba(150,215,255,${0.8 * A})`; g.lineWidth = 9; g.beginPath(); g.arc(hx, hy, r, 0, TAU); g.stroke(); g.strokeStyle = `rgba(120,200,255,${0.25 * A})`; g.lineWidth = 40; g.stroke(); g.restore(); }
 }
-// plan 8 : « It only buys you a few car lengths. Engineers even simulated it. » : deux cercles, la bande gagnée, puis la carte de la simulation
-const MAIN_R = 1050, TETE_R = 1420;      // la main porte jusqu'à 1 050, la tête un tiers plus loin (≈ +35 %, « a few car lengths »)
-function plan8(t) {
-  const z = kf(t, [[C8, 0.36], [C9, 0.31, 'lin']]), cam = [MOI[0] + 150, MOI[1] + 250, z, 0.0];
-  const a1 = ss(C8, C8 + 0.4, t), a2 = ss(T.only, T.only + 0.4, t), bande = ss(T.few - 0.1, T.few + 0.3, t), sim = ss(T.engineers - 0.05, T.simulated + 0.2, t);
-  vueHaut(t, cam, [], [{ x: MOI[0], y: MOI[1], queue: 1, yeux: 'squeeze', cle: [-50, -40], lueur: 0.6 }], { nuit: '#3d4a6c', eclatFn: (x, y) => { const d = Math.hypot(x - MOI[0], y - MOI[1]); if (d < MAIN_R || d > TETE_R) return 0; return 0.55 * ss(T.few - 0.1 + 0.5 * (d - MAIN_R) / (TETE_R - MAIN_R), T.few + 0.15 + 0.5 * (d - MAIN_R) / (TETE_R - MAIN_R), t); }, lumiereExtra: l => {
-    if (sim > 0.01) { for (let j = 0; j < 6; j++) { const r0 = TETE_R * (1 - j / 6); const gr = l.createRadialGradient(MOI[0], MOI[1], 0, MOI[0], MOI[1], TETE_R * 1.1); gr.addColorStop(0, `rgba(255,120,80,${0.5 * sim})`); gr.addColorStop(0.45, `rgba(255,230,120,${0.35 * sim})`); gr.addColorStop(0.75, `rgba(120,255,170,${0.25 * sim})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); l.fillStyle = gr; l.beginPath(); l.ellipse(MOI[0], MOI[1], TETE_R * 1.1, TETE_R * 0.9, 0, 0, TAU); l.fill(); break; } } },
-    dessus: () => {
-      g.save(); g.globalCompositeOperation = 'lighter'; const lw = 6 / z ** 0.5;
-      g.setLineDash([30, 26]); g.strokeStyle = `rgba(200,220,255,${0.7 * a1})`; g.lineWidth = lw; g.beginPath(); g.arc(MOI[0], MOI[1], MAIN_R, 0, TAU); g.stroke(); g.setLineDash([]);
-      g.strokeStyle = `rgba(140,215,255,${0.95 * a2})`; g.lineWidth = lw * 1.4; g.beginPath(); g.arc(MOI[0], MOI[1], MAIN_R + (TETE_R - MAIN_R) * ss(T.only, T.few, t), 0, TAU); g.stroke();
-      if (bande > 0.01) { g.fillStyle = `rgba(120,200,255,${0.16 * bande})`; g.beginPath(); g.arc(MOI[0], MOI[1], TETE_R, 0, TAU); g.arc(MOI[0], MOI[1], MAIN_R, 0, TAU, true); g.fill();
-        }
-      if (sim > 0.01) { g.strokeStyle = `rgba(255,255,255,${0.16 * sim})`; g.lineWidth = 2 / z ** 0.5; for (let i = 0; i < 24; i++) { const a = i / 24 * TAU; g.beginPath(); g.moveTo(MOI[0], MOI[1]); g.lineTo(MOI[0] + TETE_R * 1.1 * Math.cos(a), MOI[1] + TETE_R * 0.9 * Math.sin(a)); g.stroke(); } for (let j = 1; j <= 6; j++) { g.beginPath(); g.ellipse(MOI[0], MOI[1], TETE_R * 1.1 * j / 6, TETE_R * 0.9 * j / 6, 0, 0, TAU); g.stroke(); } }
-      g.restore(); } });
-  // la source à l'écran, petite, en haut
-  if (sim > 0.01) { g.save(); g.globalAlpha = sim; g.font = '700 38px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.fillStyle = 'rgba(230,240,255,0.92)'; g.fillText('Based on a Siemens Simcenter simulation', 540, 250); g.restore(); }
-  flocons(t, 50, true, 0.6);
-}
-// plan 9 : « Then I looked around. Half the parking lot was thinking really hard. » : on monte, des ondes partout, comme la pluie sur un étang
-const FOULE = (() => { const F = []; for (let n = 0; n < 34; n++) { const k = Math.floor(rnd2(n, 61) * 9) - 4, x = (rnd2(n, 62) - 0.5) * 7200; F.push({ x, y: laneY(k) + (rnd2(n, 63) - 0.5) * 120, t0: 0, k: n }); } return F; })();
-function plan9(t) {
-  const z = kf(t, [[C9, 0.40], [T.half, 0.22], [TCART, 0.15, 'lin']]), rot = kf(t, [[C9, 0.1], [TCART, -0.12, 'lin']]);
-  const ondes = [], persos = [{ x: MOI[0], y: MOI[1], queue: 1, yeux: 'open', lookX: 0 }];
-  FOULE.forEach((f, n) => { const t0 = T.looked + 0.2 + rnd2(n, 64) * (TCART - T.looked - 1.2); persos.push({ x: f.x, y: f.y, s: 1, manteau: COULEURS[n % COULEURS.length], yeux: 'squeeze', bonnet: n % 5 === 0, lueur: ss(t0 - 0.3, t0, t) * (1 - ss(t0 + 1.2, t0 + 2, t)) }); ondes.push({ x: f.x, y: f.y, t0, d: 2.0, R: 1500, a: 0.85 });
-    if (n % 2 === 0 && !FEUX.some(q => q.id === 'f' + n)) { const i = Math.round((f.x + (rnd2(n, 65) - 0.5) * 2400) / SX), kk = Math.round((f.y - 530) / BLK) + (rnd2(n, 66) < 0.5 ? 0 : 1); FEUX.push({ id: 'f' + n, x: i * SX, y: rowY(kk, rnd2(n, 67) < 0.5 ? 0 : 1), t0: t0 + 0.5 + 0.4 * rnd2(n, 68), n: 2 }); } });
-  vueHaut(t, [MOI[0], MOI[1] - 300, z, rot], ondes, persos);
-  flocons(t, 60, true, 0.6);
-}
-
 // ================= grain, vignette, sous-titres, carton =================
 function grain(t) { g.save(); const f = Math.floor(t * 30); for (let i = 0; i < 1000; i++) { const x = rnd2(i, f * 3 + 1) * 1080, y = rnd2(i, f * 3 + 2) * 1920; g.fillStyle = rnd2(i, f * 3 + 3) < 0.5 ? 'rgba(255,255,255,0.028)' : 'rgba(0,0,0,0.045)'; g.fillRect(x, y, 2, 2); } g.restore(); }
 function vignette(a = 0.30, col = '8,12,26') { g.fillStyle = rad(540, 960, 620, 1380, [[0, `rgba(${col},0)`], [1, `rgba(${col},${a})`]]); g.fillRect(0, 0, 1080, 1920); }
@@ -379,12 +477,13 @@ window.draw = function (t) {
   g.fillStyle = '#10141c'; g.fillRect(0, 0, 1080, 1920);
   if (t < C2) plan1(t); else if (t < C2B) plan2(t); else if (t < C3) plan2b(t); else if (t < C4) plan3(t); else if (t < C5) plan4(t); else if (t < C6) plan5(t); else if (t < C6B) plan6(t); else if (t < C7) plan6b(t); else if (t < C8) plan7(t); else if (t < C9) plan8(t); else plan9(t);
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
-  vignette(0.30); grain(t);
+  vignette(0.32); grain(t);
+  SOUSY = t >= C4 && t < C5 ? 1300 : 1480;      // plan 4 : la tête de la dame occupe le bas
   sousTitres(t); carton(t);
 };
 window.timeline = () => ({ dur: window.DUR, prise: V.prise, events: [
-  { t: 0, name: 'debut' }, { t: 0.35, name: 'montee' }, { t: C2, name: 'plan_cle' }, ...P2.map((x, k) => ({ t: x, name: 'clic' + k })), { t: C2B, name: 'plan_haut' }, { t: C3, name: 'plan_dame' }, { t: T.held, name: 'leve' }, { t: P3, name: 'clic_dame' },
+  { t: 0, name: 'debut' }, { t: 0.95, name: 'montee' }, { t: C2, name: 'plan_cle' }, ...P2.map((x, k) => ({ t: x, name: 'clic' + k })), { t: C2B, name: 'plan_haut' }, { t: C3, name: 'plan_dame' }, { t: T.held, name: 'leve' }, { t: P3D, name: 'clic_dame' },
   { t: C4, name: 'plan_rangee' }, { t: T.blinked1 - 0.30, name: 'bip_dame' }, { t: C5, name: 'plan_poitrine' }, { t: P5, name: 'clic_poitrine' }, { t: C6, name: 'plan_tempe' }, { t: P6, name: 'clic_tempe' },
   { t: C6B, name: 'plan_trois_rangs' }, { t: T.blinked2 - 0.05, name: 'bip_moi' }, { t: C7, name: 'plan_eau' }, { t: T.water, name: 'eau' }, { t: T.it1, name: 'impulsion' }, { t: T.whole, name: 'antenne' },
-  { t: C8, name: 'plan_cercles' }, { t: T.few, name: 'longueurs' }, { t: T.engineers, name: 'simulation' }, { t: C9, name: 'plan_foule' }, ...FOULE.map((f, n) => ({ t: T.looked + 0.2 + rnd2(n, 64) * (TCART - T.looked - 1.2), name: 'goutte' + n })), { t: TCART, name: 'carton' }, { t: ENVOI[0], name: 'envoi' }, { t: TCLIN, name: 'clin' }] });
+  { t: C8, name: 'plan_cercles' }, { t: T.few, name: 'longueurs' }, { t: T.few + 0.3, name: 'simulation' }, { t: C9, name: 'plan_foule' }, ...FOULE.map((f, n) => ({ t: f.t0, name: 'goutte' + n })), { t: TCART, name: 'carton' }, { t: ENVOI[0], name: 'envoi' }, { t: TCLIN, name: 'clin' }] });
 </script></body></html>
