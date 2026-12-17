@@ -22,3 +22,5 @@ Procédés : geste du quotidien qui rate, au « je », dès la première phrase 
 - La voix est accélérée de 6 %.
 - Aucun juge séparé des images ni de la voix (mode fait main). Le film est lu par un fil séparé avant d'être montré à h, puis jugé sur l'export avant la sortie.
 - Claude n'entend pas le mix : l'oreille de h juge la voix et les sons.
+- Juge v2 (`/mnt/project-files/relectures/en_ep152/juge_film_v2.json`, 17/12 12:57Z) : 0 grave ; six points corrigés en v3 (cercle de la tête à +35 % de celui de la main et même échelle partout, « Based on a Siemens Simcenter simulation », deux clignotements nets 0,3 s avant « blinked », clé à la poitrine, caméra qui avance sur la dame, bips −6 dB sur « back »).
+- Juge v3 (`juge_film_v3.json`, 13:03Z) : 0 grave, R02 et R29 au niveau ; mineur : bips du final sous « thinking really hard ». v3b : même image, mix où les bips du final ne tombent qu'entre les mots (`/mnt/project-files/videos/cle_tete/Cle_tete_v3b.mp4`, −14,3 LUFS, 0 bloquant).
