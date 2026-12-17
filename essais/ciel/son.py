@@ -54,14 +54,14 @@ def main():
     noir, habit, compte, part2, auto_r = e("noir"), e("habit"), e("compte"), e("part2"), e("auto_retour")      # le retrait : entre « just a habit. » et la fin de « They were counting. », la voix est presque seule
     # --- la nuit au bord de l'étang : à peine là tant que la maison vit (le juge entendait un scintillement de banque de sons à l'ouverture), présente quand elle s'est tue
     brut = rec("etang"); et = crete(bande(brut, 150, 9000)); sourd = bande(brut, 150, 2600); sourd = sourd / (np.abs(bande(brut, 150, 9000)).max() or 1)
-    niveau = courbe([(0, -41), (3.0, -37), (eteint - 0.3, -37), (eteint + 0.4, -26), (noir, -26), (noir + 1.2, -30), (habit, -30), (habit + 0.5, -42), (auto_r - 0.8, -42), (auto_r + 0.6, -31), (DUR, -31)], T)
+    niveau = courbe([(0, -41), (3.0, -37), (eteint - 0.3, -37), (eteint + 0.4, -26), (noir, -26), (noir + 1.2, -30), (habit, -30), (habit + 0.5, -42), (auto_r - 0.8, -42), (auto_r + 0.6, -35), (DUR, -35)], T)
     ouvert = ss(eteint - 0.3, eteint + 0.4, T)      # tant que la maison vit, les grillons restent sourds (plus d'aigu cristallin à l'ouverture)
     amb += (boucle(sourd, 4.0, 60.0, N, xf=1.5)[:N] * (1 - ouvert)[:, None] + boucle(et, 4.0, 60.0, N, xf=1.5)[:N] * ouvert[:, None]) * niveau[:, None]
 
     # --- le piano (mi mineur, 60 à la noire, mesures de 4 s : posé pour qu'une mesure tombe sur l'interrupteur, la suivante sur la nuit)
     p = lire(f"{SON}/m_reflections.mp3", ss=MUSIQUE_A or None); d0 = int(MUSIQUE_T * SR); p = np.pad(p, ((d0, 0), (0, 0)))[:N]; p = np.pad(p, ((0, max(0, N - len(p))), (0, 0)))
     p = p / rms(p[np.abs(p).max(1) > 0.005]); p *= ss(MUSIQUE_T, MUSIQUE_T + 0.35, T)[:, None]
-    mus += p * db(-2) * courbe([(0, -28), (eteint - 0.4, -28), (eteint + 0.1, -34), (noir - 0.3, -34), (noir + 0.4, -29), (habit, -29), (habit + 0.5, -47), (auto_r - 0.5, -47), (auto_r + 0.5, -27), (retour - 0.3, -24), (retour + 0.4, -20.5), (DUR, -20.5)], T)[:, None]
+    mus += p * db(-2) * courbe([(0, -28), (eteint - 0.4, -28), (eteint + 0.1, -34), (noir - 0.3, -34), (noir + 0.4, -29), (habit, -29), (habit + 0.5, -47), (auto_r + 0.7, -47), (auto_r + 1.9, -27), (retour - 0.3, -24), (retour + 0.4, -20.5), (DUR, -20.5)], T)[:, None]
 
     # --- la pluie d'étoiles : un souffle d'air qui monte avec le débit, coupé net à l'interrupteur
     pluie = np.array(TL["pluie"], float); pluie /= pluie.max() or 1
@@ -71,18 +71,20 @@ def main():
 
     # --- les souvenirs, à travers la vitre : mats, sans aigu
     dedans = lambda nom, hi: crete(bande(rec(nom), 90, hi))
-    coup(fx, dedans("grille_pain", 2600), e("toast"), -21, fo=0.15)
-    frappe(fx, dedans("porte_claque", 1700), e("clac"), -15, avant=0.12, fo=0.5)
-    coup(fx, dedans("rire_pere", 1500), e("rire"), -23, fo=0.2)
+    coup(fx, dedans("grille_pain", 2200), e("toast"), -25, fo=0.15)
+    frappe(fx, dedans("porte_claque", 1500), e("clac"), -16, avant=0.12, fo=0.5)
+    # pas de rire enregistré sous les blagues du père : le juge l'entendait « artificiel, forcé » (v7) ; l'image suffit
 
     # --- la voiture : elle démarre et s'éloigne ; elle revient
     moteur = dedans("moteur_demarre", 2200); passe = crete(bande(rec("auto_passe"), 80, 2400)); vient = crete(bande(rec("auto_arrive"), 80, 2600))
     pp = int(np.argmax(np.abs(passe).max(1))) / SR
     for nom, g in (("auto_part", -23), ("auto_part2", -24)):
         coup(fx, moteur, e(nom), g, fo=0.6, dur=1.3); poser(fx, passe, e(nom) + 0.55, pp, pp + 2.6, g - 1, fi=0.5, fo=2.0)
-    arret = 9.45      # seconde de l'enregistrement où la voiture s'arrête
-    poser(fx, vient, e("auto_visite") - 2.0, arret - 2.0, arret + 0.25, -24, fi=1.0, fo=0.25)
-    poser(fx, vient, auto_r - 2.3, arret - 2.3, arret + 0.25, -17, fi=1.3, fo=0.25)      # dans le silence, après la main arrêtée : on l'entend avant de voir ses phares
+    arret = 9.0      # seconde de l'enregistrement où la voiture s'arrête ; avant, le moteur monte (4 à 8,6 s) ; après, le frein à main (9,75 s) et la portière (10,25 s)
+    poser(fx, vient, e("auto_visite") - 1.7, arret - 1.7, arret + 0.4, -25, fi=1.2, fo=0.3)
+    # la fin : dans le silence, après la main arrêtée, un moteur qui MONTE et s'arrête (le juge v7 entendait une voiture qui s'éloigne : on jouait la décrue), puis la portière
+    monte = vient * courbe([(0, -9), (arret - 2.9, -9), (arret - 0.5, 0), (20, 0)], np.arange(len(vient)) / SR)[:, None]
+    poser(fx, monte, auto_r - 2.9, arret - 2.9, None, -15, fi=1.2, fo=0.2)
 
     # --- « Then you move out. » : l'interrupteur
     clic = crete(rec("interrupteur")); doux = crete(bande(rec("interrupteur"), None, 3000))      # de loin, un interrupteur est mat

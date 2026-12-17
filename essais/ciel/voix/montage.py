@@ -14,7 +14,7 @@ SCRIPT = json.load(open(os.path.join(RACINE, 'episodes', 'en_ep154_emptysky', 's
 # silence voulu APRÈS le mot (secondes) ; les autres pauses de la prise sont ramenées à 0,13 s
 GAPS = {'dad.': 0.6, 'kid,': 0.15, 'toast,': 0.2, 'doors,': 0.2, 'jokes.': 0.5, 'full.': 0.6, 'out.': 1.2, 'gone.': 0.9, 'year.': 0.5, 'leave,': 0.15, 'sight.': 0.7, 'habit.': 0.9}      # texte v6 (au « je »)
 GAPS.update(json.loads(os.environ.get('GAPS_JSON', '{}')))
-FIN = 3.9                      # image tenue après le dernier mot : la main arrêtée, les phares qui reviennent, la chambre qui se rallume
+FIN = 6.15                     # image tenue après le dernier mot : la main arrêtée, la voiture qui revient, je marche vers eux, la chambre se rallume, une seconde de tenue
 mots = json.load(open(f'{H}/mots_{P}.json'))
 # v4 (17/12, h 15:30 « la manière de l'expliquer ») : une phrase dite dans la prise et retirée du film ; la source reste écrite à l'écran
 COUPE = os.environ.get('COUPE', '')

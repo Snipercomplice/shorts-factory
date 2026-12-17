@@ -43,10 +43,11 @@ const T_LOIN = MOTS ? mot("sight.")[1] : 29.6;                // « out of sight
 const T_HABIT = MOTS ? mot("habit.")[1] : 32.1;
 const T_COMPTE = MOTS ? mot("They")[0] : 33.4;                // « They were counting. » : on remonte vers ce qu'il reste d'étoiles
 window.DUR = MOTS ? VOIX.dur : 37.9;
-const T_ARRIVE = window.DUR - 0.75, T_SEULE = T_ARRIVE - 1.9;                               // pas de dernière phrase : la main s'arrête, on remonte vers le ciel, la dernière étoile se détache
-const T_RETOUR = T_COMPTE + 3.3, D_SEULE = T_ARRIVE + 0.06 - T_SEULE;      // la voiture revient pendant qu'on est encore sur eux ; la dernière étoile rentre quand on a reculé
+const T_ARRIVE = window.DUR - 1.15, T_SEULE = T_ARRIVE - 1.9;      // la chambre se rallume, puis une seconde de tenue avant la boucle                               // pas de dernière phrase : la main s'arrête, on remonte vers le ciel, la dernière étoile se détache
+const T_RETOUR = T_COMPTE + 3.5, D_SEULE = T_ARRIVE + 0.06 - T_SEULE;      // la voiture revient pendant qu'on est encore sur eux ; la dernière étoile rentre quand on a reculé
 const T_KID = MOTS ? mot("As")[0] + 0.2 : 4.6;                // « As a kid » : on s'approche de la maison
 const T_TOAST = MOTS ? mot("burnt")[0] : 6.5, T_PORTES = MOTS ? mot("slammed")[0] : 8.7, T_BLAGUES = MOTS ? mot("dad's")[0] : 10.1;      // les trois souvenirs, en ombres dans les fenêtres
+const T_SORT = T_RETOUR + 0.85, D_MARCHE = 1.6;      // je descends de voiture et je marche jusqu'à eux
 const T_RIRE = MOTS ? mot("jokes.")[1] + 0.35 : 12.2, T_PLEIN = MOTS ? mot("sky")[0] : 14.3;      // puis on recule : « the sky looked full »
 const JOURS_ENFANCE = 5913, JOURS_RESTE = 350;
 
@@ -61,12 +62,19 @@ function courbe(t, K) {      // cubique monotone (Fritsch-Carlson) : pas d'arrê
   return (2 * u3 - 3 * u2 + 1) * K[i][1] + (u3 - 2 * u2 + u) * h * m[i] + (-2 * u3 + 3 * u2) * K[i + 1][1] + (u3 - u2) * h * m[i + 1];
 }
 function camera(t) {      // [temps, zoom, horizon, x du monde au centre de l'image] ; le zoom s'interpole en logarithme
-  const K = [[-1, 1.42, 1215, 0], [T_KID, 1.42, 1215, 0], [T_TOAST, 9.0, 1580, -18], [T_RIRE, 9.8, 1590, -18], [T_PLEIN, 1.22, 1215, 0], [T_DEPART - 0.3, 1.15, 1215, 0],
+  const K = [[-1, 1.42, 1215, 0], [T_KID, 1.42, 1215, 0],
+    [T_TOAST, 15, 1490, -36], [T_PORTES - 0.25, 15.6, 1518, -36],                      // la fenêtre de la cuisine, en grand
+    [T_PORTES + 0.12, 9.4, 1585, -18], [T_BLAGUES - 0.45, 9.6, 1590, -18],             // on recule : la chambre en haut, la cuisine en bas
+    [T_BLAGUES - 0.05, 15.4, 1509, -36], [T_RIRE, 16.3, 1550, -36],                    // de nouveau la cuisine
+    [T_PLEIN, 1.22, 1215, 0], [T_DEPART - 0.3, 1.15, 1215, 0],
     [T_NOIR - 0.25, 0.72, 1330, 0], [T_NOIR + D_NOIR + 0.1, 0.715, 1330, 0], [T_VISITE + 0.9, 1.3, 1240, 0],
-    [T_SIGNE, 12.5, 1258, 36], [T_COMPTE + 0.3, 22.5, 1378, 35.6], [T_RETOUR - 0.25, 24, 1386, 35.6], [T_ARRIVE - 0.1, 1.5, 1222, 0], [window.DUR, 1.42, 1215, 0]];
+    [T_SIGNE, 12.5, 1258, 36], [T_COMPTE + 0.3, 22.5, 1378, 35.6], [T_RETOUR - 0.4, 24, 1386, 35.6],
+    [T_RETOUR + 1.0, 5.4, 1262, 74], [T_SORT + D_MARCHE + 0.3, 6.2, 1268, 52],         // la maison et la voiture : je marche vers eux
+    [T_ARRIVE + 0.5, 1.5, 1220, 2], [window.DUR - 0.15, 1.42, 1215, 0]];
   const c = (j, f) => courbe(t, K.map((k) => [k[0], f ? f(k[j]) : k[j]]));
   const z = Math.exp(c(1, Math.log)), hy = c(2), b = 12 * rampe(z, 1.6, 6);      // de près, on voit la berge entre la maison et l'eau
-  return { z, hy, cx: c(3), b, eau: hy + b * z };
+  const k = clac(t), dt = t - T_CLAC;      // la porte claque : toute l'image tremble
+  return { z, hy: hy + 6 * k * Math.cos(dt * 83), cx: c(3) + 9 / z * k * Math.sin(dt * 64), b, eau: hy + b * z };
 }
 
 // ---------- le ciel : une bande de Voie lactée qui passe au-dessus de la maison ----------
@@ -214,7 +222,7 @@ function gens(g, t, L, C, plus) {
   g.beginPath(); g.moveTo(-5, -148); g.bezierCurveTo(-9, -144.5, -17.5, -144, -20.5, -137.5); g.bezierCurveTo(-22, -125, -20, -112, -20.6, -100); g.quadraticCurveTo(-21, -88, -18.8, -78); g.lineTo(18.8, -78); g.quadraticCurveTo(21, -88, 20.6, -100); g.bezierCurveTo(20, -112, 22, -125, 20.5, -137.5); g.bezierCurveTo(17.5, -144, 9, -144.5, 5, -148); g.closePath(); plein();      // gilet : épaules tombantes, un peu de ventre
   rect(-4.6, -153, 9.2, 8);
   g.save(); g.translate(1.6 + 1.5 * b, -161); g.rotate(0.07 + 0.10 * b); ovale(0, 0, 9.2, 11.3); ovale(-9.5, 1.6, 2.2, 3.7, -0.15); ovale(9.5, 1.6, 2.2, 3.7, 0.15); g.restore();      // la tête penche vers elle
-  bras(-19, -137, [-23.5, -111], [-22, -87], [-27.5, -113], [-33.5, -131], L.bras, 0.13 * L.signe * Math.sin(L.ph * 3.6 + 1.1), 8, -1);
+  bras(-19, -137, [-23.5, -111], [-22, -87], [-27.5, -113], [-33.5, -131], L.bras * (1 - 0.85 * L.avance), 0.13 * L.signe * Math.sin(L.ph * 3.6 + 1.1), 8, -1);
   g.restore();
   // --- elle
   g.save(); g.translate(X_ELLE - 0.7 * b, 0); g.scale(0.25, 0.25); g.rotate(-0.04 - 0.035 * b + sway);
@@ -222,7 +230,7 @@ function gens(g, t, L, C, plus) {
   g.beginPath(); g.moveTo(-4, -134); g.bezierCurveTo(-8, -131, -13.5, -130.5, -15.5, -125); g.bezierCurveTo(-16.5, -112, -14, -100, -14.5, -90); g.bezierCurveTo(-17, -75, -19.5, -62, -20.5, -47); g.quadraticCurveTo(0, -44.5, 20.5, -47); g.bezierCurveTo(19.5, -62, 17, -75, 14.5, -90); g.bezierCurveTo(14, -100, 16.5, -112, 15.5, -125); g.bezierCurveTo(13.5, -130.5, 8, -131, 4, -134); g.closePath(); plein();      // gilet et jupe
   rect(-3.4, -139.5, 6.8, 7.5);
   g.save(); g.translate(-1 - 2.2 * b, -146.5); g.rotate(-0.07 - 0.20 * b); ovale(0, 0, 8.3, 10); ovale(0, -1.6, 9.1, 9.5); ovale(3.6, -11, 4.7, 4.4); g.restore();      // la tête, les cheveux, le chignon ; elle la pose contre lui
-  bras(14.5, -126, [18.5, -104], [17.5, -84], [24, -118], [27, -143], L.bras, 0.36 * L.signe * Math.sin(L.ph * 7.2), 6.6, 1);
+  bras(14.5, -126, [18.5, -104], [17.5, -84], [24, -118], [27, -143], L.bras * (1 - 0.5 * L.avance), 0.36 * L.signe * Math.sin(L.ph * 7.2), 6.6, 1);
   g.restore();
   // --- son bras à lui autour d'elle : la main posée sur son épaule
   g.save(); g.translate(X_LUI, 0); g.scale(0.25, 0.25); g.lineWidth = 8.4 + plus; g.beginPath(); g.moveTo(17, -137); g.quadraticCurveTo(36, -138.5, 52, -127.5 + 2 * b); g.stroke(); ovale(55, -125.5 + 2 * b, 4.6, 3.3, 0.5); g.restore();
@@ -286,14 +294,19 @@ function cuisine(g, t) {      // fenêtre du bas : x de -53 à -19, y de -64 à 
     g.globalAlpha = 1;
   }
 }
-function chambre(g, t) {      // fenêtre du haut : x de -13 à 13, y de -142 à -112. « on slammed doors » : quelqu'un traverse la pièce à grands pas, la queue de cheval qui suit
-  const u = (t - T_PORTES + 0.15) / 0.66; if (u <= 0 || u >= 1) return;
-  g.fillStyle = OMBRE; g.strokeStyle = OMBRE; g.lineCap = "round"; const x = li(-20, 20, u), y = -127.5 + 0.9 * Math.abs(Math.sin(u * 9.4));
-  g.save(); g.translate(x, -111); g.rotate(0.10); g.translate(-x, 111);
-  torse(g, x, y, 4.2, -110); tete(g, x + 0.5, y - 1.5, 3.2, "", 0.1);
-  g.beginPath(); g.moveTo(x - 1.6, y - 6.9); g.quadraticCurveTo(x - 6.8, y - 7.2, x - 7.4, y - 0.6); g.quadraticCurveTo(x - 4.6, y - 3.6, x - 1.8, y - 3.2); g.closePath(); g.fill();
-  membre(g, [[x + 3.6, y + 1.8], [x + 6.2, y + 6.5], [x + 9.2, y + 4.2]], 1.9, 1.1);
-  g.restore();
+function chambre(g, t) {      // fenêtre du haut : x de -13 à 13, y de -142 à -112. « on slammed doors » : quelqu'un traverse la pièce à grands pas, sort par la droite, et la porte claque derrière
+  g.fillStyle = OMBRE; g.strokeStyle = OMBRE; g.lineCap = "round";
+  const u = (t - (T_CLAC - 1.0)) / 0.92;
+  if (u > 0 && u < 1) {
+    const x = li(-20, 15, u), y = -127.6 + 1.0 * Math.abs(Math.sin(u * 11));
+    g.save(); g.translate(x, -111); g.rotate(0.11); g.translate(-x, 111);
+    torse(g, x, y, 4.7, -110); tete(g, x + 0.6, y - 1.6, 3.4, "", 0.12);
+    const q = 0.9 * Math.sin(u * 11); g.beginPath(); g.moveTo(x - 1.6, y - 7.4); g.quadraticCurveTo(x - 7.2, y - 7.8 + q, x - 8.2, y - 0.4 + q); g.quadraticCurveTo(x - 4.8, y - 3.8, x - 1.8, y - 3.4); g.closePath(); g.fill();      // la queue de cheval, qui suit
+    membre(g, [[x + 4.0, y + 2], [x + 5.6, y + 7.6], [x + 8.4, y + 10.5 + q]], 2.0, 1.3); membre(g, [[x - 4.0, y + 2], [x - 5.8, y + 8], [x - 4.4, y + 12 - q]], 2.0, 1.3);      // les poings serrés
+    g.restore();
+  }
+  const la = rampe(t, T_CLAC - 1.0, T_CLAC - 0.85) * (1 - rampe(t, T_BLAGUES - 0.5, T_BLAGUES - 0.25));
+  if (la > 0.01) { const w = li(1.0, 8.2, rampe(t, T_CLAC - 0.12, T_CLAC)); g.globalAlpha = la; g.fillRect(13.2 - w, -142, w, 31); g.globalAlpha = 1; }      // la porte, à droite : de chant tant qu'elle est ouverte, de face quand elle a claqué
 }
 const T_CLAC = T_PORTES + 0.52;      // la porte claque : la fenêtre tremble, la lumière saute
 const clac = (t) => t < T_CLAC ? 0 : Math.exp(-(t - T_CLAC) * 7.5);
@@ -322,7 +335,8 @@ function maison(g, t, lumiere) {
     const gl = g.createRadialGradient(36, -44, 0, 36, -44, 11); gl.addColorStop(0, "rgba(255,252,236,0.95)"); gl.addColorStop(0.3, "rgba(255,244,214,0.4)"); gl.addColorStop(1, "rgba(255,240,200,0)"); g.fillStyle = gl; g.fillRect(25, -55, 22, 22);
     g.restore();
     g.strokeStyle = `rgba(255,206,150,${0.26 * po})`; g.lineWidth = 0.9; g.strokeRect(20.3, -52.7, 31.4, 53);      // le chambranle, pris par la lumière
-    g.save(); g.globalAlpha = rampe(po, 0.35, 1); gens(g, t, lumiere, "rgba(255,188,110,0.6)", 3.4);
+    g.save(); g.globalAlpha = rampe(po, 0.35, 1); g.translate(4.5 * lumiere.avance, 0);      // à la fin ils sortent sur le seuil, vers la voiture
+    gens(g, t, lumiere, "rgba(255,188,110,0.6)", 3.4);
     if (lumiere.eclat > 0.02) { g.save(); g.translate(0.62, -0.12); gens(g, t, lumiere, `rgba(255,238,206,${cl(1.1 * lumiere.eclat)})`, 0); g.restore(); }      // les phares les prennent de côté
     gens(g, t, lumiere, "#07090f", 0); g.restore();
     g.save(); g.globalCompositeOperation = "lighter"; g.fillStyle = "rgba(255,236,196,0.85)";      // des papillons de nuit dans la lumière : on ne les voit que de près
@@ -347,6 +361,11 @@ function maison(g, t, lumiere) {
     if (a > 0.01) { g.strokeStyle = `rgba(255,206,150,${0.2 * cl(a)})`; g.lineWidth = 0.6; g.strokeRect(x - w / 2 - 0.3, y - h / 2 - 0.3, w + 0.6, h + 0.6); }
   };
   fen(-36, -46, 34, 36, lumiere.bas, "#ffd591", 200, cuisine);       // la pièce des parents, en bas
+  for (let i = 0; i < 8; i++) {      // le toast brûlé : la fumée s'échappe par le haut de la fenêtre et monte le long du mur
+    const age = t - T_TOAST - 0.55 - i * 0.24; if (age <= 0 || age > 2.4) continue;
+    const fx = -31 + 3 * Math.sin(age * 2.1 + i) + 2.4 * age, fy = -65 - 12 * age, r = 3 + 4.5 * age, al = 0.2 * cl(age * 3) * cl(1 - age / 2.4) * (1 - rampe(t, T_PORTES + 0.3, T_PORTES + 1.1));
+    const gf = g.createRadialGradient(fx, fy, 0, fx, fy, r); gf.addColorStop(0, `rgba(196,186,176,${al})`); gf.addColorStop(1, "rgba(196,186,176,0)"); g.fillStyle = gf; g.fillRect(fx - r, fy - r, 2 * r, 2 * r);
+  }
   const k = clac(t), jx = 1.1 * k * Math.sin((t - T_CLAC) * 62);
   g.save(); g.translate(jx, 0); fen(0, -127, 26, 30, lumiere.haut * (1 - 0.5 * k), "#ffe6b0", 250, chambre); g.restore();       // la chambre, sous le toit
   // les planches du mur : elles ne se voient que de près, quand une lumière les rase
@@ -391,6 +410,26 @@ function paysage(g, t, lumiere) {
     const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(150,172,205,${0.20 * (1 - u) * cl(u * 8)})`); gr.addColorStop(1, "rgba(150,172,205,0)"); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r);
   }
   voiture(g, t, lumiere);
+  moi(g, t, "rgba(255,188,110,0.55)", 3.4); moi(g, t, "#07090f", 0);
+}
+
+// ---------- moi, à la fin : je descends de voiture et je marche jusqu'à eux (la queue de cheval de la chambre, vingt ans après) ----------
+function moi(g, t, C, plus) {
+  if (t < T_SORT) return;
+  const p = cl((t - T_SORT - 0.2) / D_MARCHE), q = 1 - Math.pow(1 - p, 1.5), x = li(104, 52.6, q), y = li(-7.5, 0, rampe(q, 0, 0.7));
+  const pas = (104 - x) / 7.2 * Math.PI, m = Math.sin(pas) * (1 - rampe(p, 0.8, 1)), tend = rampe(p, 0.62, 0.95);      // les bras se tendent vers eux
+  g.save(); g.globalAlpha = rampe(t, T_SORT, T_SORT + 0.25); g.translate(x, y - 0.35 * Math.abs(m)); g.scale(0.25, 0.25); g.rotate(-0.05 * (1 - tend));
+  g.fillStyle = C; g.strokeStyle = C; g.lineCap = "round"; g.lineJoin = "round";
+  const plein = () => { g.fill(); if (plus) { g.lineWidth = plus; g.stroke(); } };
+  [-1, 1].forEach((c) => { const a = 0.4 * m * c; g.save(); g.translate(c * 3.6, -66); g.rotate(a); g.lineWidth = 8 + plus; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 60); g.stroke(); g.beginPath(); g.ellipse(-3.5, 62.5, 6.5, 3, 0, 0, 6.283); plein(); g.restore(); });      // les jambes
+  g.beginPath(); g.moveTo(-4, -140); g.bezierCurveTo(-8, -137, -12.5, -136.5, -14, -131); g.bezierCurveTo(-15, -112, -14, -86, -16.5, -60); g.lineTo(16.5, -60); g.bezierCurveTo(14, -86, 15, -112, 14, -131); g.bezierCurveTo(12.5, -136.5, 8, -137, 4, -140); g.closePath(); plein();      // le manteau
+  g.beginPath(); g.rect(-3.3, -146, 6.6, 8); plein();
+  g.beginPath(); g.ellipse(-1.2, -154.5, 8.3, 9.9, 0, 0, 6.283); plein();
+  g.beginPath(); g.moveTo(4.5, -161); g.quadraticCurveTo(15 + 2 * m, -160, 16.5 + 3 * m, -142); g.quadraticCurveTo(10, -150, 5.5, -151.5); g.closePath(); plein();      // la queue de cheval
+  g.lineWidth = 6.6 + plus;
+  g.beginPath(); g.moveTo(-9, -132); g.lineTo(li(-11 - 9 * m, -22, tend), li(-108, -124, tend)); g.lineTo(li(-9 - 16 * m, -40, tend), li(-86, -128, tend)); g.stroke();
+  g.beginPath(); g.moveTo(9, -132); g.lineTo(li(11 + 9 * m, -6, tend), li(-108, -112, tend)); g.lineTo(li(9 + 16 * m, -26, tend), li(-86, -108, tend)); g.stroke();
+  g.restore();
 }
 
 // ---------- moi : la voiture. Garée sous l'arbre tant que je suis là ; feux rouges quand je pars, phares quand je reviens ----------
@@ -403,7 +442,7 @@ function auto(t) {      // où elle est, si on la voit, dans quel sens elle rega
   if (t < T_AUTO_V - D_VIENT) return va(T_AUTO1);
   if (t < T_AUTO2) return vient(T_AUTO_V, T_AUTO_V + 0.55);
   if (t < T_RETOUR - D_VIENT) return va(T_AUTO2);
-  return vient(T_RETOUR, T_ARRIVE + 0.1);      // les phares restent sur la maison jusqu'à ce que la chambre se rallume
+  return vient(T_RETOUR, T_SORT + 0.15);      // les phares s'éteignent quand je descends
 }
 function voiture(g, t, L) {
   const v = auto(t); if (v.a < 0.01) return;
@@ -453,7 +492,8 @@ function lumieres(t, f) {
   const dep1 = rampe(t, T_DEPART + 0.7, T_DEPART + 1.1) * (1 - rampe(t, T_NOIR - 0.2, T_NOIR + 0.6)), retour = rampe(t, T_RETOUR - 1.0, T_RETOUR - 0.5);
   const signe = Math.max(dep1, rampe(t, T_PART2 + 0.5, T_PART2 + 0.9));      // au deuxième départ le signe ne s'efface pas : il ralentit (phase), puis s'arrête
   const bras = Math.max(cl(dep1 * 1.5), rampe(t, T_PART2 + 0.4, T_PART2 + 0.9) * (1 - rampe(t, T_COMPTE + 1.4, T_COMPTE + 2.7)), retour);
-  return { haut: Math.max(0, h), bas: 0.72 + 0.03 * Math.sin(t * 2.3), porte, signe, bras, ph: phase(t), blottie: rampe(t, T_COMPTE + 0.9, T_COMPTE + 2.2) * (1 - retour) };
+  const avance = rampe(t, T_SORT + 0.3, T_SORT + 1.5);
+  return { haut: Math.max(0, h), bas: 0.72 + 0.03 * Math.sin(t * 2.3), porte, signe: signe * (1 - avance), bras, avance, ph: phase(t), blottie: rampe(t, T_COMPTE + 0.9, T_COMPTE + 2.2) * (1 - retour) };
 }
 
 // ---------- le haut de l'image (tout ce qui est au-dessus de l'eau), rendu à part pour être reflété ----------
@@ -622,7 +662,7 @@ window.draw = function (t) {
 window.timeline = function () {
   const pluie = []; for (let t = 0; t < window.DUR; t += 0.1) pluie.push(arrive(t + 0.1) - arrive(t));
   const ev = [{ name: "eteint", t: T_DEPART }, { name: "part", t: T_DEPART + 0.5 }, { name: "noir", t: T_NOIR }, { name: "part2", t: T_PART2 }, { name: "signe", t: T_SIGNE }, { name: "habit", t: T_HABIT }, { name: "compte", t: T_COMPTE }, { name: "seule_part", t: T_SEULE }, { name: "seule_arrive", t: arriveeDe(SEULE) },
-    { name: "toast", t: T_TOAST + 0.18 }, { name: "clac", t: T_CLAC }, { name: "rire", t: T_BLAGUES + 0.55 }, { name: "auto_part", t: T_AUTO1 }, { name: "auto_visite", t: T_AUTO_V }, { name: "auto_part2", t: T_AUTO2 }, { name: "auto_retour", t: T_RETOUR }, { name: "main_arret", t: T_COMPTE + 0.8 }];
+    { name: "toast", t: T_TOAST + 0.18 }, { name: "clac", t: T_CLAC }, { name: "rire", t: T_BLAGUES + 0.55 }, { name: "auto_part", t: T_AUTO1 }, { name: "auto_visite", t: T_AUTO_V }, { name: "auto_part2", t: T_AUTO2 }, { name: "auto_retour", t: T_RETOUR }, { name: "main_arret", t: T_COMPTE + 0.8 }, { name: "descend", t: T_SORT }, { name: "bras", t: T_SORT + 0.2 + D_MARCHE }];
   HEROS.forEach((e, i) => ev.push({ name: "heros_" + i, t: arriveeDe(e) }));
   VISITES.forEach((e, i) => { ev.push({ name: "visite_part_" + i, t: e.td }); ev.push({ name: "visite_" + i, t: arriveeDe(e) }); });
   return { dur: window.DUR, events: ev.sort((a, b) => a.t - b.t), pluie };
