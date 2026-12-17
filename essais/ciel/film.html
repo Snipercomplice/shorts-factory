@@ -63,7 +63,7 @@ function courbe(t, K) {      // cubique monotone (Fritsch-Carlson) : pas d'arrê
 function camera(t) {      // [temps, zoom, horizon, x du monde au centre de l'image] ; le zoom s'interpole en logarithme
   const K = [[-1, 1.42, 1215, 0], [T_KID, 1.42, 1215, 0], [T_TOAST, 9.0, 1580, -18], [T_RIRE, 9.8, 1590, -18], [T_PLEIN, 1.22, 1215, 0], [T_DEPART - 0.3, 1.15, 1215, 0],
     [T_NOIR - 0.25, 0.72, 1330, 0], [T_NOIR + D_NOIR + 0.1, 0.715, 1330, 0], [T_VISITE + 0.9, 1.3, 1240, 0],
-    [T_SIGNE, 13.5, 1262, 36], [T_RETOUR - 0.25, 16.5, 1268, 36], [T_ARRIVE - 0.1, 1.5, 1222, 0], [window.DUR, 1.42, 1215, 0]];
+    [T_SIGNE, 12.5, 1258, 36], [T_COMPTE + 0.3, 22.5, 1378, 35.6], [T_RETOUR - 0.25, 24, 1386, 35.6], [T_ARRIVE - 0.1, 1.5, 1222, 0], [window.DUR, 1.42, 1215, 0]];
   const c = (j, f) => courbe(t, K.map((k) => [k[0], f ? f(k[j]) : k[j]]));
   const z = Math.exp(c(1, Math.log)), hy = c(2), b = 12 * rampe(z, 1.6, 6);      // de près, on voit la berge entre la maison et l'eau
   return { z, hy, cx: c(3), b, eau: hy + b * z };
