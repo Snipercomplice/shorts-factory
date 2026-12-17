@@ -53,3 +53,14 @@ Procédés : image qui porte le sens (chaque étoile = un jour), lumière et par
 - Voix : Kore, prise D (46 s brute, montée à 40,0 s), whisper small et medium : tous les mots y sont.
 - Sons : mêmes sources ; retrait entre « just a habit. » et « They were counting. » ; piano baissé de 2 dB ; grave raccourci. Mix −14,9 LUFS, 0 bloquant, 0 point à revoir.
 - Preuve de réaction pour l'image ajoutée : Deanna Dikeman, « Leaving and Waving » (sources.md).
+
+## v7 (17/12, soir) : l'émotion dans l'image
+- Juge sur la v6 (17/12 18:05Z, `juge_film_v6.json`) : barre non atteinte. « C'est la voix qui touche, pas l'image » : les souvenirs sont entendus et jamais vus, les parents font moins de 5 % de la hauteur, la lanterne se lit comme des lucioles, la dernière phrase double l'image.
+- Texte : 85 mots (hors repère 65-80, R31 : exception à demander à h avant tout export verrouillé). La dernière phrase est coupée : le film finit sur « They were counting. », le retour se raconte en image. Voix : prise E (prise D arrêtée après « counting. »), 38,44 s.
+- Souvenirs montrés pendant qu'ils sont dits : la caméra vient sur la façade (zoom 9) ; dans la fenêtre du bas, le grille-pain saute, la fumée monte, le petit se prend la tête, la mère arrive avec son torchon ; à l'étage, quelqu'un traverse la chambre, la fenêtre tremble (la porte claque) ; en bas, le père bras ouverts secoué par son rire, l'enfant la main sur le front.
+- Gros plan réel sur les parents (zoom 13,5 à 16,5, ils font environ 30 % de la hauteur) : silhouettes redessinées en centimètres (oreilles, chignon, gilet, jupe, chaussons, mains avec pouce), couloir derrière eux (escalier, suspension, cadres). Le signe ralentit dès « out of sight », s'arrête sur « counting » ; elle pose la tête contre lui.
+- Une voiture remplace la lanterne : garée sous l'arbre pendant l'enfance, feux rouges et lueur rouge sur le mur à chaque départ, phares à chaque retour. Fin sans mots : toujours en gros plan, les phares reviennent sur eux (lumière qui monte par la droite, leur ombre portée sur le mur), ils refont signe ; la caméra recule, la dernière étoile rentre dans la chambre, qui se rallume.
+- De près, une berge sépare la maison de l'eau ; les halos des fenêtres baissent pour que le mur reste dans la nuit.
+- Corrigé : depuis la v5, un commentaire en milieu de ligne avalait le dessin du voile sous le texte (il n'était pas dessiné en v5 ni en v6).
+- Sons ajoutés (Mixkit, sons.json) : grille-pain, porte qui claque, rire d'homme, moteur qui démarre, voiture qui passe, voiture qui arrive ; tous en passe-bas (entendus à travers la vitre ou de loin). Après « They were counting. » : silence sur la main arrêtée, puis la voiture qu'on entend revenir, puis le piano qui rentre et monte jusqu'à la chambre rallumée.
+- Procédés : image qui montre ce que la phrase nomme (recherche du 6/12) ; preuve de réaction avant d'écrire (Dikeman, Ruavieja) ; silence avant la fin.

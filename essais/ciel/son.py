@@ -2,14 +2,16 @@
 """Bande-son du Reel « le ciel qui se vide » (essais/ciel, en_ep154_emptysky).
 Règle de h du 3/12 : aucun son de synthèse. Tout vient d'enregistrements Mixkit (tools/sons_mixkit.py, provenance dans
 episodes/en_ep154_emptysky/sons.json, fichiers dans /mnt/project-files/son/en_ep154_emptysky/). Ici on coupe, filtre, pose, mixe.
-Partition v6 (texte au « je », h 17/12 18:41), calée sur les événements du film (window.timeline) :
+Partition v7 (texte au « je », h 17/12 18:41 ; souvenirs en ombres, voiture, fin sans phrase), calée sur les événements du film (window.timeline) :
   la nuit au bord de l'étang, sourde tant que la maison vit ; un piano seul (Mixkit « Piano Reflections », pris après son introduction aiguë),
   une mesure sur l'interrupteur ;
   la pluie d'étoiles : un souffle d'air (vent enregistré) qui monte avec le débit et se coupe net quand la chambre s'éteint ;
   « Then I moved out. » : l'interrupteur, puis l'étang ; « were already gone » : un grave qui gonfle et retombe ;
   « Now I'm home » : l'interrupteur, doux, la chambre se rallume ; « every time I leave » : il s'éteint ;
-  entre « just a habit. » et « They were counting. » : tout se retire, la voix est presque seule ; puis le piano revient et monte
-  quand la lanterne rentre et que la chambre se rallume.
+  les souvenirs, entendus à travers la vitre : le grille-pain qui saute, la porte qui claque à l'étage, le rire du père ;
+  la voiture : le moteur qui démarre et s'éloigne à chaque départ, qui approche à chaque retour ;
+  entre « just a habit. » et « They were counting. » : tout se retire, la voix est presque seule ; le silence tient sur la main arrêtée ;
+  puis on entend la voiture revenir, le piano rentre quand elle s'arrête et monte jusqu'à ce que la chambre se rallume.
   node tools/rendu_html.mjs essais/ciel/film.html muet.mp4 --timeline tl.json
   python3 essais/ciel/son.py tl.json mix.wav"""
 import sys, os, json, subprocess
@@ -37,6 +39,11 @@ def coup(piste, x, t, gain, vitesse=1.0, fi=0.004, fo=0.3, dur=None):
     d = debut(x); poser(piste, x, max(0, t - 0.01), max(0, d - 0.01), None if dur is None else d + dur, gain, fi=fi, fo=fo, vitesse=vitesse)
 
 
+def frappe(piste, x, t, gain, avant=0.4, fo=0.3, dur=None):
+    """pose le son pour que sa crête tombe à l'instant t (une porte qui claque : la crête, pas le début)"""
+    p = int(np.argmax(np.abs(x).max(1))) / SR; a = max(0, p - avant); poser(piste, x, max(0, t - (p - a)), a, None if dur is None else p + dur, gain, fi=0.01, fo=fo)
+
+
 def main():
     sortie = sys.argv[2] if len(sys.argv) > 2 else f"{H}/mix.wav"
     amb = np.zeros((N, 2)); mus = np.zeros((N, 2)); fx = np.zeros((N, 2)); e = EV.get
@@ -44,23 +51,38 @@ def main():
     global MUSIQUE_T
     if MUSIQUE_T < 0: MUSIQUE_T = (eteint - 0.39) % 4.0      # les mesures du morceau tombent à 0,39 s + 4 k
 
-    noir, habit, compte, part2 = e("noir"), e("habit"), e("compte"), e("part2")      # le retrait : entre « just a habit. » et la fin de « They were counting. », la voix est presque seule
+    noir, habit, compte, part2, auto_r = e("noir"), e("habit"), e("compte"), e("part2"), e("auto_retour")      # le retrait : entre « just a habit. » et la fin de « They were counting. », la voix est presque seule
     # --- la nuit au bord de l'étang : à peine là tant que la maison vit (le juge entendait un scintillement de banque de sons à l'ouverture), présente quand elle s'est tue
     brut = rec("etang"); et = crete(bande(brut, 150, 9000)); sourd = bande(brut, 150, 2600); sourd = sourd / (np.abs(bande(brut, 150, 9000)).max() or 1)
-    niveau = courbe([(0, -41), (3.0, -37), (eteint - 0.3, -37), (eteint + 0.4, -26), (noir, -26), (noir + 1.2, -30), (habit, -30), (habit + 0.5, -42), (compte + 1.0, -42), (compte + 2.2, -31), (DUR, -31)], T)
+    niveau = courbe([(0, -41), (3.0, -37), (eteint - 0.3, -37), (eteint + 0.4, -26), (noir, -26), (noir + 1.2, -30), (habit, -30), (habit + 0.5, -42), (auto_r - 0.8, -42), (auto_r + 0.6, -31), (DUR, -31)], T)
     ouvert = ss(eteint - 0.3, eteint + 0.4, T)      # tant que la maison vit, les grillons restent sourds (plus d'aigu cristallin à l'ouverture)
     amb += (boucle(sourd, 4.0, 60.0, N, xf=1.5)[:N] * (1 - ouvert)[:, None] + boucle(et, 4.0, 60.0, N, xf=1.5)[:N] * ouvert[:, None]) * niveau[:, None]
 
     # --- le piano (mi mineur, 60 à la noire, mesures de 4 s : posé pour qu'une mesure tombe sur l'interrupteur, la suivante sur la nuit)
     p = lire(f"{SON}/m_reflections.mp3", ss=MUSIQUE_A or None); d0 = int(MUSIQUE_T * SR); p = np.pad(p, ((d0, 0), (0, 0)))[:N]; p = np.pad(p, ((0, max(0, N - len(p))), (0, 0)))
     p = p / rms(p[np.abs(p).max(1) > 0.005]); p *= ss(MUSIQUE_T, MUSIQUE_T + 0.35, T)[:, None]
-    mus += p * db(-2) * courbe([(0, -28), (eteint - 0.4, -28), (eteint + 0.1, -34), (noir - 0.3, -34), (noir + 0.4, -29), (habit, -29), (habit + 0.5, -47), (compte + 0.9, -47), (compte + 2.0, -29), (seule, -28), (retour - 0.3, -26), (retour + 0.4, -22), (DUR, -22)], T)[:, None]
+    mus += p * db(-2) * courbe([(0, -28), (eteint - 0.4, -28), (eteint + 0.1, -34), (noir - 0.3, -34), (noir + 0.4, -29), (habit, -29), (habit + 0.5, -47), (auto_r - 0.5, -47), (auto_r + 0.5, -27), (retour - 0.3, -24), (retour + 0.4, -20.5), (DUR, -20.5)], T)[:, None]
 
     # --- la pluie d'étoiles : un souffle d'air qui monte avec le débit, coupé net à l'interrupteur
     pluie = np.array(TL["pluie"], float); pluie /= pluie.max() or 1
     k = np.ones(9) / 9; debit = np.interp(T, np.arange(len(pluie)) * 0.1, np.convolve(pluie, k, "same"))
     air = crete(bande(rec("vent"), 260, 5000)); air = boucle(air, 4.0, 50.0, N, xf=2.0)[:N]
     fx += air * (db(-29) * debit ** 0.7 * (1 - ss(eteint - 0.12, eteint + 0.02, T)))[:, None]
+
+    # --- les souvenirs, à travers la vitre : mats, sans aigu
+    dedans = lambda nom, hi: crete(bande(rec(nom), 90, hi))
+    coup(fx, dedans("grille_pain", 2600), e("toast"), -21, fo=0.15)
+    frappe(fx, dedans("porte_claque", 1700), e("clac"), -15, avant=0.12, fo=0.5)
+    coup(fx, dedans("rire_pere", 1500), e("rire"), -23, fo=0.2)
+
+    # --- la voiture : elle démarre et s'éloigne ; elle revient
+    moteur = dedans("moteur_demarre", 2200); passe = crete(bande(rec("auto_passe"), 80, 2400)); vient = crete(bande(rec("auto_arrive"), 80, 2600))
+    pp = int(np.argmax(np.abs(passe).max(1))) / SR
+    for nom, g in (("auto_part", -23), ("auto_part2", -24)):
+        coup(fx, moteur, e(nom), g, fo=0.6, dur=1.3); poser(fx, passe, e(nom) + 0.55, pp, pp + 2.6, g - 1, fi=0.5, fo=2.0)
+    arret = 9.45      # seconde de l'enregistrement où la voiture s'arrête
+    poser(fx, vient, e("auto_visite") - 2.0, arret - 2.0, arret + 0.25, -24, fi=1.0, fo=0.25)
+    poser(fx, vient, auto_r - 2.3, arret - 2.3, arret + 0.25, -17, fi=1.3, fo=0.25)      # dans le silence, après la main arrêtée : on l'entend avant de voir ses phares
 
     # --- « Then you move out. » : l'interrupteur
     clic = crete(rec("interrupteur")); doux = crete(bande(rec("interrupteur"), None, 3000))      # de loin, un interrupteur est mat
