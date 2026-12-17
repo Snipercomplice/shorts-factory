@@ -12,4 +12,8 @@ Carte blanche de h (17/12 17:11, « peu importe la niche, une œuvre d'art »). 
 - C'est le calcul d'un auteur sur sa propre vie, pas une statistique. À écrire en description : dépend de la distance et de l'âge des parents.
 
 ## Preuve de réaction
-- L'article est l'un des plus partagés de Wait But Why ; l'idée (« 93 % ») revient chaque année en vidéos et en fils très commentés. À chiffrer avant la sortie (vues de reprises récentes).
+- L'idée « le temps qui reste avec ceux qu'on aime, compté en jours » a déjà percé : campagne Ruavieja « Tenemos que vernos más » (Leo Burnett Madrid, nov. 2018), plus de 6,6 millions de vues sur YouTube et reprise par tous les grands médias espagnols (shots.net, « Calculator Predicting Time Left With Loved Ones Goes Viral », lu le 17/12/2026 : https://shots.net/news/view/96841-calculator-predicting-time-left-with-loved-ones-goes-viral). Elle montre des proches qui découvrent le chiffre ; notre film le montre par l'image (le ciel), sans personnage.
+- « The Tail End » lui-même est l'un des articles les plus repris de Wait But Why (le « 93 % » revient chaque année en vidéos). Non chiffré ici.
+
+## Crédit à écrire en description
+- « Idea and numbers: Tim Urban, "The Tail End" (Wait But Why). »

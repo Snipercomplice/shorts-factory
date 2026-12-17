@@ -12,9 +12,9 @@ P = sys.argv[1] if len(sys.argv) > 1 else 'A'
 RACINE = os.path.join(H, '..', '..', '..')
 SCRIPT = json.load(open(os.path.join(RACINE, 'episodes', 'en_ep154_emptysky', 'script.json')))
 # silence voulu APRÈS le mot (secondes) ; les autres pauses de la prise sont ramenées à 0,13 s
-GAPS = {'parents.': 0.55, 'kid,': 0.2, 'day.': 0.5, 'full.': 0.8, 'out.': 1.9, 'then,': 0.15, 'gone.': 1.0, 'year,': 0.3, 'left.': 1.2, 'feels.': 1.2}
+GAPS = {'parents.': 0.55, 'kid,': 0.2, 'day.': 0.5, 'full.': 0.8, 'out.': 1.9, 'then,': 0.15, 'gone.': 1.0, 'year,': 0.3, 'left.': 1.2, 'feels.': 1.3}
 GAPS.update(json.loads(os.environ.get('GAPS_JSON', '{}')))
-FIN = 5.2                      # image tenue après le dernier mot
+FIN = 2.1                      # image tenue après le dernier mot
 mots = json.load(open(f'{H}/mots_{P}.json'))
 # v4 (17/12, h 15:30 « la manière de l'expliquer ») : une phrase dite dans la prise et retirée du film ; la source reste écrite à l'écran
 COUPE = os.environ.get('COUPE', '')

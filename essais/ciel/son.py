@@ -2,12 +2,14 @@
 """Bande-son du Reel « le ciel qui se vide » (essais/ciel, en_ep154_emptysky).
 Règle de h du 3/12 : aucun son de synthèse. Tout vient d'enregistrements Mixkit (tools/sons_mixkit.py, provenance dans
 episodes/en_ep154_emptysky/sons.json, fichiers dans /mnt/project-files/son/en_ep154_emptysky/). Ici on coupe, filtre, pose, mixe.
-Partition, calée sur les événements du film (window.timeline) :
-  la nuit au bord de l'étang, tout du long ; un piano seul (Mixkit « Piano Reflections ») ;
-  la pluie d'étoiles : un carillon et des éclats de verre posés par dizaines, d'autant plus serrés qu'il tombe d'étoiles ;
-  « Then you move out. » : l'interrupteur, le carillon se tait, le piano s'efface deux secondes ;
-  chaque visite : une cloche claire quand l'étoile entre dans la maison ;
-  la dernière étoile : un éclat quand elle se détache, une cloche grave et une harpe quand la chambre se rallume.
+Partition v3 (juge du 17/12 : plus de carillon, de cloche ni de harpe ; un grave sous la perte ; un vrai silence avant la dernière phrase),
+calée sur les événements du film (window.timeline) :
+  la nuit au bord de l'étang, tout du long ; un piano seul (Mixkit « Piano Reflections »), une mesure sur l'interrupteur, la suivante sur la nuit ;
+  la pluie d'étoiles : un souffle d'air (vent enregistré) qui monte avec le débit, et qui se coupe net quand la chambre s'éteint ;
+  « Then you move out. » : l'interrupteur, puis rien que l'étang ;
+  « are already gone » : un grave qui gonfle et retombe pendant que le ciel s'éteint ;
+  chaque visite : l'interrupteur, doucement, quand la chambre se rallume ;
+  avant « So go spend one tonight. » : tout se retire une seconde ; la dernière étoile : l'interrupteur, le piano remonte.
   node tools/rendu_html.mjs essais/ciel/film.html muet.mp4 --timeline tl.json
   python3 essais/ciel/son.py tl.json mix.wav"""
 import sys, os, json, subprocess
@@ -21,7 +23,7 @@ EV = {e["name"]: e["t"] for e in TL["events"]}
 SON = "/mnt/project-files/son/en_ep154_emptysky"
 VOIX = f"{H}/voix/voix_montee.wav"; VOIX_DB = -15
 MUSIQUE_A = float(os.environ.get("MUSIQUE_A", "0"))      # seconde du morceau où l'on entre
-MUSIQUE_T = float(os.environ.get("MUSIQUE_T", "0.4"))    # seconde du film où le morceau commence
+MUSIQUE_T = float(os.environ.get("MUSIQUE_T", "-1"))    # -1 : calé sur l'interrupteur    # seconde du film où le morceau commence
 rec = lambda nom: lire(f"{SON}/{nom}.wav")
 crete = lambda x: x / (np.abs(x).max() or 1)
 
@@ -39,49 +41,42 @@ def main():
     sortie = sys.argv[2] if len(sys.argv) > 2 else f"{H}/mix.wav"
     amb = np.zeros((N, 2)); mus = np.zeros((N, 2)); fx = np.zeros((N, 2)); e = EV.get
     eteint, seule, retour = e("eteint"), e("seule_part"), e("seule_arrive")
-    rng = np.random.default_rng(154)
+    global MUSIQUE_T
+    if MUSIQUE_T < 0: MUSIQUE_T = (eteint - 0.39) % 4.0      # les mesures du morceau tombent à 0,39 s + 4 k
 
-    # --- la nuit au bord de l'étang : plus présente quand le ciel est vide
+    noir, creux = e("noir"), e("seule_part") - 0.75      # creux : le silence avant la dernière phrase
+    # --- la nuit au bord de l'étang : plus présente quand la maison s'est tue
     et = crete(bande(rec("etang"), 150, 9000))
-    amb += boucle(et, 4.0, 60.0, N, xf=1.5)[:N] * courbe([(0, -33), (eteint - 0.3, -33), (eteint + 0.4, -27), (seule, -27), (retour + 1.0, -31), (DUR, -40)], T)[:, None]
+    amb += boucle(et, 4.0, 60.0, N, xf=1.5)[:N] * courbe([(0, -34), (eteint - 0.3, -34), (eteint + 0.4, -26), (noir, -26), (noir + 1.2, -30), (creux, -30), (creux + 0.5, -44), (seule + 0.3, -44), (seule + 1.2, -32), (DUR, -32)], T)[:, None]
 
-    # --- le piano
-    # (mi mineur, 60 à la noire, mesures de 4 s : posé 0,4 s après le début pour que la mesure tombe sur l'interrupteur et sur le retour)
+    # --- le piano (mi mineur, 60 à la noire, mesures de 4 s : posé pour qu'une mesure tombe sur l'interrupteur, la suivante sur la nuit)
     p = lire(f"{SON}/m_reflections.mp3", ss=MUSIQUE_A or None); d0 = int(MUSIQUE_T * SR); p = np.pad(p, ((d0, 0), (0, 0)))[:N]; p = np.pad(p, ((0, max(0, N - len(p))), (0, 0)))
     p = p / rms(p[np.abs(p).max(1) > 0.005])
-    mus += p * courbe([(0, -29), (eteint - 0.4, -29), (eteint + 0.1, -33), (eteint + 2.0, -33), (eteint + 4.0, -29), (seule, -29), (retour, -24), (DUR - 1.3, -24), (DUR - 0.1, -70)], T)[:, None]
+    mus += p * courbe([(0, -28), (eteint - 0.4, -28), (eteint + 0.1, -34), (noir - 0.3, -34), (noir + 0.4, -29), (creux, -29), (creux + 0.45, -52), (seule + 0.25, -52), (seule + 1.0, -30), (retour - 0.2, -29), (retour + 0.5, -23), (DUR, -23)], T)[:, None]
 
-    # --- la pluie d'étoiles : carillon, éclats, paillettes, d'autant plus serrés qu'il en tombe
-    grains = {k: crete(bande(rec(k), 500, 12000)) for k in ("carillon", "paillettes", "particules", "lueur")}
+    # --- la pluie d'étoiles : un souffle d'air qui monte avec le débit, coupé net à l'interrupteur
     pluie = np.array(TL["pluie"], float); pluie /= pluie.max() or 1
-    t = -0.4
-    while t < eteint - 0.2:
-        d = pluie[min(len(pluie) - 1, max(0, int(t * 10)))]
-        if rng.random() < 0.25 + 0.75 * d:
-            k = ("carillon", "paillettes", "particules", "lueur")[rng.choice(4, p=[0.4, 0.25, 0.15, 0.2])]; x = grains[k]
-            a = rng.random() * max(0.0, len(x) / SR - 1.6)
-            poser(fx, x, max(0, t), a, a + 1.5, -35 + 4 * d + rng.normal(0, 1.5), fi=0.25, fo=0.7, vitesse=float(rng.choice([0.75, 0.84, 1.0, 1.12, 1.26])))
-        t += 0.22 + 0.2 * rng.random()
-    fx *= (1 - ss(eteint - 0.25, eteint + 0.02, T))[:, None]      # tout se tait quand la chambre s'éteint
+    k = np.ones(9) / 9; debit = np.interp(T, np.arange(len(pluie)) * 0.1, np.convolve(pluie, k, "same"))
+    air = crete(bande(rec("vent"), 260, 5000)); air = boucle(air, 4.0, 50.0, N, xf=2.0)[:N]
+    fx += air * (db(-29) * debit ** 0.7 * (1 - ss(eteint - 0.12, eteint + 0.02, T)))[:, None]
 
     # --- « Then you move out. » : l'interrupteur
-    coup(fx, crete(rec("interrupteur")), eteint, -15, fo=0.05)
+    clic = crete(rec("interrupteur"))
+    coup(fx, clic, eteint, -15, fo=0.05)
 
-    # --- les visites : une cloche claire (sol) quand l'étoile entre, de plus en plus grave à mesure que les années passent
-    cl_ = crete(rec("cloche")); n = 0
+    # --- « are already gone » : le grave sous la perte (tenu au-dessus de 55 Hz : un téléphone ne rend rien en dessous)
+    coup(fx, crete(bande(rec("grave"), 55, 240)), noir - 0.25, -17, fi=0.45, fo=2.2, dur=4.2)
+
+    # --- les visites : la chambre se rallume, on entend l'interrupteur de loin
+    n = 0
     while e(f"visite_{n}") is not None:
-        coup(fx, grains["paillettes"], e(f"visite_part_{n}"), -36, vitesse=0.84, fi=0.2, fo=0.8, dur=1.4)
-        coup(fx, cl_, e(f"visite_{n}"), -28, vitesse=(1.498, 1.26, 1.122, 1.0, 0.841, 0.749)[n % 6], fo=0.9); n += 1      # ré, si, la, sol, mi, ré : la gamme du piano
+        coup(fx, clic, e(f"visite_{n}"), -24, fo=0.05); n += 1
 
-    # --- la dernière : elle se détache, elle descend, la chambre se rallume
-    coup(fx, crete(rec("cristal")), seule, -29, vitesse=0.841, fo=1.0)      # la dièse ramené à sol
-    poser(fx, grains["lueur"], retour - 3.2, 0.0, None, -33, fi=1.5, fo=1.2, vitesse=0.63)
-    coup(fx, crete(rec("interrupteur")), retour + 0.1, -21, fo=0.05)
-    coup(fx, cl_, retour, -23, vitesse=0.5, fo=1.8)      # sol, une octave plus bas
-    coup(fx, crete(bande(rec("harpe"), 200, 9000)), retour + 0.05, -33, fo=2.0, dur=3.2)
+    # --- la dernière : la chambre se rallume pour de bon
+    coup(fx, clic, retour, -18, fo=0.05)
 
     vx = lire(VOIX, mono=True); vx = np.pad(vx[:N], (0, max(0, N - len(vx))))
-    ducking(amb, fx, vx, amb_db=-4, fx_db=-5); ducking(mus, np.zeros((N, 2)), vx, amb_db=-6)
+    ducking(amb, fx, vx, amb_db=-4, fx_db=-6); ducking(mus, np.zeros((N, 2)), vx, amb_db=-5)
     mix = amb + mus + fx + np.stack([vx, vx], 1) / 2 ** 0.5 / rms(vx[np.abs(vx) > 0.01]) * db(VOIX_DB)
     mix[-int(0.3 * SR):] *= np.linspace(1, 0, int(0.3 * SR))[:, None]
     mix = mix / np.abs(mix).max() * db(-1.5)
