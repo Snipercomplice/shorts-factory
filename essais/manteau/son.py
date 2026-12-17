@@ -8,7 +8,7 @@ Partition, calée sur les événements du film (window.timeline) :
   le souvenir : un souffle grave ; je tire la sangle, la pince ; la transparence : un souffle ; le choc : un coup sourd ;
   l'air qui sort du duvet : un long souffle ralenti ; les sangles qui se détendent : un froissement ;
   le soir, au garage : le bourdonnement de la pièce, clic, déclic, clic, ma main sous la sangle ;
-  dehors : sa portière, son moteur qui démarre ; le carton de fin, la voix dit la phrase à envoyer.
+  ma voiture : j'enlève sa doudoune, clic, je serre, je la pose par-dessus ; le carton de fin, la voix dit la phrase à envoyer.
   node tools/rendu_html.mjs essais/manteau/film.html muet.mp4 --timeline tl.json
   python3 essais/manteau/son.py tl.json mix.wav"""
 import sys, os, json, subprocess
@@ -51,15 +51,15 @@ def T_MOT(mot):
 def main():
     sortie = sys.argv[2] if len(sys.argv) > 2 else f"{H}/mix.wav"
     amb = np.zeros((N, 2)); fx = np.zeros((N, 2)); e = EV.get
-    carton, dedans, soir, depart = e("carton"), e("plan_siege"), e("plan_soir"), e("plan_depart")
+    carton, dedans, soir, depart = e("carton"), e("plan_siege"), e("plan_soir"), e("plan_fin")
     # --- dehors : le vent ; dans la voiture, étouffé ; au garage, rien ; dehors à nouveau
-    ve = crete(bande(rec("vent"), 120, 5000)); amb += boucle(ve, 0.5, 12.5, N, xf=1.0)[:N] * courbe([(0, -26), (dedans - 0.1, -26), (dedans + 0.1, -38), (soir, -38), (soir + 0.2, -60), (depart - 0.2, -60), (depart, -27), (carton, -27), (carton + 0.6, -48), (DUR, -55)], T)[:, None]
-    en = crete(bande(rec("enfants"), 250, 4000)); amb += boucle(en, 3.0, 50.0, N, xf=1.0)[:N] * courbe([(0, -38), (dedans - 0.1, -38), (dedans + 0.1, -55), (e("plan_souvenir"), -70), (depart - 0.2, -70), (depart, -40), (carton, -40), (carton + 0.6, -65), (DUR, -70)], T)[:, None]
+    ve = crete(bande(rec("vent"), 120, 5000)); amb += boucle(ve, 0.5, 12.5, N, xf=1.0)[:N] * courbe([(0, -26), (dedans - 0.1, -26), (dedans + 0.1, -38), (soir, -38), (soir + 0.2, -60), (depart - 0.2, -60), (depart, -38), (carton, -38), (carton + 0.6, -50), (DUR, -55)], T)[:, None]
+    en = crete(bande(rec("enfants"), 250, 4000)); amb += boucle(en, 3.0, 50.0, N, xf=1.0)[:N] * courbe([(0, -38), (dedans - 0.1, -38), (dedans + 0.1, -55), (e("plan_souvenir"), -70), (depart - 0.2, -70), (depart, -55), (carton, -55), (carton + 0.6, -70), (DUR, -70)], T)[:, None]
     ga = crete(bande(rec("garage"), 60, 3000)); amb += boucle(ga, 0.5, 11.5, N, xf=1.0)[:N] * courbe([(0, -80), (soir - 0.1, -80), (soir + 0.2, -33), (depart - 0.2, -33), (depart, -80), (DUR, -80)], T)[:, None]
     pn = crete(bande(rec("pas_neige"), 150, 7000)); poser(fx, pn, 0.0, 0.3, 0.3 + e("plan_siege"), -25, fi=0.05, fo=0.3)
     coup(fx, "air_sort", e("souffle") - 0.05, -30, lo=300, hi=5000, dur=0.9, fo=0.4)
     # --- les changements de plan
-    for k in ("plan_moi", "plan_siege", "plan_soir", "plan_depart"): coup(fx, "transition", e(k) - 0.18, -27, lo=400, dur=0.9, fo=0.4)
+    for k in ("plan_moi", "plan_siege", "plan_soir", "plan_fin"): coup(fx, "transition", e(k) - 0.18, -27, lo=400, dur=0.9, fo=0.4)
     coup(fx, "souffle", e("plan_souvenir") - 0.25, -20, lo=120, dur=2.4, fo=0.8)
     # --- elle l'attache : clic, la sangle tirée, le manteau qui tombe
     coup(fx, "clic_boucle", e("clic"), -15, dur=0.35)
@@ -75,8 +75,9 @@ def main():
     # --- le soir : serré, débouclé, rebouclé, ma main sous la sangle
     coup(fx, "clic_pince", e("serre_soir"), -22, dur=0.3); coup(fx, "clic_boucle", e("deboucle"), -19, dur=0.3); coup(fx, "tissu", e("deboucle") + 0.1, -24, dur=0.5, fo=0.2)
     coup(fx, "clic_boucle", e("reboucle"), -17, dur=0.3); coup(fx, "tissu", e("pince"), -25, dur=0.6, fo=0.3, vitesse=1.2)
-    # --- dehors : elle ferme sa portière, elle démarre et s'en va
-    coup(fx, "portiere", e("plan_depart") + 0.05, -24, dur=0.9, fo=0.3); coup(fx, "demarre", e("voiture_part"), -27, dur=2.4, fo=1.0)
+    # --- ma voiture : j'enlève sa doudoune, je reboucle, je serre, je la pose par-dessus
+    coup(fx, "clic_boucle", e("fin_deboucle"), -19, dur=0.3); coup(fx, "tissu", e("fin_deboucle") + 0.12, -23, dur=0.5, fo=0.2)
+    coup(fx, "clic_boucle", e("fin_boucle"), -17, dur=0.3); coup(fx, "tissu", e("fin_serre"), -22, dur=0.5, fo=0.2); coup(fx, "tissu", e("fin_couv"), -23, dur=0.9, fo=0.4, vitesse=0.75)
     # --- le carton de fin : le logo arrive, le clin d'œil
     coup(fx, "pop", carton + 0.30, -15, dur=0.2, vitesse=0.75); coup(fx, "clic", e("clin"), -18, dur=0.12)
 
