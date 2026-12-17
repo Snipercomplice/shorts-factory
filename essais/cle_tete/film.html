@@ -140,8 +140,8 @@ function voiture(v, t) {
     } });
   if (pres) R4.filter(q => q.d < dC).forEach(q => roue(po, q.r, Ty.R, 0.22));
   if (v.eclat > 0.02) { g.save(); g.globalCompositeOperation = 'lighter'; faces.forEach(f => poly3(f.pts, `rgba(90,195,255,${0.8 * v.eclat})`)); g.restore(); }
-  if (cli > 0.02) for (const zz of [Ty.bas[1][0], Ty.bas[4][0]]) for (const sd of [-1, 1]) { const q = Pv(versMonde(po, sd * (w / 2 - 0.12), 0.8, zz)); if (q.d > 0.5) { glow(q.x, q.y, 2.6 * q.s, 'rgba(255,165,40,1)', 0.95 * cli); glow(q.x, q.y, 0.5 * q.s, 'rgba(255,240,200,1)', cli); } }
-  if (v.ph > 0.02) for (const sd of [-1, 1]) { const q = Pv(versMonde(po, sd * (w / 2 - 0.26), 0.75, Ty.bas[4][0] + 0.05)); if (q.d > 0.5) glow(q.x, q.y, 2.0 * q.s, 'rgba(255,248,220,1)', 0.8 * v.ph); }
+  if (cli > 0.02) for (const zz of [Ty.bas[1][0], Ty.bas[4][0]]) for (const sd of [-1, 1]) { const q = Pv(versMonde(po, sd * (w / 2 - 0.12), 0.8, zz)); if (q.d > 0.5) { glow(q.x, q.y, Math.min(150, 2.6 * q.s), 'rgba(255,115,10,1)', 0.95 * cli); glow(q.x, q.y, Math.min(30, 0.5 * q.s), 'rgba(255,220,150,1)', cli); } }
+  if (v.ph > 0.02) for (const sd of [-1, 1]) { const q = Pv(versMonde(po, sd * (w / 2 - 0.26), 0.75, Ty.bas[4][0] + 0.05)); if (q.d > 0.5) glow(q.x, q.y, Math.min(140, 2.0 * q.s), 'rgba(255,248,220,1)', 0.7 * v.ph); }
 }
 // les feux de détresse : n clignotements, une période de 0,62 s, allumés la moitié du temps
 function feuA(f, t) { const u = t - f.t0; if (u < 0 || u > f.n * 0.62) return 0; const ph = (u % 0.62) / 0.62; return ph < 0.55 ? Math.pow(Math.sin(Math.PI * ph / 0.55), 0.5) : 0; }
@@ -237,14 +237,14 @@ function monde(t, o = {}) {
     const f = FX.get(cleV(k, sd, j)), cli = f ? feuA(f, t) : 0;
     const v = { po, spec: specV(k, sd, j), eclat: Math.min(1, e), cli, ph: f && f.ph ? cli : 0, lk: lampK(po.x, po.z) };
     L.push({ d: q.d, f: () => { g.save(); g.globalAlpha = cl((240 - q.d) / 70, 0, 1); voiture(v, t); g.restore(); } });
-    if (cli > 0.02) { const qq = P3(po.x, 0, po.z); glow(qq.x, qq.y, 9 * qq.s, 'rgba(255,150,40,1)', 0.6 * cli); HALOS.push([po, cli]); }
+    if (cli > 0.02) { const qq = P3(po.x, 0, po.z); glow(qq.x, qq.y, Math.min(380, 8 * qq.s), 'rgba(255,110,10,1)', 0.6 * cli); HALOS.push([po, cli]); }
   }
   for (const [lx, lz] of LAMPES) { const q = P3(lx, 0, lz); if (q.d < 1 || q.d > 300 || q.x < -400 || q.x > 1480) continue; L.push({ d: q.d, f: () => lampadaire(lx, lz) }); }
   L.push({ d: P3(8, 0, ZMALL - 9).d, f: () => sapin(t) });
   persos.forEach(p => { const q = P3(p.x, 0, p.z); L.push({ d: q.d, f: () => bonhomme(t, p) }); });
   ondes.forEach(w => rideaux(w, t, L));
   L.sort((a, b) => b.d - a.d).forEach(x => x.f());
-  HALOS.forEach(([po, a]) => { const q = P3(po.x, 1.0, po.z); glow(q.x, q.y, Math.max(70, 4.5 * q.s), 'rgba(255,160,40,1)', 0.55 * a); glow(q.x, q.y, Math.max(22, 1.3 * q.s), 'rgba(255,225,150,1)', 0.7 * a); });
+  HALOS.forEach(([po, a]) => { const q = P3(po.x, 1.0, po.z); glow(q.x, q.y, cl(4.5 * q.s, 70, 240), 'rgba(255,115,10,1)', 0.45 * a); glow(q.x, q.y, cl(1.3 * q.s, 22, 60), 'rgba(255,225,150,1)', 0.5 * a); });
 }
 
 // ================= les gros plans : les bustes, devant le vrai parking, flou =================
@@ -298,10 +298,12 @@ function plan3(t) {
   flocons(t, 80);
 }
 // plan 4 : « And way down the row, her car blinked. » : au ras de la neige, l'anneau descend la rangée ; au bout, sa voiture clignote
+const TI4 = T.blinked1 - 0.42, TI6 = T.blinked2 - 0.28;      // juge v4 : un gros plan sur chaque voiture qui répond
 function plan4(t) {
-  cam3(t, [[C4, [1.4, 1.6, 0.2], [3.0, 0.7, 38.5], 1400, 880], [T.blinked1 - 0.35, [1.5, 1.6, 3.5], [3.1, 0.7, 38.5], 1750, 880], [C5, [1.6, 1.58, 6.0], [3.2, 0.7, 38.5], 2200, 880]]);
+  if (t >= TI4) cam3(t, [[TI4, [-2.6, 1.1, 33.8], [5.2, 0.6, 38.6], 1350, 1000], [C5, [-2.0, 1.05, 34.4], [5.2, 0.6, 38.6], 1550, 1000]]); else cam3(t, [[C4, [1.4, 1.6, 0.2], [3.0, 0.7, 38.5], 1400, 880], [T.blinked1 - 0.35, [1.5, 1.6, 3.5], [3.1, 0.7, 38.5], 1750, 880], [C5, [1.6, 1.58, 6.0], [3.2, 0.7, 38.5], 2200, 880]]);
   monde(t, { ondes: [{ x: DAME[0], z: DAME[1], t0: C4 - 0.25, d: 2.05, R: TETE_R, a: 1, h: 2.0 }], feux: [{ v: cleV(SA.k, SA.sd, SA.j), t0: T.blinked1 - 0.30, n: 3, ph: 1 }] });
   flocons(t, 100, false, 0.85);
+  if (t >= TI4) return;
   const u = t - C4; flou(2.5, () => dosDame(t, 330 - 30 * u, 1590 + 20 * u, 1.35 + 0.04 * u));
 }
 function dosDame(t, x, y, s) {      // la dame de dos, au premier plan, la clé contre la tête : on regarde la rangée par-dessus son épaule
@@ -342,9 +344,9 @@ function plan6(t) {
 }
 // plan 6b : « Three rows away, my lights blinked back. » : de haut derrière lui, l'anneau passe trois rangées, ma voiture répond
 function plan6b(t) {
-  cam3(t, [[C6B, [-7.0, 9.5, -12.5], [19, 0, 19], 1150, 860], [C7, [-5.6, 8.8, -9.2], [22, 0, 21], 1330, 860, 'lin']]);
-  monde(t, { ondes: [{ x: MOI[0], z: MOI[1], t0: C6B - 0.15, d: 2.35, R: TETE_R, a: 1, h: 2.0 }], feux: [{ v: cleV(MA.k, MA.sd, MA.j), t0: T.blinked2 - 0.05, n: 3, ph: 1 }],
-    persos: [RATON({ bras: 'tete', yeux: 'squeeze', brow: 0.5, lueur: 1 - 0.6 * ss(C6B, C7, t), cle: 0.6 }), LADY({ x: DAME[0] + 0.6, z: DAME[1] + 0.8, lookX: 8 })] });
+  if (t >= TI6) cam3(t, [[TI6, [37.4, 1.1, 17.4], [29.6, 0.6, 22.1], 1350, 1000], [C7, [36.8, 1.05, 18.0], [29.6, 0.6, 22.1], 1550, 1000]]); else cam3(t, [[C6B, [-7.0, 9.5, -12.5], [19, 0, 19], 1150, 860], [C7, [-5.6, 8.8, -9.2], [22, 0, 21], 1330, 860, 'lin']]);
+  monde(t, { ondes: [{ x: MOI[0], z: MOI[1], t0: C6B - 0.15, d: 2.35, R: TETE_R, a: t >= TI6 ? 0.22 : 1, h: 2.0 }], feux: [{ v: cleV(MA.k, MA.sd, MA.j), t0: T.blinked2 - 0.05, n: 3, ph: 1 }],
+    persos: t >= TI6 ? [] : [RATON({ bras: 'tete', yeux: 'squeeze', brow: 0.5, lueur: 1 - 0.6 * ss(C6B, C7, t), cle: 0.6 }), LADY({ x: DAME[0] + 0.6, z: DAME[1] + 0.8, lookX: 8 })] });
   flocons(t, 90, false, 0.8);
 }
 // plan 8 : « It only buys you a few car lengths. Engineers even simulated it. » : la main s'arrête, la tête va quelques voitures plus loin
@@ -357,7 +359,7 @@ function plan8(t) {
   monde(t, { ondes, traces, persos: [RATON({ bras: 'tete', yeux: 'squeeze', brow: 0.4, lueur: 0.7, cle: 0.4 })],
     eclatFn: (x, z) => { const d = Math.hypot(x - MOI[0], z - MOI[1]); if (d <= MAIN_R) return 0.10 * ss(TM1 - 0.4, TM1, t); if (d > TETE_R) return 0; const tp = tPasse(d); return 0.62 * ss(tp, tp + 0.3, t); } });
   flocons(t, 70, false, 0.7);
-  const sim = ss(T.few + 0.25, T.few + 0.6, t);      // la source, écrite (la phrase « Engineers even simulated it. » est coupée de la voix en v4) if (sim > 0.01 && !window.NOTXT) { g.save(); g.globalAlpha = sim; g.font = '700 38px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.lineWidth = 8; g.strokeStyle = 'rgba(8,12,26,0.85)'; g.lineJoin = 'round'; g.strokeText('Based on a Siemens Simcenter simulation', 540, 250); g.fillStyle = 'rgba(230,240,255,0.95)'; g.fillText('Based on a Siemens Simcenter simulation', 540, 250); g.restore(); }
+  const sim = ss(T.only, T.only + 0.35, t);      // la source, écrite (la phrase « Engineers even simulated it. » est coupée de la voix en v4) if (sim > 0.01 && !window.NOTXT) { g.save(); g.globalAlpha = sim; g.font = '800 46px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.lineWidth = 10; g.strokeStyle = 'rgba(8,12,26,0.85)'; g.lineJoin = 'round'; g.strokeText('Based on a Siemens Simcenter simulation', 540, 250); g.fillStyle = 'rgba(230,240,255,0.95)'; g.fillText('Based on a Siemens Simcenter simulation', 540, 250); g.restore(); }
 }
 // plan 9 : « Then I looked around. Half the parking lot was thinking really hard. » : la grue monte ; partout des têtes s'allument et des anneaux s'ouvrent comme la pluie sur un étang
 const FOULE = (() => { const F = []; for (let n = 0; n < 30; n++) { const k = Math.floor(rnd2(n, 61) * 8) - 3; F.push({ x: k * AIS + (rnd2(n, 62) - 0.5) * 3.6, z: 5 + rnd2(n, 63) * 100, k, n, t0: T.looked + 0.2 + rnd2(n, 64) * (TCART - T.looked - 1.2), col: PALV[n % PALV.length], bonnet: n % 4 === 0 }); } return F; })();
@@ -478,12 +480,12 @@ window.draw = function (t) {
   if (t < C2) plan1(t); else if (t < C2B) plan2(t); else if (t < C3) plan2b(t); else if (t < C4) plan3(t); else if (t < C5) plan4(t); else if (t < C6) plan5(t); else if (t < C6B) plan6(t); else if (t < C7) plan6b(t); else if (t < C8) plan7(t); else if (t < C9) plan8(t); else plan9(t);
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   vignette(0.32); grain(t);
-  SOUSY = t >= C4 && t < C5 ? 1300 : 1480;      // plan 4 : la tête de la dame occupe le bas
+  SOUSY = t >= C4 && t < TI4 ? 1300 : 1480;      // plan 4 : la tête de la dame occupe le bas
   sousTitres(t); carton(t);
 };
 window.timeline = () => ({ dur: window.DUR, prise: V.prise, events: [
   { t: 0, name: 'debut' }, { t: 0.95, name: 'montee' }, { t: C2, name: 'plan_cle' }, ...P2.map((x, k) => ({ t: x, name: 'clic' + k })), { t: C2B, name: 'plan_haut' }, { t: C3, name: 'plan_dame' }, { t: T.held, name: 'leve' }, { t: P3D, name: 'clic_dame' },
   { t: C4, name: 'plan_rangee' }, { t: T.blinked1 - 0.30, name: 'bip_dame' }, { t: C5, name: 'plan_poitrine' }, { t: P5, name: 'clic_poitrine' }, { t: C6, name: 'plan_tempe' }, { t: P6, name: 'clic_tempe' },
-  { t: C6B, name: 'plan_trois_rangs' }, { t: T.blinked2 - 0.05, name: 'bip_moi' }, { t: C7, name: 'plan_eau' }, { t: T.water, name: 'eau' }, { t: T.it1, name: 'impulsion' }, { t: T.whole, name: 'antenne' },
+  { t: C6B, name: 'plan_trois_rangs' }, { t: TI4, name: 'plan_sa_voiture' }, { t: TI6, name: 'plan_ma_voiture' }, { t: T.blinked2 - 0.05, name: 'bip_moi' }, { t: C7, name: 'plan_eau' }, { t: T.water, name: 'eau' }, { t: T.it1, name: 'impulsion' }, { t: T.whole, name: 'antenne' },
   { t: C8, name: 'plan_cercles' }, { t: T.few, name: 'longueurs' }, { t: T.few + 0.3, name: 'simulation' }, { t: C9, name: 'plan_foule' }, ...FOULE.map((f, n) => ({ t: f.t0, name: 'goutte' + n })), { t: TCART, name: 'carton' }, { t: ENVOI[0], name: 'envoi' }, { t: TCLIN, name: 'clin' }] });
 </script></body></html>
