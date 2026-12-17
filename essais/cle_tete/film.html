@@ -113,7 +113,7 @@ function vueHaut(t, cam, ondes, persos, opts = {}) {
   g.setTransform(m);
   ondes.forEach(o => { const R = ondeR(o, t), A = ondeA(o, t); if (A <= 0 || R < 2) return; g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = `rgba(170,225,255,${0.85 * A})`; g.lineWidth = 7 / z ** 0.5; g.beginPath(); g.arc(o.x, o.y, R, 0, TAU); g.stroke();
     g.strokeStyle = `rgba(120,200,255,${0.35 * A})`; g.lineWidth = 26 / z ** 0.5; g.stroke(); if (o.trace) { g.strokeStyle = `rgba(140,210,255,${0.22 * A})`; g.lineWidth = 3 / z ** 0.5; for (let j = 1; j <= 2; j++) { const r = R - j * 120; if (r > 10) { g.beginPath(); g.arc(o.x, o.y, r, 0, TAU); g.stroke(); } } } g.restore(); });
-  FEUX.forEach(f => { const a = feuA(f, t); if (a <= 0) return; for (const [dx, dy] of [[-62, -150], [62, -150], [-62, 150], [62, 150]]) { glow(f.x + dx, f.y + dy, 120, 'rgba(255,170,50,1)', a); g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = a; g.fillStyle = '#fff1c4'; g.beginPath(); g.arc(f.x + dx, f.y + dy, 12, 0, TAU); g.fill(); g.restore(); } });
+  FEUX.forEach(f => { const a = feuA(f, t); if (a <= 0) return; for (const [dx, dy] of [[-62, -150], [62, -150], [-62, 150], [62, 150]]) { glow(f.x + dx, f.y + dy, 120 / z ** 0.6, 'rgba(255,170,50,1)', a); g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = a; g.fillStyle = '#fff1c4'; g.beginPath(); g.arc(f.x + dx, f.y + dy, 12 / z ** 0.5, 0, TAU); g.fill(); g.restore(); } });
   persos.forEach(p => { if (p.lueur > 0.01) glow(p.x, p.y, 160, 'rgba(140,210,255,1)', p.lueur); });
   if (opts.dessus) opts.dessus();
   g.setTransform(1, 0, 0, 1, 0, 0);
@@ -179,8 +179,9 @@ function onde2D(x, y, t, t0, R, d, a = 1, col = '150,215,255') {      // une ond
   for (let j = 0; j < 3; j++) { const u = (t - t0 - j * 0.09) / d; if (u <= 0 || u >= 1) continue; const r = R * (1 - Math.pow(1 - u, 2)), A = a * (1 - u) * (j === 0 ? 1 : 0.5);
     g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = `rgba(${col},${A})`; g.lineWidth = 10 - j * 3; g.beginPath(); g.arc(x, y, r, 0, TAU); g.stroke(); g.strokeStyle = `rgba(${col},${A * 0.3})`; g.lineWidth = 34; g.stroke(); g.restore(); }
 }
-function bras(ep, main, col = HOOD) {      // l'avant-bras de l'épaule à la patte (dans le repère du plan)
-  g.strokeStyle = col; g.lineWidth = 92; g.lineCap = 'round'; g.beginPath(); g.moveTo(ep[0], ep[1]); g.quadraticCurveTo((ep[0] + main[0]) / 2 + 40, Math.max(ep[1], main[1]) + 60, main[0], main[1]); g.stroke();
+function bras(ep, main, col = HOOD, ctl) {      // le bras de l'épaule à la patte (dans le repère du plan) ; ctl : le coude
+  const c = ctl || [(ep[0] + main[0]) / 2 + 40, Math.max(ep[1], main[1]) + 60];
+  g.strokeStyle = col; g.lineWidth = 92; g.lineCap = 'round'; g.beginPath(); g.moveTo(ep[0], ep[1]); g.quadraticCurveTo(c[0], c[1], main[0], main[1]); g.stroke();
   g.strokeStyle = 'rgba(255,255,255,0.08)'; g.lineWidth = 24; g.stroke();
 }
 function patte(x, y, sc = 1, rot = 0) { g.save(); g.translate(x, y); g.rotate(rot); g.scale(sc, sc); g.fillStyle = FUR_D; g.beginPath(); g.ellipse(0, 0, 46, 40, 0, 0, TAU); g.fill(); for (let i = 0; i < 4; i++) { g.fillStyle = '#3A3E45'; g.beginPath(); g.roundRect(-30 + i * 18, -48, 15, 34, 7); g.fill(); } g.restore(); }
@@ -233,8 +234,8 @@ function plan3(t) {
   g.restore();
   g.save(); g.translate(hx, hy); g.scale(s, s); raccoon(t, { baseX: 0, headDy: 175, eyes: pense > 0.5 ? (effort > 0.5 ? 'squeeze' : 'closed') : 'open', mouth: pense > 0.5 ? 'flat' : 'smile', brow: 0.6 * effort, lookX: -6 * (1 - leve), lookY: 0, tilt: -0.10 * leve }); lunettes(); bonnet(); g.restore();
   // le bras levé, la clé contre la tempe droite (gauche à l'image)
-  const ep = [hx - 230, hy + 420], main = [lerp(hx - 200, hx - 170, leve), lerp(hy + 420, hy - 10, leve)];
-  if (leve > 0.02) { bras(ep, main, '#5a2f4e'); patte(main[0], main[1], 1.15, 0.4); cle(main[0] + 14, main[1] - 30, 1.0, 0.35, coupSec(t, P3, 0.25)); }
+  const ep = [hx - 175, hy + 190], main = [lerp(hx - 150, hx - 168, leve), lerp(hy + 560, hy - 10, leve)];
+  bras(ep, main, '#5a2f4e', [lerp(hx - 210, hx - 330, leve), lerp(hy + 400, hy + 230, leve)]); if (leve > 0.02) { patte(main[0], main[1], 1.15, 0.4); cle(main[0] + 14, main[1] - 30, 1.0, 0.35, coupSec(t, P3, 0.25)); }
   g.restore();
   onde2D(hx, hy, t, P3, 900, 1.2, 1);
   flocons(t, 80);
@@ -253,7 +254,7 @@ function plan5(t) {
   g.save(); g.translate(0, 10 * Math.sin(u));
   standing(540, 780, { s: 1.75, eyes: rien > 0.5 ? 'open' : (pose > 0.6 ? 'closed' : 'open'), eyeO: 1 - 0.35 * rien, mouth: 'flat', lookX: rien > 0.5 ? 0 : -3, lookY: rien > 0.5 ? 0 : 6, brow: 0.15 * rien });
   const main = [lerp(860, 600, pose), lerp(1500, 1230, pose)];
-  bras([830, 1320], main, HOOD); patte(main[0], main[1], 1.2, -0.2); cle(main[0] - 10, main[1] - 40, 1.1, -0.15, coupSec(t, P5, 0.25));
+  bras([735, 970], main, HOOD, [lerp(790, 820, pose), lerp(1250, 1200, pose)]); patte(main[0], main[1], 1.2, -0.2); cle(main[0] - 10, main[1] - 40, 1.1, -0.15, coupSec(t, P5, 0.25));
   g.restore();
   onde2D(590, 1190, t, P5, 120, 0.45, 0.6);
   flocons(t, 80);
@@ -267,7 +268,7 @@ function plan6(t) {
   g.save(); g.translate(0, 8 * Math.sin(u * 1.4));
   standing(hx, hy, { s, eyes: leve > 0.6 ? 'squeeze' : 'open', mouth: 'flat', brow: 0.5 * leve, tilt: 0.12 * leve, lookX: 0, lookY: 0 });
   const main = [lerp(820, 760, leve), lerp(1500, 830, leve)];
-  bras([800, 1300], main, HOOD); patte(main[0], main[1], 1.2, -0.5 * leve); cle(main[0] + 6, main[1] - 26, 1.05, -0.4 - 0.9 * leve, coupSec(t, P6, 0.25));
+  bras([740, 1000], main, HOOD, [lerp(820, 900, leve), lerp(1300, 1080, leve)]); patte(main[0], main[1], 1.2, -0.5 * leve); cle(main[0] + 6, main[1] - 26, 1.05, -0.4 - 0.9 * leve, coupSec(t, P6, 0.25));
   g.restore();
   onde2D(hx, hy, t, P6, 1100, 1.1, 1);
   flocons(t, 80);
