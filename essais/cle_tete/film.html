@@ -113,7 +113,7 @@ function vueHaut(t, cam, ondes, persos, opts = {}) {
   g.setTransform(m);
   ondes.forEach(o => { const R = ondeR(o, t), A = ondeA(o, t); if (A <= 0 || R < 2) return; g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = `rgba(170,225,255,${0.85 * A})`; g.lineWidth = 7 / z ** 0.5; g.beginPath(); g.arc(o.x, o.y, R, 0, TAU); g.stroke();
     g.strokeStyle = `rgba(120,200,255,${0.35 * A})`; g.lineWidth = 26 / z ** 0.5; g.stroke(); if (o.trace) { g.strokeStyle = `rgba(140,210,255,${0.22 * A})`; g.lineWidth = 3 / z ** 0.5; for (let j = 1; j <= 2; j++) { const r = R - j * 120; if (r > 10) { g.beginPath(); g.arc(o.x, o.y, r, 0, TAU); g.stroke(); } } } g.restore(); });
-  FEUX.forEach(f => { const a = feuA(f, t); if (a <= 0) return; for (const [dx, dy] of [[-62, -150], [62, -150], [-62, 150], [62, 150]]) { glow(f.x + dx, f.y + dy, 120 / z ** 0.6, 'rgba(255,170,50,1)', a); g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = a; g.fillStyle = '#fff1c4'; g.beginPath(); g.arc(f.x + dx, f.y + dy, 12 / z ** 0.5, 0, TAU); g.fill(); g.restore(); } });
+  FEUX.forEach(f => { const a = feuA(f, t); if (a <= 0) return; for (const [dx, dy] of [[-62, -150], [62, -150], [-62, 150], [62, 150]]) { glow(f.x + dx, f.y + dy, 200 / z ** 0.6, 'rgba(255,170,50,1)', a); glow(f.x, f.y, 260, 'rgba(255,160,40,1)', 0.5 * a); g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = a; g.fillStyle = '#fff1c4'; g.beginPath(); g.arc(f.x + dx, f.y + dy, 12 / z ** 0.5, 0, TAU); g.fill(); g.restore(); } });
   persos.forEach(p => { if (p.lueur > 0.01) glow(p.x, p.y, 160, 'rgba(140,210,255,1)', p.lueur); });
   if (opts.dessus) opts.dessus();
   g.setTransform(1, 0, 0, 1, 0, 0);
@@ -211,13 +211,13 @@ function plan2(t) {
 }
 // plan 2b : « Too far. » : vu de haut, l'onde s'éteint à deux voitures
 function plan2b(t) {
-  const z = kf(t, [[C2B, 0.42], [C3, 0.36, 'lin']]), cy = MOI[1] + 500;
-  vueHaut(t, [MOI[0] + 300, cy, z, -0.12], [{ x: MOI[0], y: MOI[1], t0: C2B - 0.05, d: 0.9, R: 600, a: 0.9 }], [{ x: MOI[0], y: MOI[1], queue: 1, bouche: 'flat' }]);
+  const z = kf(t, [[C2B, 0.34], [C3, 0.30, 'lin']]), cy = MOI[1] + 600;
+  vueHaut(t, [MOI[0] + 300, cy, z, -0.12], [{ x: MOI[0], y: MOI[1], t0: C2B - 0.05, d: 1.0, R: MAIN_R, a: 0.9 }], [{ x: MOI[0], y: MOI[1], queue: 1, bouche: 'flat' }]);
   flocons(t, 60, true, 0.7);
 }
 // plan 3 : la dame, son bonnet, sa clé contre la tête ; « Like she was thinking really hard. »
 function plan3(t) {
-  const u = t - C3; fondNuit(t, 30 * u);
+  const u = t - C3; const zp = kf(t, [[C3, 1.0], [C4, 1.22]]); g.save(); g.translate(600, 900); g.scale(zp, zp); g.rotate(kf(t, [[C3, -0.02], [C4, 0.025]])); g.translate(-600 + 40 * u, -900); fondNuit(t, 30 * u);
   const leve = ss(T.held, T.head1 - 0.1, t), pense = ss(T.like - 0.1, T.like + 0.25, t), effort = ss(T.thinking1, T.hard1, t);
   // le raton, à gauche, flou et coupé par le cadre : il la regarde
   flou(6, () => { standing(130, 900, { s: 1.45, eyes: 'open', mouth: 'flat', lookX: 10, lookY: 2, browUp: ss(T.like, T.like + 0.3, t) * 0.9 }); });
@@ -238,13 +238,14 @@ function plan3(t) {
   bras(ep, main, '#5a2f4e', [lerp(hx - 210, hx - 330, leve), lerp(hy + 400, hy + 230, leve)]); if (leve > 0.02) { patte(main[0], main[1], 1.15, 0.4); cle(main[0] + 14, main[1] - 30, 1.0, 0.35, coupSec(t, P3, 0.25)); }
   g.restore();
   onde2D(hx, hy, t, P3, 900, 1.2, 1);
+  g.restore();
   flocons(t, 80);
 }
 // plan 4 : « And way down the row, her car blinked. » : vu de haut, l'onde court le long de la rangée, on la suit
 function plan4(t) {
   const z = kf(t, [[C4, 0.55], [C5, 0.34]]), cx = kf(t, [[C4, DAME[0] + 100], [T.blinked1 - 0.2, SAVOITURE[0] - 120, 'io'], [C5, SAVOITURE[0] - 80, 'lin']]), cy = kf(t, [[C4, DAME[1] - 60], [C5, SAVOITURE[1] - 60]]);
-  if (!FEUX.some(f => f.id === 'sa')) FEUX.push({ id: 'sa', x: SAVOITURE[0], y: SAVOITURE[1], t0: T.blinked1 - 0.10, n: 3 });
-  vueHaut(t, [cx, cy, z, -0.08], [{ x: DAME[0], y: DAME[1], t0: P3, d: 2.2, R: 1650, a: 1, trace: 1 }], [{ x: MOI[0], y: MOI[1], queue: 1 }, { x: DAME[0], y: DAME[1], bonnet: 1, manteau: '#5a2f4e', yeux: 'closed', lueur: 0.6 * (1 - ss(C4, C4 + 1, t)) }]);
+  if (!FEUX.some(f => f.id === 'sa')) FEUX.push({ id: 'sa', x: SAVOITURE[0], y: SAVOITURE[1], t0: T.blinked1 - 0.30, n: 3 });
+  vueHaut(t, [cx, cy, z, -0.08], [{ x: DAME[0], y: DAME[1], t0: P3, d: 2.2, R: TETE_R + 80, a: 1, trace: 1 }], [{ x: MOI[0], y: MOI[1], queue: 1 }, { x: DAME[0], y: DAME[1], bonnet: 1, manteau: '#5a2f4e', yeux: 'closed', lueur: 0.6 * (1 - ss(C4, C4 + 1, t)) }]);
   flocons(t, 60, true, 0.7);
 }
 // plan 5 : « So I tried it. Against my chest first. Nothing. »
@@ -253,10 +254,10 @@ function plan5(t) {
   const pose = ss(T.against1 ? T.tried : T.tried, T.chest - 0.05, t), rien = ss(T.nothing2, T.nothing2 + 0.2, t);
   g.save(); g.translate(0, 10 * Math.sin(u));
   standing(540, 780, { s: 1.75, eyes: rien > 0.5 ? 'open' : (pose > 0.6 ? 'closed' : 'open'), eyeO: 1 - 0.35 * rien, mouth: 'flat', lookX: rien > 0.5 ? 0 : -3, lookY: rien > 0.5 ? 0 : 6, brow: 0.15 * rien });
-  const main = [lerp(860, 600, pose), lerp(1500, 1230, pose)];
+  const main = [lerp(860, 590, pose), lerp(1500, 1110, pose)];
   bras([735, 970], main, HOOD, [lerp(790, 820, pose), lerp(1250, 1200, pose)]); patte(main[0], main[1], 1.2, -0.2); cle(main[0] - 10, main[1] - 40, 1.1, -0.15, coupSec(t, P5, 0.25));
   g.restore();
-  onde2D(590, 1190, t, P5, 120, 0.45, 0.6);
+  onde2D(580, 1070, t, P5, 120, 0.45, 0.6);
   flocons(t, 80);
 }
 // plan 6 : « Then flat on my temple. » : la clé à plat contre la tempe, la tête s'allume
@@ -277,7 +278,7 @@ function plan6(t) {
 function plan6b(t) {
   const z = kf(t, [[C6B, 0.52], [T.lights, 0.30], [C7, 0.27, 'lin']]), cy = kf(t, [[C6B, MOI[1] + 200], [T.lights, (MOI[1] + MAVOITURE[1]) / 2 + 100], [C7, (MOI[1] + MAVOITURE[1]) / 2 + 160, 'lin']]);
   if (!FEUX.some(f => f.id === 'moi')) FEUX.push({ id: 'moi', x: MAVOITURE[0], y: MAVOITURE[1], t0: T.blinked2 - 0.05, n: 3 });
-  vueHaut(t, [MOI[0] + 120, cy, z, 0.10], [{ x: MOI[0], y: MOI[1], t0: P6, d: 2.2, R: 1700, a: 1, trace: 1 }], [{ x: MOI[0], y: MOI[1], queue: 1, yeux: 'squeeze', lueur: 0.7 }, { x: DAME[0] + 60, y: DAME[1] - 10, bonnet: 1, manteau: '#5a2f4e', rot: 0.4 }]);
+  vueHaut(t, [MOI[0] + 120, cy, z, 0.10], [{ x: MOI[0], y: MOI[1], t0: P6, d: 2.2, R: TETE_R + 80, a: 1, trace: 1 }], [{ x: MOI[0], y: MOI[1], queue: 1, yeux: 'squeeze', lueur: 0.7 }, { x: DAME[0] + 60, y: DAME[1] - 10, bonnet: 1, manteau: '#5a2f4e', rot: 0.4 }]);
   flocons(t, 60, true, 0.7);
 }
 // plan 7 : « Your head is mostly water. … your whole head becomes the antenna. » : la tête en transparence, l'eau, la tête-antenne
@@ -306,9 +307,9 @@ function plan7(t) {
     g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = `rgba(150,215,255,${0.8 * A})`; g.lineWidth = 9; g.beginPath(); g.arc(hx, hy, r, 0, TAU); g.stroke(); g.strokeStyle = `rgba(120,200,255,${0.25 * A})`; g.lineWidth = 40; g.stroke(); g.restore(); }
 }
 // plan 8 : « It only buys you a few car lengths. Engineers even simulated it. » : deux cercles, la bande gagnée, puis la carte de la simulation
-const MAIN_R = 760, TETE_R = 760 + 2.5 * CL;
+const MAIN_R = 1050, TETE_R = 1420;      // la main porte jusqu'à 1 050, la tête un tiers plus loin (≈ +35 %, « a few car lengths »)
 function plan8(t) {
-  const z = kf(t, [[C8, 0.42], [C9, 0.36, 'lin']]), cam = [MOI[0] + 220, MOI[1] + 360, z, 0.0];
+  const z = kf(t, [[C8, 0.36], [C9, 0.31, 'lin']]), cam = [MOI[0] + 150, MOI[1] + 250, z, 0.0];
   const a1 = ss(C8, C8 + 0.4, t), a2 = ss(T.only, T.only + 0.4, t), bande = ss(T.few - 0.1, T.few + 0.3, t), sim = ss(T.engineers - 0.05, T.simulated + 0.2, t);
   vueHaut(t, cam, [], [{ x: MOI[0], y: MOI[1], queue: 1, yeux: 'squeeze', cle: [-50, -40], lueur: 0.6 }], { nuit: '#3d4a6c', eclatFn: (x, y) => { const d = Math.hypot(x - MOI[0], y - MOI[1]); if (d < MAIN_R || d > TETE_R) return 0; return 0.55 * ss(T.few - 0.1 + 0.5 * (d - MAIN_R) / (TETE_R - MAIN_R), T.few + 0.15 + 0.5 * (d - MAIN_R) / (TETE_R - MAIN_R), t); }, lumiereExtra: l => {
     if (sim > 0.01) { for (let j = 0; j < 6; j++) { const r0 = TETE_R * (1 - j / 6); const gr = l.createRadialGradient(MOI[0], MOI[1], 0, MOI[0], MOI[1], TETE_R * 1.1); gr.addColorStop(0, `rgba(255,120,80,${0.5 * sim})`); gr.addColorStop(0.45, `rgba(255,230,120,${0.35 * sim})`); gr.addColorStop(0.75, `rgba(120,255,170,${0.25 * sim})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); l.fillStyle = gr; l.beginPath(); l.ellipse(MOI[0], MOI[1], TETE_R * 1.1, TETE_R * 0.9, 0, 0, TAU); l.fill(); break; } } },
@@ -321,7 +322,7 @@ function plan8(t) {
       if (sim > 0.01) { g.strokeStyle = `rgba(255,255,255,${0.16 * sim})`; g.lineWidth = 2 / z ** 0.5; for (let i = 0; i < 24; i++) { const a = i / 24 * TAU; g.beginPath(); g.moveTo(MOI[0], MOI[1]); g.lineTo(MOI[0] + TETE_R * 1.1 * Math.cos(a), MOI[1] + TETE_R * 0.9 * Math.sin(a)); g.stroke(); } for (let j = 1; j <= 6; j++) { g.beginPath(); g.ellipse(MOI[0], MOI[1], TETE_R * 1.1 * j / 6, TETE_R * 0.9 * j / 6, 0, 0, TAU); g.stroke(); } }
       g.restore(); } });
   // la source à l'écran, petite, en haut
-  if (sim > 0.01) { g.save(); g.globalAlpha = sim; g.font = '700 38px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.fillStyle = 'rgba(230,240,255,0.92)'; g.fillText('Simulation: Siemens Simcenter', 540, 250); g.restore(); }
+  if (sim > 0.01) { g.save(); g.globalAlpha = sim; g.font = '700 38px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.fillStyle = 'rgba(230,240,255,0.92)'; g.fillText('Based on a Siemens Simcenter simulation', 540, 250); g.restore(); }
   flocons(t, 50, true, 0.6);
 }
 // plan 9 : « Then I looked around. Half the parking lot was thinking really hard. » : on monte, des ondes partout, comme la pluie sur un étang
@@ -383,7 +384,7 @@ window.draw = function (t) {
 };
 window.timeline = () => ({ dur: window.DUR, prise: V.prise, events: [
   { t: 0, name: 'debut' }, { t: 0.35, name: 'montee' }, { t: C2, name: 'plan_cle' }, ...P2.map((x, k) => ({ t: x, name: 'clic' + k })), { t: C2B, name: 'plan_haut' }, { t: C3, name: 'plan_dame' }, { t: T.held, name: 'leve' }, { t: P3, name: 'clic_dame' },
-  { t: C4, name: 'plan_rangee' }, { t: T.blinked1 - 0.05, name: 'bip_dame' }, { t: C5, name: 'plan_poitrine' }, { t: P5, name: 'clic_poitrine' }, { t: C6, name: 'plan_tempe' }, { t: P6, name: 'clic_tempe' },
+  { t: C4, name: 'plan_rangee' }, { t: T.blinked1 - 0.30, name: 'bip_dame' }, { t: C5, name: 'plan_poitrine' }, { t: P5, name: 'clic_poitrine' }, { t: C6, name: 'plan_tempe' }, { t: P6, name: 'clic_tempe' },
   { t: C6B, name: 'plan_trois_rangs' }, { t: T.blinked2 - 0.05, name: 'bip_moi' }, { t: C7, name: 'plan_eau' }, { t: T.water, name: 'eau' }, { t: T.it1, name: 'impulsion' }, { t: T.whole, name: 'antenne' },
   { t: C8, name: 'plan_cercles' }, { t: T.few, name: 'longueurs' }, { t: T.engineers, name: 'simulation' }, { t: C9, name: 'plan_foule' }, ...FOULE.map((f, n) => ({ t: T.looked + 0.2 + rnd2(n, 64) * (TCART - T.looked - 1.2), name: 'goutte' + n })), { t: TCART, name: 'carton' }, { t: ENVOI[0], name: 'envoi' }, { t: TCLIN, name: 'clin' }] });
 </script></body></html>

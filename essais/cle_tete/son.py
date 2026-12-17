@@ -66,8 +66,7 @@ def main():
     coup(fx, "onde2", e("clic_tempe"), -18, lo=300, dur=3.6, fo=1.2)
     # --- les voitures qui répondent : le petit klaxon et les serrures
     for k in ("bip_dame", "bip_moi"):
-        coup(fx, "chirp", e(k), -15 if k == "bip_moi" else -19, dur=0.35, fo=0.08); coup(fx, "verrou", e(k) + 0.12, -22, hi=6000, dur=0.4)
-    coup(fx, "chirp", e("bip_moi") + 0.62, -18, dur=0.3, fo=0.08)
+        coup(fx, "chirp", e(k), -21 if k == "bip_moi" else -17, dur=0.35, fo=0.08); coup(fx, "verrou", e(k) + 0.12, -26 if k == "bip_moi" else -22, hi=6000, dur=0.4)      # « back » : 6 dB plus bas (juge v2)
     # --- contre la poitrine : rien ; contre la tempe, l'eau, l'antenne
     coup(fx, "trousseau", e("plan_poitrine") + 0.25, -24, dur=0.5)
     bu = crete(bande(rec("bulles"), 150, 6000)); poser(fx, bu, e("eau") - 0.6, 0.2, 3.4, -22, fi=0.3, fo=0.6)
