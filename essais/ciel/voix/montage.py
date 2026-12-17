@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Voix du Reel « le ciel qui se vide » (ép. 154), même code que essais/manteau/voix/montage.py : une prise Kore coupée à ses silences
 et reposée avec des silences voulus (le blanc après « Then you move out. », le temps de voir le ciel vide, la dernière étoile).
-Pas de phrase d'envoi : le film finit sur « One of them could be tonight. ».
+Pas de phrase d'envoi : le film finit sur « So I'm driving home tonight. » (texte v6, prise D).
   python3 essais/ciel/voix/montage.py [A]  → voix/voix_montee.wav + voix/mots.json + ../voix.js (lu par le film)
 Entrées : voix/prise_<A>.mp3 et voix/mots_<A>.json (mots horodatés : voix/mots.py).
 Variables : GAPS_JSON='{"out.": 2.0}' pour essayer d'autres silences."""
@@ -12,9 +12,9 @@ P = sys.argv[1] if len(sys.argv) > 1 else 'A'
 RACINE = os.path.join(H, '..', '..', '..')
 SCRIPT = json.load(open(os.path.join(RACINE, 'episodes', 'en_ep154_emptysky', 'script.json')))
 # silence voulu APRÈS le mot (secondes) ; les autres pauses de la prise sont ramenées à 0,13 s
-GAPS = {'parents.': 0.55, 'kid,': 0.2, 'day.': 0.5, 'full.': 0.8, 'out.': 1.9, 'then,': 0.15, 'gone.': 1.0, 'year,': 0.3, 'left.': 1.2, 'feels.': 1.3}
+GAPS = {'dad.': 0.6, 'kid,': 0.15, 'toast,': 0.2, 'doors,': 0.2, 'jokes.': 0.5, 'full.': 0.8, 'out.': 1.35, 'gone.': 1.0, 'year.': 0.5, 'leave,': 0.15, 'sight.': 0.85, 'habit.': 0.9, 'counting.': 1.7}      # texte v6 (au « je »)
 GAPS.update(json.loads(os.environ.get('GAPS_JSON', '{}')))
-FIN = 2.1                      # image tenue après le dernier mot
+FIN = 2.4                      # image tenue après le dernier mot : la lanterne arrive, la chambre se rallume
 mots = json.load(open(f'{H}/mots_{P}.json'))
 # v4 (17/12, h 15:30 « la manière de l'expliquer ») : une phrase dite dans la prise et retirée du film ; la source reste écrite à l'écran
 COUPE = os.environ.get('COUPE', '')

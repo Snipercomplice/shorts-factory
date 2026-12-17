@@ -43,3 +43,13 @@ Procédés : image qui porte le sens (chaque étoile = un jour), lumière et par
 - Clics des visites et du retour : passe-bas à 3 kHz. Grave sous la perte baissé de 2 dB et posé après « already ».
 - Voile plus dense sous le texte en cadre serré.
 - Mix −14,4 LUFS, 0 bloquant, 1 point à revoir (11 s).
+- Juge (17/12 17:37Z, `juge_film_v5.json`) : 0 grave, rien de cassé, son 9/10 selon Gemini.
+- h (17/12 18:41) sur la v5 : « bien mais c'est tellement générique, on peut tellement insuffler des émotions dans ce message ». 18:43 : « publier ça sur le compte underthehood c'est nul non ? » (page non tranchée).
+
+## v6 (17/12, soir) : le même ciel, raconté par quelqu'un
+- Film : `/mnt/project-files/videos/ciel/Ciel_v6.mp4`, 40,0 s, SHA-256 eb4aeb16c34ae2fb…
+- Texte au « je », 90 mots (hors repère 65-80, R31 : exception à demander à h avant tout export verrouillé) : des souvenirs précis (« on burnt toast, on slammed doors, on my dad's terrible jokes »), le geste que tout le monde connaît (« they stand at the door and wave until I'm out of sight ») et un retournement (« I thought it was just a habit. They were counting. »). Fin : « So I'm driving home tonight. »
+- Image : première moitié inchangée (étoiles une à une, spirale, nuit en onde). Ensuite : à « Then I moved out » la porte s'ouvre, deux silhouettes font signe, la lanterne s'en va ; à « Now I'm home » une étoile tombe, la chambre se rallume ; à « every time I leave » elle s'éteint, la porte se rouvre, la caméra vient en gros plan sur eux deux (lui un bras autour d'elle, elle qui fait signe) pendant que la lanterne sort du cadre ; à « They were counting. » la caméra remonte vers le peu d'étoiles qui restent, qui respirent ; à « So I'm driving home tonight. » la lanterne revient, la dernière étoile tombe, la chambre se rallume.
+- Voix : Kore, prise D (46 s brute, montée à 40,0 s), whisper small et medium : tous les mots y sont.
+- Sons : mêmes sources ; retrait entre « just a habit. » et « They were counting. » ; piano baissé de 2 dB ; grave raccourci. Mix −14,9 LUFS, 0 bloquant, 0 point à revoir.
+- Preuve de réaction pour l'image ajoutée : Deanna Dikeman, « Leaving and Waving » (sources.md).

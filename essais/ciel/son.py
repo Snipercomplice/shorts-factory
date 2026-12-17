@@ -2,14 +2,14 @@
 """Bande-son du Reel « le ciel qui se vide » (essais/ciel, en_ep154_emptysky).
 Règle de h du 3/12 : aucun son de synthèse. Tout vient d'enregistrements Mixkit (tools/sons_mixkit.py, provenance dans
 episodes/en_ep154_emptysky/sons.json, fichiers dans /mnt/project-files/son/en_ep154_emptysky/). Ici on coupe, filtre, pose, mixe.
-Partition v3 (juge du 17/12 : plus de carillon, de cloche ni de harpe ; un grave sous la perte ; un vrai silence avant la dernière phrase),
-calée sur les événements du film (window.timeline) :
-  la nuit au bord de l'étang, tout du long ; un piano seul (Mixkit « Piano Reflections »), une mesure sur l'interrupteur, la suivante sur la nuit ;
-  la pluie d'étoiles : un souffle d'air (vent enregistré) qui monte avec le débit, et qui se coupe net quand la chambre s'éteint ;
-  « Then you move out. » : l'interrupteur, puis rien que l'étang ;
-  « are already gone » : un grave qui gonfle et retombe pendant que le ciel s'éteint ;
-  chaque visite : l'interrupteur, doucement, quand la chambre se rallume ;
-  avant « So go spend one tonight. » : tout se retire une seconde ; la dernière étoile : l'interrupteur, le piano remonte.
+Partition v6 (texte au « je », h 17/12 18:41), calée sur les événements du film (window.timeline) :
+  la nuit au bord de l'étang, sourde tant que la maison vit ; un piano seul (Mixkit « Piano Reflections », pris après son introduction aiguë),
+  une mesure sur l'interrupteur ;
+  la pluie d'étoiles : un souffle d'air (vent enregistré) qui monte avec le débit et se coupe net quand la chambre s'éteint ;
+  « Then I moved out. » : l'interrupteur, puis l'étang ; « were already gone » : un grave qui gonfle et retombe ;
+  « Now I'm home » : l'interrupteur, doux, la chambre se rallume ; « every time I leave » : il s'éteint ;
+  entre « just a habit. » et « They were counting. » : tout se retire, la voix est presque seule ; puis le piano revient et monte
+  quand la lanterne rentre et que la chambre se rallume.
   node tools/rendu_html.mjs essais/ciel/film.html muet.mp4 --timeline tl.json
   python3 essais/ciel/son.py tl.json mix.wav"""
 import sys, os, json, subprocess
@@ -44,17 +44,17 @@ def main():
     global MUSIQUE_T
     if MUSIQUE_T < 0: MUSIQUE_T = (eteint - 0.39) % 4.0      # les mesures du morceau tombent à 0,39 s + 4 k
 
-    noir, creux = e("noir"), e("seule_part") - 0.75      # creux : le silence avant la dernière phrase
+    noir, habit, compte, part2 = e("noir"), e("habit"), e("compte"), e("part2")      # le retrait : entre « just a habit. » et la fin de « They were counting. », la voix est presque seule
     # --- la nuit au bord de l'étang : à peine là tant que la maison vit (le juge entendait un scintillement de banque de sons à l'ouverture), présente quand elle s'est tue
     brut = rec("etang"); et = crete(bande(brut, 150, 9000)); sourd = bande(brut, 150, 2600); sourd = sourd / (np.abs(bande(brut, 150, 9000)).max() or 1)
-    niveau = courbe([(0, -41), (3.0, -37), (eteint - 0.3, -37), (eteint + 0.4, -26), (noir, -26), (noir + 1.2, -30), (creux, -30), (creux + 0.5, -44), (seule + 0.3, -44), (seule + 1.2, -32), (DUR, -32)], T)
+    niveau = courbe([(0, -41), (3.0, -37), (eteint - 0.3, -37), (eteint + 0.4, -26), (noir, -26), (noir + 1.2, -30), (habit, -30), (habit + 0.5, -42), (compte + 1.0, -42), (compte + 2.2, -31), (DUR, -31)], T)
     ouvert = ss(eteint - 0.3, eteint + 0.4, T)      # tant que la maison vit, les grillons restent sourds (plus d'aigu cristallin à l'ouverture)
     amb += (boucle(sourd, 4.0, 60.0, N, xf=1.5)[:N] * (1 - ouvert)[:, None] + boucle(et, 4.0, 60.0, N, xf=1.5)[:N] * ouvert[:, None]) * niveau[:, None]
 
     # --- le piano (mi mineur, 60 à la noire, mesures de 4 s : posé pour qu'une mesure tombe sur l'interrupteur, la suivante sur la nuit)
     p = lire(f"{SON}/m_reflections.mp3", ss=MUSIQUE_A or None); d0 = int(MUSIQUE_T * SR); p = np.pad(p, ((d0, 0), (0, 0)))[:N]; p = np.pad(p, ((0, max(0, N - len(p))), (0, 0)))
     p = p / rms(p[np.abs(p).max(1) > 0.005]); p *= ss(MUSIQUE_T, MUSIQUE_T + 0.35, T)[:, None]
-    mus += p * courbe([(0, -28), (eteint - 0.4, -28), (eteint + 0.1, -34), (noir - 0.3, -34), (noir + 0.4, -29), (creux, -29), (creux + 0.45, -52), (seule + 0.25, -52), (seule + 1.0, -30), (retour - 0.2, -29), (retour + 0.5, -23), (DUR, -23)], T)[:, None]
+    mus += p * db(-2) * courbe([(0, -28), (eteint - 0.4, -28), (eteint + 0.1, -34), (noir - 0.3, -34), (noir + 0.4, -29), (habit, -29), (habit + 0.5, -47), (compte + 0.9, -47), (compte + 2.0, -29), (seule, -28), (retour - 0.3, -26), (retour + 0.4, -22), (DUR, -22)], T)[:, None]
 
     # --- la pluie d'étoiles : un souffle d'air qui monte avec le débit, coupé net à l'interrupteur
     pluie = np.array(TL["pluie"], float); pluie /= pluie.max() or 1
@@ -67,12 +67,14 @@ def main():
     coup(fx, clic, eteint, -15, fo=0.05)
 
     # --- « are already gone » : le grave sous la perte (tenu au-dessus de 55 Hz : un téléphone ne rend rien en dessous)
-    coup(fx, crete(bande(rec("grave"), 55, 240)), noir - 0.1, -19, fi=0.5, fo=2.2, dur=4.2)
+    coup(fx, crete(bande(rec("grave"), 55, 240)), noir - 0.1, -19, fi=0.5, fo=1.5, dur=2.7)      # retombé avant « Now I'm home »
 
     # --- les visites : la chambre se rallume, on entend l'interrupteur de loin
     n = 0
     while e(f"visite_{n}") is not None:
         coup(fx, doux, e(f"visite_{n}"), -22, fo=0.05); n += 1
+
+    coup(fx, doux, part2, -21, fo=0.05)      # « every time I leave » : la chambre s'éteint
 
     # --- la dernière : la chambre se rallume pour de bon
     coup(fx, doux, retour, -16, fo=0.05)
