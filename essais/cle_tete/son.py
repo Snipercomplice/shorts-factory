@@ -80,8 +80,9 @@ def main():
     k = 0
     while e(f"goutte{k}") is not None:
         t = e(f"goutte{k}")
-        if t < carton - 0.2: coup(fx, "goutte", t, -24 - 4 * (k % 3), lo=900, dur=0.9, fo=0.4, vitesse=0.9 + 0.08 * (k % 4))
-        if k % 2 == 0 and t + 0.6 < carton: coup(fx, "chirp", t + 0.6, -31, hi=3000, dur=0.3, fo=0.06, vitesse=0.95 + 0.05 * (k % 3))
+        dit = lambda x, d: any(a0 < x + d and b0 > x - 0.05 for a0, b0, _ in MOTS)      # un mot est dit à ce moment (juge v3 : les bips ne passent qu'entre les mots)
+        if t < carton - 0.2: coup(fx, "goutte", t, (-30 if dit(t, 0.4) else -24) - 4 * (k % 3), lo=900, dur=0.9, fo=0.4, vitesse=0.9 + 0.08 * (k % 4))
+        if k % 2 == 0 and t + 0.6 < carton and not dit(t + 0.6, 0.3): coup(fx, "chirp", t + 0.6, -33, hi=3000, dur=0.3, fo=0.06, vitesse=0.95 + 0.05 * (k % 3))
         k += 1
     # --- le carton de fin : le logo arrive, le clin d'œil
     coup(fx, "pop", carton + 0.30, -15, dur=0.2, vitesse=0.75); coup(fx, "clic", e("clin"), -18, dur=0.12)
