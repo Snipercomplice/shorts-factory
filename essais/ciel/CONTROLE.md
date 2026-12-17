@@ -64,3 +64,7 @@ Procédés : image qui porte le sens (chaque étoile = un jour), lumière et par
 - Corrigé : depuis la v5, un commentaire en milieu de ligne avalait le dessin du voile sous le texte (il n'était pas dessiné en v5 ni en v6).
 - Sons ajoutés (Mixkit, sons.json) : grille-pain, porte qui claque, rire d'homme, moteur qui démarre, voiture qui passe, voiture qui arrive ; tous en passe-bas (entendus à travers la vitre ou de loin). Après « They were counting. » : silence sur la main arrêtée, puis la voiture qu'on entend revenir, puis le piano qui rentre et monte jusqu'à la chambre rallumée.
 - Procédés : image qui montre ce que la phrase nomme (recherche du 6/12) ; preuve de réaction avant d'écrire (Dikeman, Ruavieja) ; silence avant la fin.
+- Film : `/mnt/project-files/videos/ciel/Ciel_v7.mp4`, 38,43 s, SHA-256 643484f6be049ef33b90c81b48f2b45ad45510e2bccbf49047237ff346e4ae5c
+- Relu sur trois rendus complets (planches à 2 images par seconde) : voile pâle pendant les zooms corrigé (brume atténuée de près) ; seconde vide après la porte qui claque comblée (en bas, la mère sursaute, lève la tête, la secoue) ; plan des parents trop immobile (mouvement 0,4 de 30 à 34 s) : la caméra avance maintenant sur eux de zoom 12,5 à 24 jusqu'à « counting » (mouvement 0,6 à 1,8 de 27 à 34 s).
+- Mix −14,8 LUFS, 0 bloquant, 1 point à revoir (29 s : une seconde de respiration de la voix, la voiture s'éloigne dessous).
+- Juge : demandé le 17/12 (`/mnt/project-files/relectures/en_ep154/juge_film_v7.json`).
