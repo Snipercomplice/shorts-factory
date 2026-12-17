@@ -34,7 +34,7 @@ const T = { mom: Wd(/^mom/)[0], snow: Wd(/^snow/)[0], just: Wd(/^just/)[0], swea
   I1: Wd(/^I$/)[0], walking1: Wd(/^walking/)[0], say: Wd(/^say/)[0], something: Wd(/^something/)[0], somethingF: Wd(/^something/)[1],
   she1: Wd(/^She$/)[0], buckled: Wd(/^buckled/)[0], in1: Wd(/^in$/, 1)[0], laid: Wd(/^laid/)[0], coat1: Wd(/^coat$/)[0], over1: Wd(/^over$/, 1)[0], straps1F: Wd(/^straps\./)[1],
   then1: Wd(/^Then/)[0], son: Wd(/^son/)[0], puffy1: Wd(/^puffy/)[0], straps2: Wd(/^straps$/)[0], pulled: Wd(/^pulled/)[0], tight: Wd(/^tight/)[0], tightF: Wd(/^tight/)[1],
-  puffy2: Wd(/^Puffy/)[0], mostly: Wd(/^mostly/)[0], air: Wd(/^air/)[0], airF: Wd(/^air/)[1], crash: Wd(/^crash/)[0], crush: Wd(/^crush/)[0], flat: Wd(/^flat/)[0], straps3: Wd(/^straps$/, 1)[0], loose: Wd(/^loose/)[0], looseF: Wd(/^loose/)[1],
+  puffy2: Wd(/^Puffy/)[0], mostly: Wd(/^mostly/)[0], air: Wd(/^air/)[0], airF: Wd(/^air/)[1], In: Wd(/^In$/)[0], crash: Wd(/^crash/)[0], crush: Wd(/^crush/)[0], flat: Wd(/^flat/)[0], straps3: Wd(/^straps$/, 1)[0], loose: Wd(/^loose/)[0], looseF: Wd(/^loose/)[1],
   tested: Wd(/^tested/)[0], night: Wd(/^night/)[0], his: Wd(/^his/)[0], on: Wd(/^on,?$/)[0], off: Wd(/^off/)[0], offF: Wd(/^off/)[1], look: Wd(/^Look/)[0], gap: Wd(/^gap/)[0], gapF: Wd(/^gap/)[1],
   she3: Wd(/^She$/, 1)[0], one: Wd(/^one/)[0], walking2: Wd(/^walking/, 1)[0], over2: Wd(/^over$/, 2)[0], me: Wd(/^me\./)[0], meF: Wd(/^me\./)[1] };
 // plans : 1 la mère qui traverse la neige, le petit en pull ; 2 moi, qui y vais ; 3 la portière ouverte : elle l'attache, le manteau par-dessus ;
@@ -42,7 +42,7 @@ const T = { mom: Wd(/^mom/)[0], snow: Wd(/^snow/)[0], just: Wd(/^just/)[0], swea
 // 6 le soir : manteau mis, serré ; manteau enlevé ; l'écart ; 7 le parking : elle s'en va, j'ouvre ma portière
 const C2 = T.I1 - 0.16, C3 = T.she1 - 0.14, C4 = T.then1 - 0.16, C5 = T.puffy2 - 0.14, C6 = T.tested - 0.20, C7 = T.she3 - 0.16;
 const ENVOI = V.envoi || [FINV + 0.4, FINV + 2.2], TCART = ENVOI[0] - 0.42, TCLIN = ENVOI[1] - 0.75;
-const TCHOC = T.crash + 0.06;      // le choc
+const TCHOC = T.crash + 0.06, C5B = T.In - 0.12;      // le choc
 
 // ================= la caméra et la perspective (le moteur de la tirette) =================
 const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -407,6 +407,67 @@ function siege(t, o) {
   pinceSangle(o, t);
 }
 
+// ================= le choc, de profil : la portière ôtée, le siège regarde à droite (vers l'avant de la voiture) =================
+// Le corps tourne autour de la hanche H ; épaisseur devant le torse : 46 (pull) + 84·e (doudoune) ; les sangles ont été serrées à l'épaisseur s.
+const PH = [470, 1180], TORSE = 330;
+const rot2 = (p, a) => [p[0] * Math.cos(a) - p[1] * Math.sin(a), p[0] * Math.sin(a) + p[1] * Math.cos(a)];
+const versEcran = (u, v, a) => { const q = rot2([v, -u], a); return [PH[0] + q[0], PH[1] + q[1]]; };      // u le long du dos (vers le haut), v vers l'avant ; a : inclinaison (rad, + = vers l'avant)
+const devant = e => 46 + 84 * e, derriere = e => 48 + 26 * e;
+function profilTete(t, x, y, sc, o = {}) {      // une tête de raton de profil, le museau vers la droite
+  g.save(); g.translate(x, y); g.rotate(o.rot || 0); g.scale(sc, sc);
+  g.fillStyle = FUR; g.beginPath(); g.moveTo(-40, -70); g.quadraticCurveTo(-30, -130, -5, -138); g.quadraticCurveTo(10, -110, 8, -70); g.fill();      // l'oreille
+  g.fillStyle = rad(-10, -20, 10, 110, [[0, '#A7ACB4'], [1, FUR]]); g.beginPath(); g.ellipse(0, 0, 88, 80, 0, 0, TAU); g.fill();
+  g.beginPath(); g.moveTo(50, -10); g.quadraticCurveTo(120, 0, 128, 30); g.quadraticCurveTo(110, 58, 50, 54); g.closePath(); g.fillStyle = '#ECEAE5'; g.fill();      // le museau
+  g.fillStyle = '#1A1C20'; g.beginPath(); g.ellipse(126, 26, 12, 10, 0, 0, TAU); g.fill();
+  g.fillStyle = MASK; g.beginPath(); g.moveTo(-10, -30); g.quadraticCurveTo(40, -46, 92, -10); g.quadraticCurveTo(60, 14, 10, 4); g.closePath(); g.fill();      // le masque
+  g.fillStyle = '#fff'; g.beginPath(); g.ellipse(52, -14, 13, o.oeil ?? 13, 0, 0, TAU); g.fill(); g.fillStyle = '#1A1C20'; g.beginPath(); g.arc(57, -14, 7, 0, TAU); g.fill();
+  g.fillStyle = FUR_D; for (let i = 0; i < 3; i++) { g.beginPath(); g.ellipse(-60 + i * 8, 40 + i * 4, 14, 22, 0.4, 0, TAU); g.fill(); }
+  if (o.bonnet) { g.fillStyle = lin(0, -120, 0, -20, [[0, '#4a7fc0'], [1, '#2f5f9a']]); g.beginPath(); g.moveTo(-92, -10); g.quadraticCurveTo(-90, -118, 0, -122); g.quadraticCurveTo(80, -118, 86, -34); g.closePath(); g.fill(); g.fillStyle = '#e9e3d6'; g.beginPath(); g.moveTo(-96, -12); g.lineTo(88, -40); g.lineTo(90, -14); g.lineTo(-94, 14); g.closePath(); g.fill(); g.fillStyle = '#f4efe4'; g.beginPath(); g.arc(-40, -126, 24, 0, TAU); g.fill(); }
+  g.restore();
+}
+function decorProfil(t, fige, vit) {      // l'habitacle de côté : la vitre d'en face, la neige qui défile (ou figée), la banquette
+  g.fillStyle = '#2f343c'; g.fillRect(0, 0, 1080, 1920);
+  g.save(); g.beginPath(); g.roundRect(60, 260, 960, 520, 70); g.clip();
+  g.fillStyle = lin(0, 260, 0, 780, [[0, '#cfd8e3'], [1, '#f3f6f9']]); g.fillRect(0, 0, 1080, 900);
+  const dx = (fige ? fige : t) * 900 * vit;
+  for (let i = 0; i < 14; i++) { const x = ((i * 160 - dx) % 2240 + 2240) % 2240 - 300, h = 120 + 90 * rnd2(i, 9); g.fillStyle = 'rgba(140,155,175,0.7)'; g.beginPath(); g.moveTo(x, 740 - h); g.lineTo(x + 50, 740); g.lineTo(x - 50, 740); g.fill(); }
+  g.fillStyle = '#f7f9fb'; g.fillRect(0, 720, 1080, 80);
+  g.restore();
+  g.strokeStyle = '#23272e'; g.lineWidth = 30; g.beginPath(); g.roundRect(60, 260, 960, 520, 70); g.stroke();
+  g.fillStyle = lin(0, 800, 0, 1920, [[0, '#9b968d'], [1, '#5e5a54']]); g.beginPath(); g.moveTo(120, 820); g.quadraticCurveTo(80, 1300, 160, 1420); g.lineTo(1000, 1420); g.lineTo(1000, 1920); g.lineTo(0, 1920); g.lineTo(0, 820); g.fill();      // le dossier et l'assise de la banquette
+  g.fillStyle = '#4a4640'; g.fillRect(0, 1420, 1080, 500);
+}
+function siegeProfil(t, o) {
+  const a = o.a || 0, e = o.e ?? 1, s = o.s ?? 1, A0 = -0.12;      // A0 : le dossier penché en arrière
+  // la coque du siège (fixe)
+  g.save(); g.translate(PH[0], PH[1]); g.rotate(A0);
+  g.fillStyle = '#2b3038'; g.beginPath(); g.moveTo(-150, 90); g.lineTo(-150, -560); g.quadraticCurveTo(-150, -640, -60, -640); g.lineTo(-60, -400); g.lineTo(-90, -60); g.lineTo(330, -40); g.quadraticCurveTo(390, -30, 380, 60); g.quadraticCurveTo(200, 130, -150, 90); g.fill();
+  g.strokeStyle = '#3b8fa8'; g.lineWidth = 8; g.beginPath(); g.moveTo(-60, -630); g.lineTo(-60, -400); g.stroke();
+  g.fillStyle = '#454c57'; g.beginPath(); g.roundRect(-104, -600, 50, 560, 20); g.fill();
+  g.restore();
+  g.fillStyle = '#1f2329'; g.beginPath(); g.moveTo(PH[0] - 150, PH[1] + 120); g.lineTo(PH[0] + 360, PH[1] + 100); g.lineTo(PH[0] + 300, PH[1] + 250); g.lineTo(PH[0] - 120, PH[1] + 250); g.fill();      // la base
+  // les jambes (fixes, pliées au bord de l'assise)
+  g.strokeStyle = '#3d4a63'; g.lineCap = 'round'; g.lineWidth = 92; g.beginPath(); g.moveTo(PH[0] + 20, PH[1] - 30); g.lineTo(PH[0] + 300, PH[1] - 40); g.lineTo(PH[0] + 330, PH[1] + 210); g.stroke();
+  g.fillStyle = '#ece6da'; g.beginPath(); g.ellipse(PH[0] + 360, PH[1] + 250, 70, 40, 0, 0, TAU); g.fill(); g.fillStyle = '#c94b3c'; g.beginPath(); g.ellipse(PH[0] + 360, PH[1] + 282, 70, 14, 0, 0, TAU); g.fill();
+  // le torse et la doudoune (tournent avec a)
+  const ang = A0 + a, tor = (vf, vb) => { const P = [versEcran(0, -vb, ang), versEcran(TORSE, -vb, ang), versEcran(TORSE + 30, 0, ang), versEcran(TORSE, vf, ang), versEcran(150, vf + 6, ang), versEcran(0, vf - 4, ang)]; g.beginPath(); P.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); };
+  tor(46, 48); g.fillStyle = o.pull || '#6fa8dc'; g.fill();
+  if (e > 0.02) { g.save(); g.globalAlpha = 1 - 0.6 * (o.xray || 0); tor(devant(e), derriere(e)); g.fillStyle = lin(PH[0], 0, PH[0] + 300, 0, [[0, '#a8322b'], [1, ROUGE]]); g.fill(); g.strokeStyle = 'rgba(60,0,0,0.35)'; g.lineWidth = 4; g.save(); g.clip(); for (let u = 40; u < TORSE; u += 62) { const p0 = versEcran(u, -derriere(e) - 10, ang), p1 = versEcran(u, devant(e) + 10, ang); g.beginPath(); g.moveTo(p0[0], p0[1]); g.lineTo(p1[0], p1[1]); g.stroke(); } g.restore(); g.restore(); }
+  // le bras
+  const ep = versEcran(TORSE - 30, 0, ang), co = versEcran(150, 10, ang); g.strokeStyle = e > 0.02 ? ROUGE : (o.pull || '#6fa8dc'); g.lineWidth = 70 + 60 * e; g.beginPath(); g.moveTo(ep[0], ep[1]); g.quadraticCurveTo(co[0], co[1], PH[0] + 150, PH[1] - 60); g.stroke(); g.fillStyle = FUR_D; g.beginPath(); g.ellipse(PH[0] + 160, PH[1] - 60, 30, 26, 0, 0, TAU); g.fill();
+  // la tête
+  const tt = versEcran(TORSE + 120, 20, ang + (o.nuque || 0)); profilTete(t, tt[0], tt[1], 1.1, { rot: ang + (o.nuque || 0), bonnet: 1 });
+  // la sangle : serrée à l'épaisseur s, dans la position du dossier ; pendant le choc, elle suit le corps
+  const as = A0 + (o.aSangle || 0), sl = Math.max(0, s - e), dS = devant(s);
+  const Q = [versEcran(TORSE - 10, -derriere(s) - 30, as), versEcran(TORSE + 20, 0, as), versEcran(TORSE - 40, dS, as), versEcran(150, dS + 8 + 40 * sl * (o.pend || 0), as), versEcran(10, dS - 6, as), versEcran(-10, 40, as)];
+  const chemin = () => { g.beginPath(); g.moveTo(Q[0][0], Q[0][1]); g.quadraticCurveTo(Q[1][0], Q[1][1] - 20, Q[2][0], Q[2][1]); g.quadraticCurveTo(Q[3][0], Q[3][1], Q[4][0], Q[4][1]); g.lineTo(Q[5][0], Q[5][1]); };
+  if (o.lueur > 0.01) { // l'écart entre la sangle et le petit : une lumière froide
+    const P = [], N = 12; for (let i = 0; i <= N; i++) P.push(versEcran(40 + (TORSE - 80) * i / N, devant(e) + 4, ang)); for (let i = N; i >= 0; i--) P.push(versEcran(40 + (TORSE - 80) * i / N, dS - 10, as));
+    g.save(); g.globalCompositeOperation = 'lighter'; g.filter = 'blur(6px)'; g.fillStyle = `rgba(110,210,255,${0.55 * o.lueur})`; g.beginPath(); P.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill(); g.restore(); }
+  g.lineCap = 'butt'; g.lineJoin = 'round'; g.strokeStyle = '#15181d'; g.lineWidth = 30; chemin(); g.stroke(); g.strokeStyle = '#2f343c'; g.lineWidth = 22; chemin(); g.stroke();
+  const pc = versEcran(200, dS + 8, as); g.fillStyle = '#c9ccd2'; g.beginPath(); g.roundRect(pc[0] - 20, pc[1] - 34, 40, 68, 10); g.fill();      // la pince de poitrine
+}
+
 // ================= aides reprises du film 7 =================
 function bras(ep, main, col = HOOD, ctl, lw = 92) { const c = ctl || [(ep[0] + main[0]) / 2 + 40, Math.max(ep[1], main[1]) + 60];
   g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.beginPath(); g.moveTo(ep[0], ep[1]); g.quadraticCurveTo(c[0], c[1], main[0], main[1]); g.stroke(); g.strokeStyle = 'rgba(255,255,255,0.08)'; g.lineWidth = lw / 4; g.stroke(); }
@@ -427,7 +488,7 @@ const cam3 = (t, K) => { const p = kf3(t, K.map(k => [k[0], k[1], k[5]])), tg = 
 // ================= les personnages =================
 function cacheOreilles() { g.fillStyle = '#efe6d4'; for (const sd of [-1, 1]) { g.beginPath(); g.ellipse(sd * 84, -10, 30, 40, 0, 0, TAU); g.fill(); } g.strokeStyle = '#c8b89a'; g.lineWidth = 12; g.beginPath(); g.arc(0, -10, 86, Math.PI * 1.05, Math.PI * 1.95); g.stroke(); }
 function bonnetBleu() { g.fillStyle = lin(0, -140, 0, -40, [[0, '#4a7fc0'], [1, '#2f5f9a']]); g.beginPath(); g.moveTo(-96, -40); g.quadraticCurveTo(-96, -140, 0, -142); g.quadraticCurveTo(96, -140, 96, -40); g.closePath(); g.fill(); g.fillStyle = '#e9e3d6'; g.beginPath(); g.roundRect(-104, -58, 208, 34, 16); g.fill(); g.fillStyle = '#f4efe4'; g.beginPath(); g.arc(0, -150, 26, 0, TAU); g.fill(); }
-const MANTEAU_M = '#8b6b4e', MANTEAU_M2 = '#6b4f38', MENTHE = '#7fcfb8', PULL = '#f2c230', ROUGE = '#d8453b';
+const BLEU = '#6fa8dc', MANTEAU_M = '#8b6b4e', MANTEAU_M2 = '#6b4f38', MENTHE = '#7fcfb8', PULL = '#f2c230', ROUGE = '#d8453b';
 // la mère, de face, qui vient vers nous : son petit en pull jaune sur la hanche (à droite à l'image), le manteau menthe du petit sur l'autre bras
 function mere(t, x, y, sc, o = {}) {
   const m = o.marche ?? 1, ph = t * Math.PI * 1.7, bob = m * 12 * Math.abs(Math.sin(ph)), sw = m * 0.015 * Math.sin(ph);
@@ -493,7 +554,7 @@ function plan2(t) {
 }
 // plan 3 : « She buckled her in and laid the coat over the straps. » : le siège, par la portière ; clic ; serré sur le pull ; le manteau tombe dessus
 function plan3(t) {
-  const u = t - C3, z = 1 + 0.03 * u; g.save(); g.translate(540, 1000); g.scale(z, z); g.translate(-540, -1000);
+  const u = t - C3, k = ss(T.in1 + 0.2, T.coat1 + 0.3, t), z = lerp(1.9, 1.0, k) + 0.02 * u, cy = lerp(960, 1000, k); g.save(); g.translate(540, 1000); g.scale(z, z); g.translate(-540, -cy);
   const clic = ss(T.buckled + 0.05, T.buckled + 0.25, t), serre = ss(T.in1 - 0.05, T.in1 + 0.35, t), couv = cl((t - T.coat1 + 0.15) / 0.55);
   siege(t, { fond: 'jour', e: 0, s: 0.35 * (1 - serre), boucle: clic, tendu: serre * (1 - ss(T.over1, T.straps1F, t)), couv, couvCol: MENTHE, tete: { lookY: -6, lookX: 4 - 6 * ss(T.over1, T.straps1F, t), mouth: 'smile', tilt: 0.06 * Math.sin(u * 2.2) } });
   // les pattes de la mère : elle clipse la pince de poitrine, puis tire la sangle de réglage vers le bas
@@ -510,9 +571,9 @@ function plan3(t) {
 }
 // plan 4 : « Then I thought of my son's puffy coat, straps pulled tight. » : le même siège, mon fils dans sa doudoune rouge ; je serre fort
 function plan4(t) {
-  const u = t - C4, z = 1.0 + 0.05 * u; g.save(); g.translate(540, 1000); g.scale(z, z); g.translate(-540, -1000);
+  const u = t - C4, k = ss(T.son, T.pulled, t), z = lerp(2.0, 1.25, k), cy = lerp(700, 1180, k); g.save(); g.translate(540, 1000); g.scale(z, z); g.translate(-540, -cy);
   const tire = ss(T.pulled - 0.1, T.tight + 0.1, t);
-  siege(t, { fond: 'jour', e: 1, s: 1 + 0.12 * (1 - tire), boucle: 1, tendu: ss(T.tight, T.tight + 0.15, t), pull: PULL, coatCol: ROUGE, bonnet: 1, tete: { lookY: -4, lookX: -3, mouth: 'smile' } });
+  siege(t, { fond: 'jour', e: 1, s: 1 + 0.12 * (1 - tire), boucle: 1, tendu: ss(T.tight, T.tight + 0.15, t), pull: BLEU, coatCol: ROUGE, bonnet: 1, tete: { lookY: -4, lookX: -3, mouth: 'smile' } });
   const yP = lerp(1380, 1600, tire); g.strokeStyle = '#2a2e35'; g.lineWidth = 34; g.beginPath(); g.moveTo(540, 1340); g.lineTo(540, yP); g.stroke();
   bras([620, 1990], [548, yP], HOOD, [660, 1800], 84); patte(548, yP, 1.0, 0);
   g.restore();
@@ -520,24 +581,34 @@ function plan4(t) {
   g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(255,190,110,0.45)'; g.fillRect(0, 0, 1080, 1920); g.restore();
   const f = 1 - ss(C4, C4 + 0.35, t); if (f > 0) { g.fillStyle = `rgba(255,255,255,${0.8 * f})`; g.fillRect(0, 0, 1080, 1920); }
 }
-// plan 5 : « Puffy coats are mostly air. In a crash, they crush flat and the straps go loose. »
+// plan 5 : « Puffy coats are mostly air. » : la doudoune en transparence, pleine d'air ; la caméra descend du visage vers le torse
 function plan5(t) {
-  const xr = ss(T.puffy2, T.airF, t), ch = ss(T.crush - 0.05, T.flat + 0.25, t), fige = t > TCHOC;
-  const jx = jolt(t, TCHOC, 34, 46, 7), z = 1.04 + 0.10 * ss(T.puffy2, T.crash, t);
-  g.save(); g.translate(540 + jx, 980); g.scale(z, z); g.translate(-540, -980);
-  siege(t, { fond: 'jour', e: 1 - ch, s: 1, boucle: 1, xray: xr * (1 - 0.4 * ch), air: 1 - ch, vapeur: { t0: T.crush - 0.05, e0: 1 }, pull: PULL, coatCol: ROUGE, lueur: ss(T.straps3, T.loose + 0.2, t), dy: -46 * ss(T.straps3, T.looseF, t),
-    bonnet: 1, tete: { lookY: -4, lookX: 0, mouth: 'flat', eyes: 'open' } });
+  const xr = ss(T.puffy2, T.airF, t), k = ss(C5, C5B, t), z = lerp(1.6, 1.15, k), cy = lerp(760, 960, k);
+  g.save(); g.translate(540, 980); g.scale(z, z); g.translate(-540, -cy);
+  siege(t, { fond: 'jour', e: 1, s: 1, boucle: 1, xray: xr, air: 1, pull: BLEU, coatCol: ROUGE, bonnet: 1, tete: { lookY: -4, lookX: 0, mouth: 'smile' } });
   g.restore();
-  if (fige) { const a = ss(TCHOC, TCHOC + 0.15, t); g.save(); g.globalCompositeOperation = 'saturation'; g.fillStyle = `rgba(128,128,128,${0.55 * a})`; g.fillRect(0, 0, 1080, 1920); g.restore(); g.fillStyle = `rgba(150,200,255,${0.08 * a})`; g.fillRect(0, 0, 1080, 1920); }
-  const fl = coupSec(t, TCHOC, 0.18); if (fl > 0) { g.fillStyle = `rgba(255,255,255,${0.55 * fl})`; g.fillRect(0, 0, 1080, 1920); }
+}
+// plan 5b : « In a crash, they crush flat and the straps go loose. » : de profil ; la route défile, le choc arrête tout ;
+// il part en avant, la doudoune s'écrase en soufflant son air ; il revient : entre la sangle et lui, l'écart
+function plan5b(t) {
+  const u = t - C5B, lurch = t < TCHOC ? 0 : 0.6 * Math.sin(Math.PI * cl((t - TCHOC) / 0.8)) * Math.exp(-(t - TCHOC) * 1.2);
+  const e = 1 - ss(TCHOC + 0.02, TCHOC + 0.3, t), jx = jolt(t, TCHOC, 26, 40, 6), z = 1.38 + 0.05 * u;
+  g.save(); g.translate(540 + jx, 1000); g.scale(z, z); g.translate(-600, -930);
+  decorProfil(t, t > TCHOC ? TCHOC : 0, 1);
+  siegeProfil(t, { a: lurch, e, s: 1, aSangle: lurch * 0.7, nuque: lurch * 0.6, lueur: ss(T.straps3, T.loose + 0.15, t), pend: ss(T.straps3, T.looseF, t), pull: BLEU });
+  // l'air chassé du duvet : de la buée qui sort par devant
+  for (let i = 0; i < 40; i++) { const n = TCHOC + 0.35 * rnd2(i, 51), v = (t - n) / 1.4; if (v <= 0 || v >= 1) continue; const p = versEcran(40 + 280 * rnd2(i, 52), devant(1) - 20, -0.12 + lurch), r = 25 + 80 * v; glow(p[0] + (60 + 200 * rnd2(i, 53)) * v, p[1] - 120 * v * rnd2(i, 54), r, 'rgba(255,255,255,1)', 0.32 * (1 - v)); }
+  g.restore();
+  if (t > TCHOC) { const a = ss(TCHOC, TCHOC + 0.12, t); g.save(); g.globalCompositeOperation = 'saturation'; g.fillStyle = `rgba(128,128,128,${0.5 * a})`; g.fillRect(0, 0, 1080, 1920); g.restore(); }
+  const fl = coupSec(t, TCHOC, 0.18); if (fl > 0) { g.fillStyle = `rgba(255,255,255,${0.6 * fl})`; g.fillRect(0, 0, 1080, 1920); }
 }
 // plan 6 : « I tested it that night, his coat on, then off. Look at that gap. » : le garage, une ampoule ; manteau mis et serré ; enlevé ; l'écart
 function plan6(t) {
-  const enl = ss(T.off - 0.1, T.off + 0.35, t), reb = ss(T.off + 0.35, T.off + 0.6, t), pin = ss(T.look - 0.1, T.gap + 0.1, t);
-  const zk = ss(T.look - 0.25, T.gap + 0.2, t), zz = 1 + 0.45 * zk, cx = lerp(540, 470, zk), cy = lerp(980, 880, zk);
+  const enl = ss(T.off - 0.05, T.off + 0.35, t), reb = ss(T.off + 0.35, T.off + 0.6, t), pin = ss(T.look - 0.1, T.gap + 0.1, t);
+  const zk = ss(T.look - 0.25, T.gap + 0.2, t), zz = 1.15 + 0.85 * zk, cx = lerp(540, 455, zk), cy = lerp(980, 870, zk);
   g.save(); g.translate(540, 980); g.scale(zz, zz); g.translate(-cx, -cy);
   const e = 1 - enl;
-  siege(t, { fond: 'nuit', e: enl > 0.02 ? 0 : 1, s: 1, boucle: enl < 0.02 ? 1 : reb, pull: PULL, coatCol: ROUGE, bonnet: 1, tendu: ss(T.on - 0.1, T.on + 0.1, t) * (1 - enl), lueur: pin, main: ss(T.look - 0.15, T.gap, t), tete: { lookY: -2, lookX: pin > 0.3 ? -10 : 0, mouth: 'smile', eyes: 'open' } });
+  siege(t, { fond: 'nuit', e: enl > 0.02 ? 0 : 1, s: 1, boucle: enl < 0.02 ? 1 - ss(T.off - 0.3, T.off - 0.1, t) : reb, pull: BLEU, coatCol: ROUGE, bonnet: 1, tendu: ss(T.on - 0.1, T.on + 0.1, t) * (1 - enl), lueur: pin, main: ss(T.look - 0.15, T.gap, t), tete: { lookY: -2, lookX: pin > 0.3 ? -10 : 0, mouth: 'smile', eyes: 'open' } });
   if (enl > 0.02 && enl < 0.999) { g.save(); g.translate(0, -900 * enl); g.rotate(-0.1 * enl); doudoune(1, ROUGE, 1 - enl * 0.3); brasEnfant(1, ROUGE); g.restore(); }
   g.restore();
   // l'ampoule du garage : une lumière chaude d'en haut à gauche, le noir autour
@@ -595,14 +666,14 @@ function carton(t) {      // h 14/12/2026 00:50 : fond noir, la tête du raton q
 window.draw = function (t) {
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none'; noShadow();
   g.fillStyle = '#10141c'; g.fillRect(0, 0, 1080, 1920);
-  if (t < C2) plan1(t); else if (t < C3) plan2(t); else if (t < C4) plan3(t); else if (t < C5) plan4(t); else if (t < C6) plan5(t); else if (t < C7) plan6(t); else plan7(t);
+  if (t < C2) plan1(t); else if (t < C3) plan2(t); else if (t < C4) plan3(t); else if (t < C5) plan4(t); else if (t < C5B) plan5(t); else if (t < C6) plan5b(t); else if (t < C7) plan6(t); else plan7(t);
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none';
   vignette(0.22); grain(t);
   sousTitres(t); carton(t);
 };
 window.timeline = () => ({ dur: window.DUR, prise: V.prise, events: [
   { t: 0, name: 'debut' }, { t: T.sweater, name: 'pull' }, { t: C2, name: 'plan_moi' }, { t: T.say, name: 'souffle' }, { t: C3, name: 'plan_siege' }, { t: T.buckled + 0.1, name: 'clic' }, { t: T.in1, name: 'serre' }, { t: T.coat1 - 0.1, name: 'manteau_tombe' },
-  { t: C4, name: 'plan_souvenir' }, { t: T.pulled, name: 'tire' }, { t: T.tight, name: 'serre_fort' }, { t: C5, name: 'plan_air' }, { t: T.puffy2, name: 'transparence' }, { t: TCHOC, name: 'choc' }, { t: T.crush - 0.05, name: 'air_sort' }, { t: T.straps3, name: 'sangles_lache' },
+  { t: C4, name: 'plan_souvenir' }, { t: T.pulled, name: 'tire' }, { t: T.tight, name: 'serre_fort' }, { t: C5, name: 'plan_air' }, { t: T.puffy2, name: 'transparence' }, { t: C5B, name: 'plan_profil' }, { t: TCHOC, name: 'choc' }, { t: T.crush - 0.05, name: 'air_sort' }, { t: T.straps3, name: 'sangles_lache' },
   { t: C6, name: 'plan_soir' }, { t: T.on, name: 'serre_soir' }, { t: T.off - 0.1, name: 'deboucle' }, { t: T.off + 0.4, name: 'reboucle' }, { t: T.look, name: 'pince' }, { t: C7, name: 'plan_fin' }, { t: F7.enl[0], name: 'fin_deboucle' }, { t: F7.bc[0] + 0.1, name: 'fin_boucle' }, { t: F7.serre[0], name: 'fin_serre' }, { t: T.over2 - 0.1, name: 'fin_couv' }, { t: T.me, name: 'regard' },
   { t: TCART, name: 'carton' }, { t: ENVOI[0], name: 'envoi' }, { t: TCLIN, name: 'clin' }] });
 </script></body></html>
