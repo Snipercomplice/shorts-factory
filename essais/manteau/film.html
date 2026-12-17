@@ -1,0 +1,606 @@
+<!doctype html>
+<!-- Reel « le manteau dans le siège auto » (en_ep153_puffycoat), le film, v1 du 17/12/2026.
+     Sujet (prouvé avant d'écrire : TikTok @kuuipodawn, 13 M de vues, commentaires divisés) : une mère porte son petit en pull sous la neige ;
+     la narratrice va lui faire la leçon ; la mère attache l'enfant et pose le manteau par-dessus les sangles. Elle pense à son fils,
+     sa doudoune, les sangles bien serrées : une doudoune, c'est surtout de l'air ; au choc elle s'écrase et les sangles flottent (AAP).
+     Le soir, elle fait le test : manteau mis, sangles serrées, manteau enlevé : l'écart. « She should've been the one walking over to me. »
+     Idée d'image : la doudoune qui expire son air en buée au choc figé, et les sangles qui restent en l'air, là où était le manteau.
+     Un matin blanc devant une crèche (le moteur en perspective du film 7, passé en lumière de jour), puis le siège auto en gros plan,
+     toujours cadré pareil : la même place sert au petit de la mère, au souvenir du fils, au choc, au test du soir.
+     Rendu : node tools/rendu_html.mjs essais/manteau/film.html muet.mp4 [--frames 0,1.5 --out dossier] [--timeline tl.json]
+     Son : python3 essais/manteau/son.py tl.json mix.wav -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script src="voix.js"></script>   <!-- écrit par voix/montage.py ; sans lui le minutage est estimé -->
+<script>
+const V = VOIX; const MOTS = V.mots; const FINV = V.fin_recit || V.dur; window.DUR = V.dur;
+const Wd = (re, n = 0) => V.mots.filter(w => re.test(w[2]))[n] || V.mots[V.mots.length - 1];
+const rnd2 = (i, k = 1) => { let h = (Math.imul(i | 0, 374761393) + Math.imul(k | 0, 668265263)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+const glow = (x, y, r, col, a = 1) => { if (a < 0.01 || r < 0.5) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = Math.min(1, a); g.fillStyle = rad(x, y, 0, r, [[0, col], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); };
+const mkc = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const OFF = mkc(1080 + 96, 1920 + 96), og = OFF.getContext('2d');
+function flou(px, fn) {
+  const m = g.getTransform(), main = g; og.setTransform(1, 0, 0, 1, 0, 0); og.clearRect(0, 0, OFF.width, OFF.height); og.setTransform(m.a, m.b, m.c, m.d, m.e + 48, m.f + 48);
+  g = og; try { fn(); } finally { g = main; } main.save(); main.setTransform(1, 0, 0, 1, 0, 0); if (px > 0.4) main.filter = `blur(${px}px)`; main.drawImage(OFF, -48, -48); main.restore(); }
+const kf = (t, K) => { if (t <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (t < K[i][0]) { let k = (t - K[i - 1][0]) / (K[i][0] - K[i - 1][0]); const e = K[i][2] || 'io'; k = e === 'lin' ? k : e === 'in' ? k * k : e === 'out' ? 1 - (1 - k) * (1 - k) : e === 'out3' ? 1 - Math.pow(1 - k, 3) : k * k * (3 - 2 * k); return K[i - 1][1] + (K[i][1] - K[i - 1][1]) * k; } return K[K.length - 1][1]; };
+const kf3 = (t, K) => [0, 1, 2].map(j => kf(t, K.map(k => [k[0], k[1][j], k[2]])));
+const rebond = u => { u = cl(u, 0, 1); const k = 1.9; return 1 + (k + 1) * Math.pow(u - 1, 3) + k * Math.pow(u - 1, 2); };
+const coupSec = (t, t0, d = 0.16) => { const u = (t - t0) / d; return u <= 0 || u >= 1 ? 0 : Math.sin(Math.PI * Math.pow(u, 0.6)); };
+
+// ================= les temps, calés sur les mots =================
+const T = { mom: Wd(/^mom/)[0], snow: Wd(/^snow/)[0], just: Wd(/^just/)[0], sweater: Wd(/^sweater/)[0], sweaterF: Wd(/^sweater/)[1],
+  I1: Wd(/^I$/)[0], walking1: Wd(/^walking/)[0], say: Wd(/^say/)[0], something: Wd(/^something/)[0], somethingF: Wd(/^something/)[1],
+  she1: Wd(/^She$/)[0], buckled: Wd(/^buckled/)[0], in1: Wd(/^in$/, 1)[0], laid: Wd(/^laid/)[0], coat1: Wd(/^coat$/)[0], over1: Wd(/^over$/, 1)[0], straps1F: Wd(/^straps\./)[1],
+  then1: Wd(/^Then/)[0], son: Wd(/^son/)[0], puffy1: Wd(/^puffy/)[0], straps2: Wd(/^straps$/)[0], pulled: Wd(/^pulled/)[0], tight: Wd(/^tight/)[0], tightF: Wd(/^tight/)[1],
+  puffy2: Wd(/^Puffy/)[0], mostly: Wd(/^mostly/)[0], air: Wd(/^air/)[0], airF: Wd(/^air/)[1], crash: Wd(/^crash/)[0], crush: Wd(/^crush/)[0], flat: Wd(/^flat/)[0], straps3: Wd(/^straps$/, 1)[0], loose: Wd(/^loose/)[0], looseF: Wd(/^loose/)[1],
+  tested: Wd(/^tested/)[0], night: Wd(/^night/)[0], his: Wd(/^his/)[0], on: Wd(/^on,?$/)[0], off: Wd(/^off/)[0], offF: Wd(/^off/)[1], look: Wd(/^Look/)[0], gap: Wd(/^gap/)[0], gapF: Wd(/^gap/)[1],
+  she3: Wd(/^She$/, 1)[0], one: Wd(/^one/)[0], walking2: Wd(/^walking/, 1)[0], me: Wd(/^me\./)[0], meF: Wd(/^me\./)[1] };
+// plans : 1 la mère qui traverse la neige, le petit en pull ; 2 moi, qui y vais ; 3 la portière ouverte : elle l'attache, le manteau par-dessus ;
+// 4 le même siège, le souvenir : mon fils dans sa doudoune, je serre ; 5 la doudoune transparente, le choc, l'air qui s'échappe, les sangles en l'air ;
+// 6 le soir : manteau mis, serré ; manteau enlevé ; l'écart ; 7 le parking : elle s'en va, j'ouvre ma portière
+const C2 = T.I1 - 0.16, C3 = T.she1 - 0.14, C4 = T.then1 - 0.16, C5 = T.puffy2 - 0.14, C6 = T.tested - 0.20, C7 = T.she3 - 0.16;
+const ENVOI = V.envoi || [FINV + 0.4, FINV + 2.2], TCART = ENVOI[0] - 0.42, TCLIN = ENVOI[1] - 0.75;
+const TCHOC = T.crash + 0.06;      // le choc
+
+// ================= la caméra et la perspective (le moteur de la tirette) =================
+const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = a => { const n = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / n, a[1] / n, a[2] / n]; }, mix3 = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+const CB = { p: [0, 10, -10], f: [0, 0, 1], r: [1, 0, 0], u: [0, 1, 0], F: 1200, vy: 960 }; const SHK = { x: 0, y: 0 };
+function setCam(p, tg, F, vy = 960) { const f = norm(sub(tg, p)); let r = cross([0, 1, 0], f); if (Math.hypot(...r) < 1e-4) r = [1, 0, 0]; r = norm(r); CB.p = p; CB.f = f; CB.r = r; CB.u = cross(f, r); CB.F = F; CB.vy = vy; }
+const P3 = (X, Y, Z) => { const v = [X - CB.p[0], Y - CB.p[1], Z - CB.p[2]], d = dot(v, CB.f), s = CB.F / Math.max(d, 0.02); return { x: 540 + SHK.x + dot(v, CB.r) * s, y: CB.vy + SHK.y - dot(v, CB.u) * s, s, d }; };
+const Pv = p => P3(p[0], p[1], p[2]);
+const NEAR = 0.25;
+function clipNear(pts) { const out = [], dd = p => dot(sub(p, CB.p), CB.f); for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length], da = dd(a), db = dd(b); if (da >= NEAR) out.push(a); if ((da >= NEAR) !== (db >= NEAR)) out.push(mix3(a, b, (NEAR - da) / (db - da))); } return out; }
+function path3(pts) { const c = clipNear(pts); g.beginPath(); if (c.length < 3) return false; c.forEach((p, i) => { const q = Pv(p); i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y); }); g.closePath(); return true; }
+function poly3(pts, fill, stroke, lw = 2) { if (!path3(pts)) return; if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw; g.lineJoin = 'round'; g.stroke(); } }
+const hex = c => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
+const versMonde = (po, lx, ly, lz) => { const a = po.psi * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return [po.x + lx * c + lz * s, (po.y || 0) + ly, po.z - lx * s + lz * c]; };
+function enveloppe(pts) { pts = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), lo = [], up = [];
+  for (const p of pts) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); } for (const p of pts.slice().reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); } return lo.slice(0, -1).concat(up.slice(0, -1)); }
+
+// ================= la lumière : matin d'hiver couvert, blanc et lumineux (ép. 153) =================
+const LUM = { sol: norm([-0.3, 0.85, -0.45]), amb: [0.86, 0.90, 0.98], chaud: [1.0, 0.93, 0.82] };
+let LAMPK = 0.4;      // la part de lumière orange des lampadaires, à l'endroit de ce qu'on dessine
+const rgb = a => `rgb(${Math.round(cl(a[0], 0, 255))},${Math.round(cl(a[1], 0, 255))},${Math.round(cl(a[2], 0, 255))})`;
+function ton(c, n, k = 1) { const q = typeof c === 'string' ? hex(c) : c, d = Math.max(0, dot(n, LUM.sol)), up = 0.5 + 0.5 * n[1], A = LUM.amb, C = LUM.chaud;
+  return rgb([0, 1, 2].map(j => q[j] * k * (A[j] * (0.36 + 0.30 * up) + C[j] * (0.12 + 0.70 * d) * LAMPK))); }
+const SOLN = [0, 1, 0];
+
+// ================= le parking : des allées selon Z, des voitures garées de part et d'autre, nez vers l'allée =================
+const AIS = 17.4, SP = 2.75, XR = 5.6, ZMALL = 44;      // pas des allées, pas des places, demi-largeur allée + demi-voiture, façade du centre commercial
+const MOI = [-2.6, 1.0], MERE = [0.6, 24];
+const placeDe = (k, sd, j) => ({ x: k * AIS + sd * XR, z: j * SP, psi: sd > 0 ? -90 : 90 });
+const SA = { k: 0, sd: 1, j: 4 }, MA = { k: 0, sd: -1, j: 1 };      // sa voiture (la mère) ; la mienne, en face       // sa voiture au bout de la rangée ; la mienne, trois rangées plus loin
+const POS_SA = placeDe(SA.k, SA.sd, SA.j), POS_MA = placeDe(MA.k, MA.sd, MA.j);
+const MAIN_R = 30, TETE_R = 40.5;      // la main porte à 30 m ; la tête un tiers plus loin (≈ +35 %, « a few car lengths »)
+const cleV = (k, sd, j) => `${k},${sd},${j}`;
+const PALV = ['#7a1f24', '#1f2f4e', '#2b2e33', '#5c6470', '#14161a', '#8b8f96', '#3c4d3a', '#6b4a2a', '#d8d6d0', '#41526b', '#9aa3ad', '#2d3a52'];
+function specV(k, sd, j) { if (k === SA.k && sd === SA.sd && j === SA.j) return { type: 'suv', col: '#5c6470' }; if (k === MA.k && sd === MA.sd && j === MA.j) return { type: 'suv', col: '#2f5f8a' };
+  const r = rnd2(k * 97 + j, sd * 31 + 7), bas_ = ((k === 1) || (k === 0 && sd > 0) || (k === 2 && sd < 0)) && Math.abs(j - 8) <= 5; if (bas_) return { type: 'berline', col: PALV[Math.floor(rnd2(k * 53 + j, sd + 11) * PALV.length)] }; return { type: r < 0.52 ? 'berline' : r < 0.84 ? 'suv' : r < 0.93 ? 'pickup' : 'van', col: PALV[Math.floor(rnd2(k * 53 + j, sd + 11) * PALV.length)] }; }
+const occupe = (k, sd, j) => (k === SA.k && sd === SA.sd && j === SA.j) || (k === MA.k && sd === MA.sd && j === MA.j) || (Math.abs(k) <= 1 && j >= -6 && j <= 11 && rnd2(k * 131 + j, sd * 17 + 3) < 0.55);
+const LAMPES = [];
+function lampK(x, z) { return 0.5; let s = 0; for (const [lx, lz] of LAMPES) { const d2 = (x - lx) ** 2 + (z - lz) ** 2; if (d2 < 900) s += Math.exp(-d2 / 160); } return 0.12 + 0.75 * Math.min(1, s); }
+
+// ================= les voitures (la tirette), sous la neige =================
+const BAS = [[-2.0, 0.26], [-2.05, 0.62], [-1.97, 0.94], [0.86, 1.0], [1.86, 0.86], [2.05, 0.62], [2.0, 0.26]];
+const HAUT = [[-1.92, 0.94], [-1.48, 1.46], [0.12, 1.5], [0.9, 1.0]];
+const TYPES = {
+  berline: { bas: BAS, haut: HAUT, w: 1.74, wh: 1.50, R: 0.31, rz: [1.28, -1.28], rx: 0.80, h: 1.5, vitres: [[[-1.66, 1.03], [-1.36, 1.38], [-0.52, 1.41], [-0.52, 1.04]], [[-0.40, 1.04], [-0.40, 1.42], [0.08, 1.43], [0.70, 1.05]]] },
+  suv: { bas: [[-2.15, 0.32], [-2.2, 0.7], [-2.12, 1.12], [0.95, 1.16], [1.98, 1.0], [2.2, 0.72], [2.15, 0.32]], haut: [[-2.08, 1.12], [-1.92, 1.74], [0.15, 1.78], [0.98, 1.16]], w: 1.88, wh: 1.64, R: 0.37, rz: [1.36, -1.36], rx: 0.86, h: 1.78, vitres: [[[-1.85, 1.2], [-1.74, 1.63], [-0.55, 1.67], [-0.55, 1.2]], [[-0.42, 1.2], [-0.42, 1.67], [0.12, 1.68], [0.78, 1.22]]] },
+  pickup: { bas: [[-2.7, 0.36], [-2.75, 0.8], [-2.7, 1.2], [1.35, 1.22], [2.35, 1.06], [2.55, 0.78], [2.5, 0.36]], haut: [[-0.3, 1.2], [-0.24, 1.8], [0.85, 1.82], [1.42, 1.22]], w: 1.92, wh: 1.70, R: 0.39, rz: [1.6, -1.7], rx: 0.88, h: 1.82, vitres: [[[-0.12, 1.26], [-0.08, 1.69], [0.78, 1.71], [1.25, 1.28]]], benne: true },
+  van: { bas: [[-2.7, 0.34], [-2.72, 0.9], [-2.7, 1.3], [1.55, 1.3], [2.4, 1.12], [2.58, 0.8], [2.52, 0.34]], haut: [[-2.68, 1.3], [-2.66, 2.34], [0.85, 2.36], [1.72, 1.32]], w: 1.96, wh: 1.90, R: 0.37, rz: [1.7, -1.6], rx: 0.90, h: 2.36, vitres: [[[0.72, 1.4], [0.72, 2.14], [0.95, 2.16], [1.56, 1.42]]] } };
+function extrude(po, prof, w, nom) {
+  const F = [], c2 = [prof.reduce((a, p) => a + p[0], 0) / prof.length, prof.reduce((a, p) => a + p[1], 0) / prof.length], M = (lx, p) => versMonde(po, lx, p[1], p[0]);
+  [-1, 1].forEach(sd => { const pts = prof.map(p => M(sd * w / 2, p)), n = norm(sub(versMonde(po, sd, 0, 0), versMonde(po, 0, 0, 0))); F.push({ pts, n, k: 'flanc', sd }); });
+  for (let i = 0; i < prof.length; i++) { const a = prof[i], b = prof[(i + 1) % prof.length]; let nz = -(b[1] - a[1]), ny = (b[0] - a[0]); const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; if (nz * (mid[0] - c2[0]) + ny * (mid[1] - c2[1]) < 0) { nz = -nz; ny = -ny; }
+    const n = norm(sub(versMonde(po, 0, ny, nz), versMonde(po, 0, 0, 0))); F.push({ pts: [M(-w / 2, a), M(w / 2, a), M(w / 2, b), M(-w / 2, b)], n, k: 'bande', i, a, b }); }
+  return F.map(f => { const c = f.pts.reduce((a, p) => add(a, p), [0, 0, 0]).map(x => x / f.pts.length); return { ...f, c, nom, vis: dot(f.n, sub(CB.p, c)) > 0, dist: Math.hypot(...sub(CB.p, c)) }; }).filter(f => f.vis);
+}
+function roue(po, r, R, E) {
+  const ctr = [r[0], R, r[1]], pt = (sx, a, k = 1) => versMonde(po, ctr[0] + sx * E / 2, ctr[1] + R * k * Math.sin(a), ctr[2] + R * k * Math.cos(a));
+  const N = 14, pr = []; for (let i = 0; i < N; i++) { pr.push(Pv(pt(1, i / N * TAU)), Pv(pt(-1, i / N * TAU))); } if (pr.some(q => q.d < NEAR)) return; const h = enveloppe(pr.map(q => [q.x, q.y]));
+  g.fillStyle = '#1a1d24'; g.beginPath(); h.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill(); }
+const NEIGE = '#f1f5fb';
+const vitreC = (n, k = 1) => ton('#2a3a50', n, k * (0.8 + 1.1 * Math.max(0, n[1])));
+// v : { po, spec, eclat (lumière de l'anneau 0..1), cli (feux de détresse 0..1), ph (phares) }
+function voiture(v, t) {
+  const po = v.po, S = v.spec, Ty = TYPES[S.type], col = S.col, w = Ty.w, ctr = versMonde(po, 0, 0.7, 0), dC = Math.hypot(...sub(CB.p, ctr)), pres = dC < 34;
+  LAMPK = v.lk ?? 0.4;
+  if (dC > 70) {      // loin : deux blocs, le toit blanc
+    const z0 = Ty.bas[0][0], z1 = Ty.bas[5][0], hz = Ty.haut.map(p => p[0]), y1 = Ty.bas[2][1], y2 = Ty.h;
+    const F = [...extrude(po, [[z0, 0.3], [z0, y1], [z1, y1], [z1, 0.3]], w, 'bas'), ...extrude(po, [[Math.min(...hz), y1], [Math.min(...hz) + 0.3, y2], [Math.max(...hz) - 0.6, y2], [Math.max(...hz), y1]], Ty.wh, 'haut')].sort((a, b) => b.dist - a.dist);
+    F.forEach(f => poly3(f.pts, f.n[1] > 0.5 ? ton(NEIGE, f.n) : f.nom === 'haut' && f.k === 'flanc' ? vitreC(f.n) : ton(col, f.n)));
+    if (v.eclat > 0.02) { g.save(); g.globalCompositeOperation = 'lighter'; F.forEach(f => poly3(f.pts, `rgba(90,195,255,${0.85 * v.eclat})`)); g.restore(); }
+    if (v.cli > 0.02) { const q = Pv(ctr); glow(q.x, q.y, 3.2 * q.s, 'rgba(255,165,40,1)', 0.9 * v.cli); }
+    return; }
+  const R4 = [[-Ty.rx, Ty.rz[0]], [Ty.rx, Ty.rz[0]], [-Ty.rx, Ty.rz[1]], [Ty.rx, Ty.rz[1]]].map(r => ({ r, d: Math.hypot(...sub(CB.p, versMonde(po, r[0], Ty.R, r[1]))) }));
+  if (pres) R4.filter(q => q.d >= dC).forEach(q => roue(po, q.r, Ty.R, 0.22));
+  const faces = [...extrude(po, Ty.bas, w, 'bas'), ...extrude(po, Ty.haut, Ty.wh, 'haut')].sort((a, b) => b.dist - a.dist);
+  const cli = v.cli || 0;
+  faces.forEach(f => {
+    const sur = (x0, x1, u0, u1) => [[x0, u0], [x1, u0], [x1, u1], [x0, u1]].map(([x, u]) => add(versMonde(po, x, f.a[1] + (f.b[1] - f.a[1]) * u, f.a[0] + (f.b[0] - f.a[0]) * u), f.n, 0.012));
+    const m = f.pts.reduce((a, p) => add(a, p), [0, 0, 0]).map(x => x / f.pts.length);
+    if (f.k === 'flanc' && f.nom === 'haut') { poly3(f.pts, ton(col, f.n, 0.97)); Ty.vitres.forEach(q => poly3(q.map(p => versMonde(po, f.sd * (Ty.wh / 2 + 0.003), p[1], p[0])), vitreC(f.n, 1.2))); }
+    else if (f.k === 'bande' && f.nom === 'haut') {
+      poly3(f.pts, ton(col, f.n)); if (f.i === 0 || f.i === 2) { const q = f.pts.map(p => add(mix3(m, p, 0.86), f.n, 0.008)); poly3(q, vitreC(f.n)); poly3([q[0], q[1], mix3(q[1], q[2], 0.42), mix3(q[0], q[3], 0.30)], ton(NEIGE, f.n, 0.95)); }      // un peu de neige en bas du pare-brise
+      if (f.i === 1) poly3(f.pts.map(p => add(mix3(m, p, 1.02), f.n, 0.06)), ton(NEIGE, f.n, 1.02));      // le toit : une couche épaisse
+    } else poly3(f.pts, ton(col, f.n, f.k === 'bande' && f.n[1] < -0.5 ? 0.4 : 1));
+    if (f.k === 'bande' && f.nom === 'bas' && f.n[1] > 0.5) poly3(f.pts.map(p => add(mix3(m, p, 0.93), f.n, 0.03)), ton(NEIGE, f.n, 0.97));      // capot et coffre enneigés
+    if (f.k === 'flanc' && f.nom === 'bas') Ty.rz.forEach(z => { const a = []; for (let i = 0; i <= 8; i++) { const an = Math.PI * i / 8; a.push(versMonde(po, f.sd * (w / 2 + 0.003), Ty.bas[0][1] + (Ty.R + 0.11) * Math.sin(an), z + (Ty.R + 0.11) * Math.cos(an))); } poly3(a, '#0e1116'); });
+    if (f.k === 'bande' && f.nom === 'bas') {
+      if (f.i === 1) for (const sd of [-1, 1]) { poly3(sur(sd * (w / 2 - 0.44), sd * (w / 2 - 0.05), 0.12, 0.78), ton('#9a2015', f.n, 1.1)); poly3(sur(sd * (w / 2 - 0.3), sd * (w / 2 - 0.02), 0.05, 0.9), cli > 0.3 ? '#ffc04a' : '#7a4a18'); }
+      if (f.i === 4) for (const sd of [-1, 1]) { poly3(sur(sd * (w / 2 - 0.46), sd * (w / 2 - 0.06), 0.25, 0.85), v.ph > 0.3 ? '#fffbe6' : ton('#dfe6ee', f.n, 1.25)); poly3(sur(sd * (w / 2 - 0.16), sd * (w / 2 - 0.04), 0.25, 0.85), cli > 0.3 ? '#ffb53a' : '#7a4a18'); }
+      if (f.i === 5) poly3(sur(-(w / 2 - 0.5), w / 2 - 0.5, 0.18, 0.62), '#14171c');
+    } });
+  if (pres) R4.filter(q => q.d < dC).forEach(q => roue(po, q.r, Ty.R, 0.22));
+  if (v.eclat > 0.02) { g.save(); g.globalCompositeOperation = 'lighter'; faces.forEach(f => poly3(f.pts, `rgba(90,195,255,${0.8 * v.eclat})`)); g.restore(); }
+  if (cli > 0.02) for (const zz of [Ty.bas[1][0], Ty.bas[4][0]]) for (const sd of [-1, 1]) { const q = Pv(versMonde(po, sd * (w / 2 - 0.12), 0.8, zz)); if (q.d > 0.5) { glow(q.x, q.y, Math.min(150, 2.6 * q.s), 'rgba(255,115,10,1)', 0.95 * cli); glow(q.x, q.y, Math.min(30, 0.5 * q.s), 'rgba(255,220,150,1)', cli); } }
+  if (v.ph > 0.02) for (const sd of [-1, 1]) { const q = Pv(versMonde(po, sd * (w / 2 - 0.26), 0.75, Ty.bas[4][0] + 0.05)); if (q.d > 0.5) glow(q.x, q.y, Math.min(140, 2.0 * q.s), 'rgba(255,248,220,1)', 0.7 * v.ph); }
+}
+// les feux de détresse : n clignotements, une période de 0,62 s, allumés la moitié du temps
+function feuA(f, t) { const u = t - f.t0; if (u < 0 || u > f.n * 0.62) return 0; const ph = (u % 0.62) / 0.62; return ph < 0.55 ? Math.pow(Math.sin(Math.PI * ph / 0.55), 0.5) : 0; }
+
+// ================= le décor : ciel, neige au sol, lampadaires, le centre commercial =================
+function ciel() {
+  const hor = CB.f[1] > -0.97 ? P3(CB.p[0] + CB.f[0] * 6000, 0, CB.p[2] + CB.f[2] * 6000).y : -50;
+  if (hor > 0) { g.fillStyle = lin(0, Math.max(0, hor - 1100), 0, hor, [[0, '#aeb9c8'], [0.6, '#d4dbe4'], [1, '#eef1f4']]); g.fillRect(0, 0, 1080, hor + 2); arbres(hor); }
+  LAMPK = 0.5; g.fillStyle = lin(0, Math.max(0, hor), 0, 1920, [[0, '#e6ebf1'], [1, '#f7f9fb']]); g.fillRect(0, Math.max(0, hor), 1080, 1920);
+  return hor; }
+function bande(x0, x1, z0, z1, col, y = 0) { poly3([[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]], col); }
+function solDetails() {      // les traces de pneus dans les allées, l'éclairage des lampadaires sur la neige
+  const z0 = Math.max(-80, CB.p[2] - 60), z1 = ZMALL - 4;
+  for (let k = -6; k <= 8; k++) { const x = k * AIS; if (Math.abs(x - CB.p[0]) > 220) continue; for (const o of [-1.6, 1.6]) bande(x + o - 0.5, x + o + 0.5, z0, z1, 'rgba(70,82,110,0.10)'); }
+  if (LAMPES.length) flou(9, () => { g.save(); g.globalCompositeOperation = 'lighter';
+  for (const [lx, lz] of LAMPES) { const q = P3(lx, 0, lz); if (q.d > 260 || q.x < -1500 || q.x > 2600) continue;
+    for (const [r, al] of [[15, 0.05], [11, 0.06], [7.5, 0.07], [4.5, 0.08]]) { const pts = []; for (let i = 0; i < 24; i++) { const a = i / 24 * TAU; pts.push([lx + r * Math.cos(a), 0.01, lz + r * Math.sin(a)]); } poly3(pts, `rgba(255,165,85,${al})`); } }
+  g.restore(); }); }
+function lampadaire(lx, lz) {
+  const b = P3(lx, 0, lz), h = P3(lx, 8.5, lz); if (b.d < 1) return; LAMPK = 1.2;
+  g.strokeStyle = ton('#3a4150', [0, 0, -1]); g.lineWidth = Math.max(1, 0.22 * b.s); g.beginPath(); g.moveTo(b.x, b.y); g.lineTo(h.x, h.y); g.stroke();
+  const a = P3(lx - 1.4, 8.5, lz); g.lineWidth = Math.max(1, 0.14 * b.s); g.beginPath(); g.moveTo(h.x, h.y); g.lineTo(a.x, a.y); g.moveTo(h.x, h.y); g.lineTo(P3(lx + 1.4, 8.5, lz).x, a.y); g.stroke();
+  for (const sd of [-1, 1]) { const q = P3(lx + sd * 1.4, 8.35, lz); if (q.d < 1) continue; glow(q.x, q.y, Math.max(6, 2.6 * q.s), 'rgba(255,190,120,1)', 0.9); glow(q.x, q.y, Math.max(2, 0.35 * q.s), 'rgba(255,240,210,1)', 1); } }
+function lueursLampes() { for (const [lx, lz] of LAMPES) for (const sd of [-1, 1]) { const q = P3(lx + sd * 1.4, 8.35, lz); if (q.d < 1 || q.d > 320) continue; glow(q.x, q.y, Math.max(6, 2.6 * q.s), 'rgba(255,190,120,1)', 0.9); glow(q.x, q.y, Math.max(2, 0.35 * q.s), 'rgba(255,240,210,1)', 1); } }
+function arbres(hor) {      // la lisière : des sapins gris-bleu dans la brume, derrière la crèche
+  const q0 = P3(0, 0, 120); if (q0.d < 2) return;
+  for (let i = 0; i < 70; i++) { const X = -160 + i * 4.7 + 3 * rnd2(i, 9), q = P3(X, 0, 120 + 25 * rnd2(i, 8)), h = (7 + 6 * rnd2(i, 7)) * q.s, w = h * 0.32;
+    g.fillStyle = `rgba(${120 + 30 * rnd2(i, 6) | 0},${135 + 25 * rnd2(i, 6) | 0},${150 + 20 * rnd2(i, 6) | 0},0.75)`; g.beginPath(); g.moveTo(q.x, q.y - h); g.lineTo(q.x + w, q.y); g.lineTo(q.x - w, q.y); g.closePath(); g.fill(); } }
+function creche(t) {      // la crèche : une maison basse en bois peint, toit enneigé, fenêtres chaudes avec des dessins d'enfants, une porte jaune
+  const z = ZMALL, x0 = -16, x1 = 16, H = 4.2; if (P3(0, 0, z).d < 2) return; LAMPK = 0.5;
+  poly3([[x0, 0, z], [x1, 0, z], [x1, H, z], [x0, H, z]], '#a8573f');
+  for (let i = 0; i < 16; i++) poly3([[x0 + i * 2, 0, z - 0.02], [x0 + i * 2 + 0.06, 0, z - 0.02], [x0 + i * 2 + 0.06, H, z - 0.02], [x0 + i * 2, H, z - 0.02]], 'rgba(60,20,15,0.25)');
+  poly3([[x0 - 1, H, z - 1.2], [x1 + 1, H, z - 1.2], [x1 + 1, H + 2.6, z + 3], [x0 - 1, H + 2.6, z + 3]], '#f4f6f9');
+  poly3([[x0 - 1, H - 0.25, z - 1.25], [x1 + 1, H - 0.25, z - 1.25], [x1 + 1, H, z - 1.2], [x0 - 1, H, z - 1.2]], '#dfe5ec');
+  for (const xa of [-13, -8.5, 4.5, 9]) { poly3([[xa, 1.1, z - 0.05], [xa + 3.2, 1.1, z - 0.05], [xa + 3.2, 3.1, z - 0.05], [xa, 3.1, z - 0.05]], '#ffd89a');
+    poly3([[xa - 0.15, 0.95, z - 0.07], [xa + 3.35, 0.95, z - 0.07], [xa + 3.35, 1.1, z - 0.07], [xa - 0.15, 1.1, z - 0.07]], '#f4f6f9');
+    for (let c = 0; c < 3; c++) { const cx = xa + 0.6 + c * 1.0, cy = 1.6 + 0.6 * rnd2(xa | 0, c); poly3([[cx, cy, z - 0.06], [cx + 0.5, cy, z - 0.06], [cx + 0.5, cy + 0.6, z - 0.06], [cx, cy + 0.6, z - 0.06]], ['#e2574c', '#4aa3df', '#7cc576'][c]); }
+    const q = P3(xa + 1.6, 2.1, z - 0.1); glow(q.x, q.y, 2.6 * q.s, 'rgba(255,200,120,1)', 0.22); }
+  poly3([[-1.3, 0, z - 0.05], [1.3, 0, z - 0.05], [1.3, 2.6, z - 0.05], [-1.3, 2.6, z - 0.05]], '#e8b52e');
+  poly3([[-2.2, 2.7, z - 0.4], [2.2, 2.7, z - 0.4], [2.2, 3.0, z - 1.4], [-2.2, 3.0, z - 1.4]], '#f4f6f9');
+  for (let i = 0; i < 26; i++) { const X = -15 + i * 1.2; if (Math.abs(X) < 2.4) continue; poly3([[X, 0, z - 3], [X + 0.12, 0, z - 3], [X + 0.12, 1.0, z - 3], [X, 1.0, z - 3]], '#ece6da'); }
+  poly3([[-15, 0.75, z - 3.01], [15, 0.75, z - 3.01], [15, 0.85, z - 3.01], [-15, 0.85, z - 3.01]], '#ece6da');
+}
+// ================= les personnages, debout dans le monde, toujours de face =================
+// p : x, z, H (m), manteau, bonnet, lunettes, raton (la queue), bras ('bas' | 'main' tendue | 'tete'), yeux, bouche, lookX, lueur, cle (diode 0..1)
+function bonhomme(t, p) {
+  const b = P3(p.x, 0, p.z), h = P3(p.x, p.H || 1.5, p.z); if (b.d < 0.6) return; const k = (b.y - h.y) / 1000; if (k < 0.004) return;
+  g.save(); g.translate(b.x, b.y); g.scale(k, k);
+  g.fillStyle = 'rgba(15,22,45,0.38)'; g.beginPath(); g.ellipse(20, 0, 240, 50, 0, 0, TAU); g.fill();
+  if (p.raton) { g.save(); g.translate(150, -360); g.rotate(1.0 + 0.12 * Math.sin(t * 2.3 + p.x)); for (let i = 0; i < 6; i++) { g.fillStyle = i % 2 ? MASK : FUR; g.beginPath(); g.ellipse(0, 40 + i * 44, 50 - i * 3, 30, 0, 0, TAU); g.fill(); } g.restore(); }
+  for (const sd of [-1, 1]) { g.fillStyle = '#20242d'; g.beginPath(); g.roundRect(sd * 72 - 50, -360, 100, 330, 40); g.fill(); g.fillStyle = '#111318'; g.beginPath(); g.roundRect(sd * 72 - 60, -70, 124, 72, 28); g.fill(); }
+  const col = p.manteau || HOOD; g.fillStyle = lin(0, -780, 0, -300, [[0, col], [1, p.manteau2 || HOOD_D]]);
+  g.beginPath(); g.moveTo(-140, -780); g.quadraticCurveTo(-205, -770, -210, -690); g.lineTo(-240, -310); g.quadraticCurveTo(0, -280, 240, -310); g.lineTo(210, -690); g.quadraticCurveTo(205, -770, 140, -780); g.closePath(); g.fill();
+  if (p.echarpe) { g.fillStyle = p.echarpe; g.beginPath(); g.roundRect(-150, -800, 300, 70, 30); g.fill(); g.fillRect(60, -760, 60, 200); }
+  const leve = p.bras === 'tete', tend = p.bras === 'main';
+  const brasG = () => { const ep = [-170, -720], main = leve ? [-150, -915] : [-215, -420], ctl = leve ? [-360, -760] : [-245, -590]; bras(ep, main, col, ctl); patte(main[0], main[1], 0.95, leve ? 0.5 : 0); if (leve) cle(main[0] + 10, main[1] - 26, 0.85, 0.4, p.cle || 0); };
+  const brasD = () => { const ep = [170, -720], main = tend ? [390, -620] : [215, -420], ctl = tend ? [290, -600] : [245, -590]; bras(ep, main, col, ctl); patte(main[0], main[1], 0.95, tend ? -1.2 : 0); if (tend) cle(main[0] + 12, main[1] - 52, 0.9, -0.2, p.cle || 0); };
+  if (!leve) brasG(); brasD();
+  g.save(); g.translate(0, -900); raccoon(t, { baseX: 0, headDy: 175, eyes: p.yeux || 'open', mouth: p.bouche || 'flat', lookX: p.lookX || 0, lookY: p.lookY || 0, brow: p.brow || 0, tilt: p.tilt || 0 }); if (p.lunettes) lunettes(); if (p.bonnet) bonnet(); g.restore();
+  if (leve) brasG();
+  g.restore();
+  if (p.lueur > 0.01) { const q = P3(p.x, (p.H || 1.5) * 0.9, p.z); glow(q.x, q.y, 1.6 * q.s, 'rgba(130,205,255,1)', 0.7 * p.lueur); glow(q.x, q.y, 0.7 * q.s, 'rgba(210,240,255,1)', 0.45 * p.lueur); }
+}
+
+// ================= le signal de la clé : un anneau de lumière qui court sur la neige, avec un rideau de lumière qui monte =================
+function ondeR(o, t) { const u = (t - o.t0) / o.d; return u <= 0 ? 0 : o.R * (1 - Math.pow(1 - cl(u), 2.2)); }
+function ondeA(o, t) { const u = (t - o.t0) / o.d; return u <= 0 || u >= 1.25 ? 0 : (u < 0.06 ? u / 0.06 : 1) * (u < 0.75 ? 1 : Math.pow(1 - (u - 0.75) / 0.5, 1.2)) * (o.a || 1); }
+const ondeCol = o => o.col || '90,200,255';
+function anneauSol(o, t) { anneauTrace(o, ondeR(o, t), ondeA(o, t)); }
+function anneauTrace(o, R, A) {
+  if (A < 0.01 || R < 0.3) return; const N = 120, c = ondeCol(o);
+  if (o.plein) { g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < N; i++) { const a0 = i / N * TAU, a1 = (i + 1) / N * TAU, r0 = o.plein, r1 = R; poly3([[o.x + r0 * Math.cos(a0), 0.02, o.z + r0 * Math.sin(a0)], [o.x + r1 * Math.cos(a0), 0.02, o.z + r1 * Math.sin(a0)], [o.x + r1 * Math.cos(a1), 0.02, o.z + r1 * Math.sin(a1)], [o.x + r0 * Math.cos(a1), 0.02, o.z + r0 * Math.sin(a1)]], `rgba(${c},${0.16 * A})`); } g.restore(); }
+  g.save(); g.globalCompositeOperation = 'lighter';
+  for (const [w, al] of [[3.2, 0.30], [1.1, 0.5], [0.35, 1.0]]) { for (let i = 0; i < N; i++) { if (o.pointille && i % 4 > 1) continue; const a0 = i / N * TAU, a1 = (i + 1) / N * TAU, r0 = Math.max(0, R - w), r1 = R + w;
+      poly3([[o.x + r0 * Math.cos(a0), 0.02, o.z + r0 * Math.sin(a0)], [o.x + r1 * Math.cos(a0), 0.02, o.z + r1 * Math.sin(a0)], [o.x + r1 * Math.cos(a1), 0.02, o.z + r1 * Math.sin(a1)], [o.x + r0 * Math.cos(a1), 0.02, o.z + r0 * Math.sin(a1)]], `rgba(${c},${al * A})`); } }
+  g.restore(); }
+function rideaux(o, t, L) {      // le rideau, découpé en segments rangés avec les voitures (il passe devant les plus lointaines, derrière les plus proches)
+  const R = ondeR(o, t), A = ondeA(o, t), Hc = o.h || 1.7; if (A < 0.02 || R < 0.4) return; const N = 120, c = ondeCol(o);
+  for (let i = 0; i < N; i++) { if (o.pointille && i % 4 > 1) continue; const a0 = i / N * TAU, a1 = (i + 1) / N * TAU, p0 = [o.x + R * Math.cos(a0), 0, o.z + R * Math.sin(a0)], p1 = [o.x + R * Math.cos(a1), 0, o.z + R * Math.sin(a1)], m = mix3(p0, p1, 0.5);
+    const d = Math.hypot(m[0] - CB.p[0], m[2] - CB.p[2]); if (d > 190) continue;
+    L.push({ d, f: () => { const qb = P3(m[0], 0, m[2]), qh = P3(m[0], Hc, m[2]); if (qb.d < NEAR || qh.d < NEAR) return; g.save(); g.globalCompositeOperation = 'lighter';
+      const gr = g.createLinearGradient(qb.x, qb.y, qh.x, qh.y); gr.addColorStop(0, `rgba(${c},${0.9 * A})`); gr.addColorStop(0.35, `rgba(${c},${0.4 * A})`); gr.addColorStop(1, `rgba(${c},0)`);
+      poly3([p0, p1, [p1[0], Hc, p1[2]], [p0[0], Hc, p0[2]]], gr); g.restore(); } }); }
+}
+
+// ================= le monde entier, pour une caméra donnée =================
+// o : { ondes, persos, feux: [{v: clé de voiture, t0, n, ph}], eclatFn(x, z), marque (anneau orange autour du raton) }
+function monde(t, o = {}) {
+  const ondes = o.ondes || [], persos = o.persos || [], feux = o.feux || [];
+  const hor = ciel(); creche(t); solDetails();
+  if (hor > -20) { g.fillStyle = lin(0, hor - 60, 0, hor + 120, [[0, 'rgba(58,48,64,0)'], [0.4, 'rgba(70,60,80,0.55)'], [1, 'rgba(70,60,80,0)']]); g.fillRect(0, hor - 60, 1080, 180); }
+  ondes.forEach(w => anneauSol(w, t));
+  (o.traces || []).forEach(w => anneauTrace(w, w.R, w.A));
+  if (o.marque > 0.01) { const q = P3(MOI[0], 0.02, MOI[1]); g.save(); g.globalAlpha = o.marque; g.strokeStyle = '#ff6b1a'; g.lineWidth = Math.max(3, 0.12 * q.s); const pts = []; for (let i = 0; i <= 40; i++) { const a = i / 40 * TAU, r = 1.6 + 0.25 * Math.sin(t * 6); pts.push(P3(MOI[0] + r * Math.cos(a), 0.02, MOI[1] + r * Math.sin(a))); } g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)); g.stroke(); g.restore(); }
+  const FX = new Map(feux.map(f => [f.v, f])), L = [], HALOS = [];
+  for (let k = -1; k <= 1; k++) for (const sd of [-1, 1]) for (let j = -8; j <= 12; j++) {
+    if (!occupe(k, sd, j)) continue; let po = placeDe(k, sd, j); const dep = o.deplace && o.deplace[cleV(k, sd, j)]; if (dep) po = { ...po, ...dep }; const q = P3(po.x, 0.8, po.z); if (q.d < 1.2 || q.d > 240) continue; const m = 3.0 * q.s; if (q.x < -m || q.x > 1080 + m || q.y < -m || q.y > 1920 + m * 0.8) continue;
+    let e = 0; for (const w of ondes) { const A = ondeA(w, t); if (A <= 0) continue; const R = ondeR(w, t), dd = Math.hypot(po.x - w.x, po.z - w.z); e += A * 0.95 * Math.exp(-Math.pow((dd - R) / 2.4, 2)); }
+    if (o.eclatFn) e += o.eclatFn(po.x, po.z);
+    const f = FX.get(cleV(k, sd, j)), cli = f ? feuA(f, t) : 0;
+    const v = { po, spec: specV(k, sd, j), eclat: Math.min(1, e), cli, ph: f && f.ph ? cli : 0, lk: lampK(po.x, po.z) };
+    L.push({ d: q.d, f: () => { g.save(); g.globalAlpha = cl((240 - q.d) / 70, 0, 1); voiture(v, t); g.restore(); } });
+    if (cli > 0.02) { const qq = P3(po.x, 0, po.z); glow(qq.x, qq.y, Math.min(380, 8 * qq.s), 'rgba(255,110,10,1)', 0.6 * cli); HALOS.push([po, cli]); }
+  }
+  for (const [lx, lz] of LAMPES) { const q = P3(lx, 0, lz); if (q.d < 1 || q.d > 300 || q.x < -400 || q.x > 1480) continue; L.push({ d: q.d, f: () => lampadaire(lx, lz) }); }
+  persos.forEach(p => { const q = P3(p.x, 0, p.z); L.push({ d: q.d, f: () => bonhomme(t, p) }); });
+  ondes.forEach(w => rideaux(w, t, L));
+  L.sort((a, b) => b.d - a.d).forEach(x => x.f());
+  HALOS.forEach(([po, a]) => { const q = P3(po.x, 1.0, po.z); glow(q.x, q.y, cl(4.5 * q.s, 70, 240), 'rgba(255,115,10,1)', 0.45 * a); glow(q.x, q.y, cl(1.3 * q.s, 22, 60), 'rgba(255,225,150,1)', 0.5 * a); });
+}
+
+// ================= le siège auto, en gros plan, toujours cadré pareil (vu par la portière ouverte) =================
+// Le corps du petit a une épaisseur e (0 = en pull, 1 = dans la doudoune) ; les sangles ont été serrées à l'épaisseur s.
+// Si s > e, les sangles restent là où était le manteau : l'écart.
+const SX = 540;
+const epaule = e => ({ y: 812 - 62 * e, hw: 140 + 112 * e, ww: 130 + 100 * e });
+function fondSiege(t, fond) {
+  const nuit = fond === 'nuit';
+  // le pavillon et le montant de la portière
+  g.fillStyle = nuit ? '#0d0f14' : '#3a3f48'; g.fillRect(0, 0, 1080, 1920);
+  // la vitre d'en face : dehors, la neige (jour) ou la nuit
+  g.save(); g.beginPath(); g.roundRect(110, 150, 860, 470, 60); g.clip();
+  if (nuit) { g.fillStyle = lin(0, 150, 0, 620, [[0, '#060912'], [1, '#141b2c']]); g.fillRect(0, 0, 1080, 700); glow(860, 330, 140, 'rgba(255,200,130,1)', 0.25); }
+  else { g.fillStyle = lin(0, 150, 0, 620, [[0, '#cfd8e3'], [1, '#f3f6f9']]); g.fillRect(0, 0, 1080, 700);
+    g.fillStyle = 'rgba(150,165,185,0.55)'; for (let i = 0; i < 9; i++) { const x = 150 + i * 105, h = 90 + 70 * rnd2(i, 3); g.beginPath(); g.moveTo(x, 600 - h); g.lineTo(x + 40, 600); g.lineTo(x - 40, 600); g.fill(); }
+    g.fillStyle = '#f7f9fb'; g.fillRect(0, 560, 1080, 80); }
+  g.restore();
+  g.strokeStyle = nuit ? '#1b1e25' : '#2a2e35'; g.lineWidth = 26; g.beginPath(); g.roundRect(110, 150, 860, 470, 60); g.stroke();
+  // la banquette derrière le siège
+  g.fillStyle = lin(0, 600, 0, 1920, nuit ? [[0, '#2a2622'], [1, '#14120f']] : [[0, '#9b968d'], [1, '#6e6a63']]); g.beginPath(); g.roundRect(40, 610, 1000, 1400, 80); g.fill();
+  g.strokeStyle = nuit ? 'rgba(0,0,0,0.35)' : 'rgba(60,55,50,0.35)'; g.lineWidth = 6; for (const x of [300, 780]) { g.beginPath(); g.moveTo(x, 640); g.lineTo(x, 1500); g.stroke(); }
+}
+function coque() {      // la coque du siège : dossier, oreilles, assise, passepoil bleu canard
+  g.save();
+  const C = '#2b3038', I = '#454c57', P = '#3b8fa8';
+  g.fillStyle = C; g.beginPath(); g.moveTo(SX - 250, 1250); g.lineTo(SX - 252, 700); g.quadraticCurveTo(SX - 300, 600, SX - 270, 520); g.quadraticCurveTo(SX - 200, 430, SX, 425); g.quadraticCurveTo(SX + 200, 430, SX + 270, 520); g.quadraticCurveTo(SX + 300, 600, SX + 252, 700); g.lineTo(SX + 250, 1250); g.closePath(); g.fill();
+  g.fillStyle = lin(0, 460, 0, 1200, [[0, '#4d5560'], [1, I]]); g.beginPath(); g.moveTo(SX - 200, 1200); g.lineTo(SX - 205, 720); g.quadraticCurveTo(SX - 240, 610, SX - 215, 545); g.quadraticCurveTo(SX - 160, 470, SX, 468); g.quadraticCurveTo(SX + 160, 470, SX + 215, 545); g.quadraticCurveTo(SX + 240, 610, SX + 205, 720); g.lineTo(SX + 200, 1200); g.closePath(); g.fill();
+  g.strokeStyle = P; g.lineWidth = 7; g.stroke();
+  for (const sd of [-1, 1]) { g.fillStyle = 'rgba(0,0,0,0.55)'; g.beginPath(); g.roundRect(SX + sd * 92 - 30, 700, 60, 12, 6); g.fill(); }      // les fentes du harnais
+  // les côtés à hauteur des hanches
+  for (const sd of [-1, 1]) { g.fillStyle = lin(SX + sd * 330, 0, SX + sd * 200, 0, [[0, '#1f2329'], [1, C]]); g.beginPath(); g.ellipse(SX + sd * 262, 1120, 72, 200, 0, 0, TAU); g.fill(); }
+  g.restore();
+}
+function assise() {
+  g.fillStyle = lin(0, 1170, 0, 1360, [[0, '#4a525d'], [1, '#2b3038']]); g.beginPath(); g.roundRect(SX - 255, 1165, 510, 190, 60); g.fill();
+  g.strokeStyle = '#3b8fa8'; g.lineWidth = 6; g.beginPath(); g.moveTo(SX - 230, 1345); g.quadraticCurveTo(SX, 1372, SX + 230, 1345); g.stroke();
+}
+function jambes(o) {
+  const P = '#3d4a63', ec = o.e || 0;
+  for (const sd of [-1, 1]) {
+    g.strokeStyle = P; g.lineCap = 'round'; g.lineWidth = 92; g.beginPath(); g.moveTo(SX + sd * 70, 1160); g.quadraticCurveTo(SX + sd * 96, 1250, SX + sd * 100, 1400); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,0.06)'; g.lineWidth = 30; g.stroke();
+    g.fillStyle = '#ece6da'; g.beginPath(); g.ellipse(SX + sd * 104, 1442, 62, 46, 0, 0, TAU); g.fill(); g.fillStyle = '#c94b3c'; g.beginPath(); g.ellipse(SX + sd * 104, 1478, 60, 16, 0, 0, TAU); g.fill();
+  }
+}
+function torse(e, dy = 0) {      // le contour du buste à l'épaisseur e
+  const E = epaule(e), y0 = E.y + dy;
+  g.beginPath(); g.moveTo(SX - 62, y0 - 34); g.quadraticCurveTo(SX - E.hw + 20, y0 - 30, SX - E.hw, y0 + 46);
+  g.quadraticCurveTo(SX - E.ww - 14 * e, 960 + dy, SX - E.ww, 1150); g.quadraticCurveTo(SX, 1190, SX + E.ww, 1150);
+  g.quadraticCurveTo(SX + E.ww + 14 * e, 960 + dy, SX + E.hw, y0 + 46); g.quadraticCurveTo(SX + E.hw - 20, y0 - 30, SX + 62, y0 - 34); g.closePath();
+}
+function brasEnfant(e, col, dy = 0) {
+  const E = epaule(e);
+  for (const sd of [-1, 1]) { g.strokeStyle = col; g.lineCap = 'round'; g.lineWidth = 64 + 52 * e; g.beginPath(); g.moveTo(SX + sd * (E.hw - 30), E.y + 70 + dy); g.quadraticCurveTo(SX + sd * (E.ww + 30 + 20 * e), 1000 + dy, SX + sd * (E.ww - 30), 1105 + dy); g.stroke();
+    if (e > 0.05) { g.strokeStyle = 'rgba(0,0,0,0.12)'; g.lineWidth = 3; for (let k = 0; k < 4; k++) { const yy = E.y + 130 + k * 75 + dy; g.beginPath(); g.moveTo(SX + sd * (E.hw - 10 + 20 * k / 4) - 40, yy); g.quadraticCurveTo(SX + sd * (E.ww + 20), yy + 12, SX + sd * (E.ww + 40) + 10 * sd, yy); g.stroke(); } }
+    g.fillStyle = FUR_D; g.beginPath(); g.ellipse(SX + sd * (E.ww - 30), 1112 + dy, 30, 26, 0, 0, TAU); g.fill(); }
+}
+function pull(dy, col) {      // le pull du petit : jaune, côtes tricotées
+  g.save(); torse(0, dy); g.fillStyle = lin(0, 760, 0, 1180, [[0, col], [1, '#d59a17']]); g.fill(); g.clip();
+  g.strokeStyle = 'rgba(120,70,0,0.16)'; g.lineWidth = 4; for (let x = SX - 160; x < SX + 160; x += 22) { g.beginPath(); g.moveTo(x, 760); g.lineTo(x, 1200); g.stroke(); }
+  g.fillStyle = 'rgba(120,70,0,0.18)'; g.fillRect(SX - 160, 1120 + dy, 320, 40);
+  g.restore();
+  g.fillStyle = '#e0a91e'; g.beginPath(); g.ellipse(SX, epaule(0).y - 30 + dy, 70, 20, 0, 0, TAU); g.fill();      // le col
+}
+function doudoune(e, col, a = 1, dy = 0) {      // la doudoune rouge : boudins horizontaux, fermeture au milieu
+  if (e < 0.02 || a < 0.01) return; g.save(); g.globalAlpha = a; torse(e, dy); g.fillStyle = lin(0, 700, 0, 1180, [[0, col], [1, '#9e2a24']]); g.fill(); g.clip();
+  const E = epaule(e);
+  for (let y = E.y + 40; y < 1180; y += 64) { g.fillStyle = 'rgba(255,255,255,0.10)'; g.beginPath(); g.ellipse(SX, y + 12 + dy, E.hw + 20, 22 * e + 4, 0, 0, TAU); g.fill(); g.strokeStyle = 'rgba(60,0,0,0.35)'; g.lineWidth = 4; g.beginPath(); g.moveTo(SX - E.hw - 30, y + 38 + dy); g.quadraticCurveTo(SX, y + 52 + dy, SX + E.hw + 30, y + 38 + dy); g.stroke(); }
+  g.strokeStyle = 'rgba(40,0,0,0.5)'; g.lineWidth = 6; g.beginPath(); g.moveTo(SX, E.y - 20 + dy); g.lineTo(SX, 1190); g.stroke();
+  g.restore();
+  g.save(); g.globalAlpha = a; g.fillStyle = col; g.beginPath(); g.ellipse(SX, E.y - 26 + dy, 92 + 22 * e, 34 + 12 * e, 0, 0, TAU); g.fill(); g.restore();      // le col montant
+}
+function airDedans(e, a, t) {      // vue en transparence : l'air pris dans le duvet
+  if (a < 0.01 || e < 0.02) return; g.save(); torse(e); const p = new Path2D(); g.clip();
+  const E = epaule(e), E0 = epaule(0);
+  for (let i = 0; i < 260; i++) { const yy = E.y + (1170 - E.y) * rnd2(i, 31), lim = E0.hw + (E.hw - E0.hw) * 1.0, sd = rnd2(i, 32) < 0.5 ? -1 : 1, xx = SX + sd * (E0.ww - 20 + (E.ww - E0.ww + 40) * rnd2(i, 33));
+    const r = 10 + 16 * rnd2(i, 34), j = 4 * Math.sin(t * 3 + i);
+    g.fillStyle = `rgba(235,248,255,${0.55 * a})`; g.beginPath(); g.arc(xx + j, yy, r, 0, TAU); g.fill(); g.strokeStyle = `rgba(150,215,255,${0.6 * a})`; g.lineWidth = 2; g.stroke(); }
+  g.restore();
+}
+function vapeur(t, t0, e0) {      // l'air chassé du duvet : de la buée blanche qui sort des coutures
+  const E = epaule(e0);
+  for (let i = 0; i < 90; i++) { const nait = t0 + 0.7 * rnd2(i, 41), u = (t - nait) / 1.6; if (u <= 0 || u >= 1) continue;
+    const sd = rnd2(i, 42) < 0.5 ? -1 : 1, yy = E.y + 20 + (1150 - E.y) * rnd2(i, 43), x0 = SX + sd * (E.ww + 10), ang = sd * (0.2 + 0.9 * rnd2(i, 44)) - Math.PI / 2 * (rnd2(i, 45) < 0.3 ? 1 : 0);
+    const v = 260 + 380 * rnd2(i, 46), x = x0 + Math.cos(ang < 0 ? -Math.PI / 2 : 0) * 0 + sd * v * (1 - Math.pow(1 - u, 2)), y = yy - (120 + 200 * rnd2(i, 47)) * u, r = 30 + 110 * u;
+    g.fillStyle = rad(x, y, 0, r, [[0, `rgba(255,255,255,${0.75 * (1 - u)})`], [1, 'rgba(255,255,255,0)']]); g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+}
+// le harnais, serré à l'épaisseur s ; le corps est à l'épaisseur e ; mou = s - e : les sangles restent où était le manteau, détendues, elles pendent et bougent
+function cheminSangle(sd, s, mou, t = 0) {
+  const E = epaule(s), A = [SX + sd * (70 + 62 * s), E.y - 6], hang = 70 * mou, sw = mou * 10 * Math.sin(t * 5 + sd), B = [SX + sd * (44 + 40 * mou) + sw, 945 + 10 * s + hang], Cc = [SX + sd * 20, 1170];
+  return { A, B, C: Cc, path: () => { g.beginPath(); g.moveTo(SX + sd * (66 + 40 * s), E.y - 26); g.quadraticCurveTo(SX + sd * (70 + 58 * s), E.y - 14, A[0], A[1]);
+    g.quadraticCurveTo(SX + sd * (90 + 90 * s + 30 * mou) + sw, E.y + 120 + hang * 0.5, B[0], B[1]); g.quadraticCurveTo(SX + sd * (30 + 30 * mou), 1080 + hang * 0.4, Cc[0], Cc[1]); } };
+}
+function harnais(o, t) {
+  const s = o.s ?? 0, e = o.e ?? 0, mou = Math.max(0, s - e), bc = o.boucle ?? 1;
+  for (const sd of [-1, 1]) {
+    const S = cheminSangle(sd, s, mou, t), ouvre = 1 - bc;
+    g.save(); if (ouvre > 0.01) { g.translate(sd * 170 * ouvre, 30 * ouvre); }
+    g.save(); g.translate(sd * (6 + 40 * mou), 8 + 34 * mou); g.filter = `blur(${3 + 14 * mou}px)`; g.strokeStyle = `rgba(0,0,0,${0.38 - 0.18 * mou})`; g.lineWidth = 50; S.path(); g.stroke(); g.restore();
+    if (o.lueur > 0.01 && mou > 0.05) { g.save(); g.globalCompositeOperation = 'lighter'; g.translate(sd * 20 * mou, 18 * mou); g.strokeStyle = `rgba(110,210,255,${0.38 * o.lueur})`; g.lineWidth = 44 + 26 * mou; g.filter = 'blur(9px)'; S.path(); g.stroke(); g.restore(); }
+    g.lineCap = 'butt'; g.lineJoin = 'round'; g.strokeStyle = '#15181d'; g.lineWidth = 50; S.path(); g.stroke(); g.strokeStyle = '#2f343c'; g.lineWidth = 40; S.path(); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 8; g.save(); g.translate(-sd * 8, -2); S.path(); g.stroke(); g.restore();
+    g.setLineDash([9, 9]); g.strokeStyle = 'rgba(200,205,215,0.4)'; g.lineWidth = 2.5; for (const off of [-13, 13]) { g.save(); g.translate(off * 0.7, 0); S.path(); g.stroke(); g.restore(); } g.setLineDash([]);
+    if (o.tendu > 0.01) { g.strokeStyle = `rgba(255,235,200,${0.7 * o.tendu})`; g.lineWidth = 5; S.path(); g.stroke(); }
+    const B = S.B; g.translate(B[0] - sd * 20 * bc, B[1]); g.fillStyle = '#c9ccd2'; g.beginPath(); g.roundRect(-38, -26, 76, 52, 12); g.fill(); g.fillStyle = '#8e939c'; g.fillRect(-30, -6, 60, 12);
+    g.restore();
+  }
+  for (const sd of [-1, 1]) { g.strokeStyle = '#2a2e35'; g.lineWidth = 42; g.beginPath(); g.moveTo(SX + sd * 235, 1180); g.quadraticCurveTo(SX + sd * 120, 1150, SX + sd * 30, 1182); g.stroke(); }
+  g.fillStyle = '#1b1e23'; g.beginPath(); g.roundRect(SX - 52, 1160, 104, 92, 18); g.fill(); g.fillStyle = '#d8453b'; g.beginPath(); g.roundRect(SX - 30, 1186, 60, 30, 8); g.fill();
+}
+function pinceSangle(o, t) {      // le test : le pouce et l'index pincent la sangle sous la clavicule ; avec du mou, un pli de sangle se lève entre les doigts
+  if (!(o.pince > 0.01)) return; const s = o.s ?? 0, e = o.e ?? 0, mou = Math.max(0, s - e), S = cheminSangle(-1, s, mou, t), x = lerp(S.A[0], S.B[0], 0.35), y = lerp(S.A[1], S.B[1], 0.35);
+  const h = o.pince * (10 + 120 * mou), w = 22;
+  g.save(); g.translate(x, y); g.rotate(-0.35);
+  // le pli : la sangle repliée sur elle-même
+  g.fillStyle = '#2f343c'; g.strokeStyle = '#15181d'; g.lineWidth = 4; g.beginPath(); g.moveTo(-w, 0); g.lineTo(-w * 0.8, -h); g.quadraticCurveTo(0, -h - 34, w * 0.8, -h); g.lineTo(w, 0); g.closePath(); g.fill(); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,0.14)'; g.lineWidth = 6; g.beginPath(); g.moveTo(-w * 0.6, -6); g.lineTo(-w * 0.5, -h + 4); g.stroke();
+  // les doigts : pouce à gauche, index à droite, qui serrent le pli
+  for (const sd of [-1, 1]) { g.save(); g.translate(sd * (w + 22), -h * 0.5); g.rotate(sd * 0.12); g.fillStyle = FUR_D; g.beginPath(); g.roundRect(-24, -60, 48, 150, 24); g.fill(); g.fillStyle = '#3A3E45'; g.beginPath(); g.ellipse(-sd * 6, -50, 20, 16, 0, 0, TAU); g.fill(); g.restore(); }
+  g.fillStyle = FUR_D; g.beginPath(); g.ellipse(0, 150 - h * 0.2, 90, 70, 0, 0, TAU); g.fill();      // le dos de la patte
+  g.restore();
+}
+function mainDessous(o, t) {      // le test : ma patte glisse à plat sous la sangle ; elle y entre toute entière
+  const m = o.main || 0; if (m < 0.01) return; const s = o.s ?? 0, e = o.e ?? 0, mou = Math.max(0, s - e), S = cheminSangle(-1, s, mou, t);
+  const x = lerp(S.A[0], S.B[0], 0.5) + 6, y = lerp(S.A[1], S.B[1], 0.5) + lerp(420, 0, m);
+  bras([-120, 1950], [x - 10, y + 120], HOOD, [120, 1500], 100);
+  g.fillStyle = '#d9d4c8'; g.beginPath(); g.ellipse(x - 12, y + 128, 62, 26, -0.25, 0, TAU); g.fill();      // le poignet de la manche
+  g.save(); g.translate(x, y); g.rotate(-0.22);
+  g.fillStyle = FUR_D; g.beginPath(); g.ellipse(0, 40, 66, 86, 0, 0, TAU); g.fill();
+  for (let i = 0; i < 4; i++) { g.fillStyle = '#3A3E45'; g.beginPath(); g.roundRect(-52 + i * 27, -78 + Math.abs(i - 1.5) * 10, 24, 80, 12); g.fill(); }
+  g.restore();
+}
+function couverture(o, t) {      // le manteau posé par-dessus les sangles, à l'envers, comme une couverture
+  const c = o.couv || 0; if (c < 0.01) return; const col = o.couvCol || '#7fcfb8', y0 = lerp(-520, 0, rebond(c)), rot = lerp(-0.25, 0, c);
+  g.save(); g.translate(SX, 930 + y0); g.rotate(rot); g.globalAlpha = Math.min(1, c * 3);
+  g.fillStyle = lin(0, 0, 0, 460, [[0, col], [1, '#4f9e8a']]); g.beginPath(); g.moveTo(-230, 20); g.quadraticCurveTo(0, -20, 230, 20); g.lineTo(250, 420); g.quadraticCurveTo(0, 470, -250, 420); g.closePath(); g.fill();
+  for (let y = 70; y < 430; y += 70) { g.strokeStyle = 'rgba(20,60,50,0.3)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-240, y); g.quadraticCurveTo(0, y + 18, 240, y); g.stroke(); }
+  for (const sd of [-1, 1]) { g.fillStyle = col; g.beginPath(); g.roundRect(sd * 230 - 55, 20, 110, 340, 50); g.fill(); g.strokeStyle = 'rgba(20,60,50,0.3)'; g.stroke(); }
+  g.fillStyle = '#e9e3d6'; g.beginPath(); g.ellipse(0, 440, 120, 40, 0, 0, TAU); g.fill();      // le col fourré, côté genoux
+  g.restore();
+}
+// o : fond, e, s, boucle, xray, air, vapeur {t0, e0}, couv, couvCol, pull, coatCol, tete {…}, lueur, pince, tendu, dy (le petit glisse)
+function siege(t, o) {
+  fondSiege(t, o.fond);
+  coque();
+  const dy = o.dy || 0;
+  assise(); jambes(o);
+  g.save(); g.translate(SX, 650 + dy * 0.6); g.scale(1.3, 1.3); raccoon(t, { baseX: 0, headDy: 175, eyes: 'open', mouth: 'smile', ...(o.tete || {}) }); if (o.bonnet) bonnetBleu(); g.restore();
+  pull(dy, o.pull || '#f2c230');
+  const e = o.e ?? 0, xr = o.xray || 0, coatA = 1 - 0.7 * xr;
+  if (e > 0.02) { airDedans(e, (o.air ?? 1) * xr, t); doudoune(e, o.coatCol || '#d8453b', coatA, dy); brasEnfant(e, o.coatCol || '#d8453b', dy); } else brasEnfant(0, o.pull || '#f2c230', dy);
+  if (o.vapeur) vapeur(t, o.vapeur.t0, o.vapeur.e0);
+  mainDessous(o, t);
+  harnais(o, t);
+  couverture(o, t);
+  pinceSangle(o, t);
+}
+
+// ================= aides reprises du film 7 =================
+function bras(ep, main, col = HOOD, ctl, lw = 92) { const c = ctl || [(ep[0] + main[0]) / 2 + 40, Math.max(ep[1], main[1]) + 60];
+  g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.beginPath(); g.moveTo(ep[0], ep[1]); g.quadraticCurveTo(c[0], c[1], main[0], main[1]); g.stroke(); g.strokeStyle = 'rgba(255,255,255,0.08)'; g.lineWidth = lw / 4; g.stroke(); }
+function patte(x, y, sc = 1, rot = 0) { g.save(); g.translate(x, y); g.rotate(rot); g.scale(sc, sc); g.fillStyle = FUR_D; g.beginPath(); g.ellipse(0, 0, 46, 40, 0, 0, TAU); g.fill(); for (let i = 0; i < 4; i++) { g.fillStyle = '#3A3E45'; g.beginPath(); g.roundRect(-30 + i * 18, -48, 15, 34, 7); g.fill(); } g.restore(); }
+function flocons(t, n = 90, a = 1, fige = -1) {      // la neige en écran ; de jour, chaque flocon a une ombre bleutée pour se lire sur le blanc ; fige : le temps arrêté
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); const tt = fige >= 0 && t > fige ? fige + (t - fige) * 0.02 : t;
+  for (let i = 0; i < n; i++) { const prof = rnd2(i, 5), r = 2.5 + 12 * prof * prof, v = 70 + 240 * prof;
+    const x = rnd2(i, 1) * 1180 - 50 + 40 * Math.sin(tt * (0.6 + rnd2(i, 2)) + i), y = (rnd2(i, 3) * 2100 + tt * v) % 2100 - 90;
+    g.globalAlpha = a * (0.45 + 0.55 * prof); g.fillStyle = 'rgba(95,115,140,0.35)'; g.beginPath(); g.arc(x + 1.5, y + 2, r * 1.08, 0, TAU); g.fill(); g.fillStyle = '#ffffff'; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); }
+  g.restore(); }
+function buee(x, y, t, t0, a = 1, sc = 1) {      // un souffle dans le froid
+  for (let k = 0; k < 3; k++) { const u = (t - t0 - k * 0.12) / 1.1; if (u <= 0 || u >= 1) continue; const r = sc * (30 + 90 * u); glow(x + sc * (40 + 120 * u) * (k - 1) * 0.3, y - sc * 60 * u, r, 'rgba(255,255,255,1)', a * 0.55 * (1 - u)); } }
+function grain(t) { g.save(); const f = Math.floor(t * 30); for (let i = 0; i < 1000; i++) { const x = rnd2(i, f * 3 + 1) * 1080, y = rnd2(i, f * 3 + 2) * 1920; g.fillStyle = rnd2(i, f * 3 + 3) < 0.5 ? 'rgba(255,255,255,0.028)' : 'rgba(0,0,0,0.045)'; g.fillRect(x, y, 2, 2); } g.restore(); }
+function vignette(a = 0.30, col = '8,12,26') { g.fillStyle = rad(540, 960, 620, 1380, [[0, `rgba(${col},0)`], [1, `rgba(${col},${a})`]]); g.fillRect(0, 0, 1080, 1920); }
+function fondMonde(t, p, tg, F, vy = 980, px = 12, o = {}) { flou(px, () => { setCam(p, tg, F, vy); monde(t, o); }); }
+const cam3 = (t, K) => { const p = kf3(t, K.map(k => [k[0], k[1], k[5]])), tg = kf3(t, K.map(k => [k[0], k[2], k[5]])); setCam(p, tg, kf(t, K.map(k => [k[0], k[3], k[5]])), kf(t, K.map(k => [k[0], k[4], k[5]]))); };
+
+// ================= les personnages =================
+function cacheOreilles() { g.fillStyle = '#efe6d4'; for (const sd of [-1, 1]) { g.beginPath(); g.ellipse(sd * 84, -10, 30, 40, 0, 0, TAU); g.fill(); } g.strokeStyle = '#c8b89a'; g.lineWidth = 12; g.beginPath(); g.arc(0, -10, 86, Math.PI * 1.05, Math.PI * 1.95); g.stroke(); }
+function bonnetBleu() { g.fillStyle = lin(0, -140, 0, -40, [[0, '#4a7fc0'], [1, '#2f5f9a']]); g.beginPath(); g.moveTo(-96, -40); g.quadraticCurveTo(-96, -140, 0, -142); g.quadraticCurveTo(96, -140, 96, -40); g.closePath(); g.fill(); g.fillStyle = '#e9e3d6'; g.beginPath(); g.roundRect(-104, -58, 208, 34, 16); g.fill(); g.fillStyle = '#f4efe4'; g.beginPath(); g.arc(0, -150, 26, 0, TAU); g.fill(); }
+const MANTEAU_M = '#8b6b4e', MANTEAU_M2 = '#6b4f38', MENTHE = '#7fcfb8', PULL = '#f2c230', ROUGE = '#d8453b';
+// la mère, de face, qui vient vers nous : son petit en pull jaune sur la hanche (à droite à l'image), le manteau menthe du petit sur l'autre bras
+function mere(t, x, y, sc, o = {}) {
+  const m = o.marche ?? 1, ph = t * Math.PI * 1.7, bob = m * 12 * Math.abs(Math.sin(ph)), sw = m * 0.015 * Math.sin(ph);
+  g.save(); g.translate(x, y + bob); g.rotate(sw); g.scale(sc, sc);
+  // le manteau long, de l'épaule au bas du cadre
+  g.fillStyle = lin(0, 140, 0, 1400, [[0, MANTEAU_M], [1, MANTEAU_M2]]); g.beginPath(); g.moveTo(-230, 260); g.quadraticCurveTo(-225, 150, -110, 138); g.quadraticCurveTo(0, 128, 110, 138); g.quadraticCurveTo(225, 150, 230, 260); g.quadraticCurveTo(250, 800, 270, 1500); g.lineTo(-270, 1500); g.quadraticCurveTo(-250, 800, -230, 260); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(0,0,0,0.3)'; g.lineWidth = 5; g.beginPath(); g.moveTo(0, 190); g.lineTo(8, 1500); g.stroke(); for (let i = 0; i < 4; i++) { g.fillStyle = '#1c1f26'; g.beginPath(); g.arc(30, 330 + i * 160, 12, 0, TAU); g.fill(); }
+  g.save(); g.translate(-20, -40); g.scale(1.2, 1.2); raccoon(t, { baseX: 0, headDy: 175, eyes: 'open', mouth: 'smile', lookX: o.lookX ?? 8, lookY: 2, tilt: 0.05, ...(o.tete || {}) }); cacheOreilles(); g.restore();
+  g.fillStyle = '#e9dcc0'; g.beginPath(); g.roundRect(-190, 50, 360, 130, 60); g.fill(); g.beginPath(); g.roundRect(-150, 150, 76, 260, 30); g.fill();      // l'écharpe crème, épaisse
+  g.strokeStyle = 'rgba(150,120,80,0.35)'; g.lineWidth = 5; for (let i = 0; i < 8; i++) { g.beginPath(); g.moveTo(-170 + i * 44, 60); g.lineTo(-160 + i * 44, 172); g.stroke(); }
+  // son bras droit (à gauche à l'image), plié ; le manteau menthe du petit pend sur l'avant-bras
+  bras([-200, 270], [-40, 640], MANTEAU_M, [-300, 640], 100);
+  g.save(); g.translate(-150, 650); g.rotate(0.05);
+  g.fillStyle = lin(0, 0, 0, 520, [[0, MENTHE], [1, '#4f9e8a']]); g.beginPath(); g.moveTo(-90, -20); g.quadraticCurveTo(0, -48, 110, -20); g.lineTo(120, 300); g.quadraticCurveTo(140, 470, 90, 520); g.lineTo(-60, 520); g.quadraticCurveTo(-120, 420, -100, 260); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(20,60,50,0.28)'; g.lineWidth = 4; for (let y2 = 60; y2 < 500; y2 += 66) { g.beginPath(); g.moveTo(-104, y2); g.quadraticCurveTo(10, y2 + 14, 122, y2); g.stroke(); }
+  g.fillStyle = MENTHE; g.beginPath(); g.roundRect(70, 20, 80, 330, 40); g.fill(); g.strokeStyle = 'rgba(20,60,50,0.3)'; g.stroke();      // une manche qui pend
+  g.fillStyle = '#e9e3d6'; g.beginPath(); g.ellipse(-80, 470, 40, 70, 0.2, 0, TAU); g.fill();      // la capuche fourrée
+  g.restore();
+  bras([-120, 640], [-20, 660], MANTEAU_M, [-80, 680], 100); patte(10, 655, 1.0, 1.2);
+  bras([190, 280], [215, 720], MANTEAU_M, [250, 500], 100);      // le haut du bras gauche, derrière le petit
+  // le petit, porté sur la hanche gauche
+  const px = 230, py = 330, fr = o.frisson || 0;
+  g.save(); g.translate(px + 3 * fr * Math.sin(t * 38), py);
+  g.strokeStyle = '#3d4a63'; g.lineCap = 'round'; g.lineWidth = 62; g.beginPath(); g.moveTo(-30, 420); g.quadraticCurveTo(-150, 470, -190, 600); g.stroke(); g.beginPath(); g.moveTo(40, 430); g.quadraticCurveTo(110, 520, 100, 640); g.stroke();
+  g.fillStyle = '#ece6da'; g.beginPath(); g.ellipse(-196, 640, 46, 32, 0.3, 0, TAU); g.fill(); g.beginPath(); g.ellipse(100, 676, 46, 32, 0, 0, TAU); g.fill();
+  g.save(); g.translate(0, 70); g.beginPath(); g.rect(-300, -400, 600, 482); g.clip(); raccoon(t, { baseX: 0, headDy: 175, eyes: 'open', mouth: 'smile', lookX: o.lookPetit ?? -4, lookY: 2, ...(o.petit || {}) }); g.restore();
+  g.fillStyle = lin(0, 150, 0, 470, [[0, PULL], [1, '#d59a17']]); g.beginPath(); g.moveTo(-110, 190); g.quadraticCurveTo(0, 160, 110, 190); g.quadraticCurveTo(130, 330, 110, 460); g.quadraticCurveTo(0, 490, -110, 460); g.quadraticCurveTo(-130, 330, -110, 190); g.closePath(); g.fill();
+  g.save(); g.clip(); g.strokeStyle = 'rgba(120,70,0,0.16)'; g.lineWidth = 4; for (let xx = -120; xx < 130; xx += 20) { g.beginPath(); g.moveTo(xx, 150); g.lineTo(xx, 480); g.stroke(); } g.fillStyle = 'rgba(120,70,0,0.16)'; g.fillRect(-130, 430, 260, 40); g.restore();
+  g.strokeStyle = PULL; g.lineWidth = 58; g.beginPath(); g.moveTo(-90, 220); g.quadraticCurveTo(-170, 230, -200, 130); g.stroke(); g.fillStyle = FUR_D; g.beginPath(); g.ellipse(-205, 118, 28, 24, 0, 0, TAU); g.fill();      // son bras autour du cou de sa mère
+  g.strokeStyle = PULL; g.beginPath(); g.moveTo(95, 230); g.quadraticCurveTo(140, 330, 90, 400); g.stroke(); g.fillStyle = FUR_D; g.beginPath(); g.ellipse(84, 404, 26, 22, 0, 0, TAU); g.fill();
+  if ((o.neige || 0) > 0) for (let i = 0; i < 30; i++) { if (rnd2(i, 71) > o.neige) continue; const fx = -100 + 200 * rnd2(i, 72), fy = 180 + 270 * rnd2(i, 73), fr2 = 4 + 7 * rnd2(i, 74); g.fillStyle = 'rgba(95,115,140,0.35)'; g.beginPath(); g.arc(fx + 1.5, fy + 2, fr2, 0, TAU); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(fx, fy, fr2, 0, TAU); g.fill(); }
+  g.fillStyle = '#e0a91e'; g.beginPath(); g.ellipse(0, 176, 64, 18, 0, 0, TAU); g.fill();
+  g.restore();
+  // son bras gauche passe sous le petit
+  bras([215, 720], [390, 740], MANTEAU_M, [300, 790], 96); patte(400, 728, 1.0, -0.9);
+  g.restore();
+}
+// moi : le raton de la série, en buste (capuche bleue), une écharpe orange au cou
+function moi(t, x, hy, o = {}) { const s = o.s || 1.55; standing(x, hy, { s, eyes: 'open', mouth: 'flat', ...o }); g.save(); g.translate(x, hy); g.fillStyle = '#e07a2e'; g.beginPath(); g.ellipse(0, 128, 128 * s * 0.6, 34, 0, 0, TAU); g.fill(); g.beginPath(); g.roundRect(40 * s, 128, 52, 210, 22); g.fill(); g.fillStyle = 'rgba(0,0,0,0.12)'; for (let i = 0; i < 4; i++) g.fillRect(40 * s, 300 + i * 9, 52, 3); g.restore(); }
+
+// ================= les plans =================
+// plan 1 : « This mom carried her toddler through the snow in just a sweater. » : elle vient vers nous ; on recule devant elle ; à « just a sweater », on va sur le petit
+function plan1(t) {
+  const zM = 26 - 1.3 * t;
+  fondMonde(t, [0.9, 1.45, zM - 4.2], [0.4, 1.1, zM + 30], 1200, 900, 3.0);
+  const push = ss(T.just - 0.35, T.sweaterF + 0.25, t), z0 = 1 + 0.03 * t;
+  g.save(); g.translate(700, 900); g.scale(z0 * (1 + 0.45 * push), z0 * (1 + 0.45 * push)); g.translate(-700 + 30 * push, -900 + 80 * push);
+  mere(t, 430, 470, 1.15, { neige: 0.15 + 0.85 * ss(T.snow, T.sweaterF, t), frisson: ss(T.sweater, T.sweaterF + 0.3, t), lookPetit: -4 + 9 * push, petit: { mouth: 'smile' } });
+  g.restore();
+  flocons(t, 110, 1);
+}
+// plan 2 : « I was walking over to say something. » : moi, qui avance, sourcils froncés ; la buée de mes mots
+function plan2(t) {
+  const u = t - C2;
+  fondMonde(t, [1.8, 1.5, 12 - 0.3 * u], [-2.6, 1.2, 1.0], 1300, 980, 7);
+  const pas = Math.abs(Math.sin(u * Math.PI * 1.9)), parle = ss(T.say - 0.05, T.say + 0.1, t) * (1 - ss(T.somethingF + 0.1, T.somethingF + 0.3, t));
+  g.save(); g.translate(540, 980); const z = 1 + 0.10 * u; g.scale(z, z); g.translate(-540, -980 + 12 * pas);
+  moi(t, 540, 760, { brow: 0.55, lookX: 6, lookY: -2, mouth: parle > 0.5 ? 'o' : 'flat', mouthO: 0.6 });
+  g.save(); g.translate(540, 760 + 175); g.restore();
+  buee(560, 1010, t, T.say, 0.9, 1.6);
+  g.restore();
+  flocons(t, 90, 0.9);
+}
+// plan 3 : « She buckled her in and laid the coat over the straps. » : le siège, par la portière ; clic ; serré sur le pull ; le manteau tombe dessus
+function plan3(t) {
+  const u = t - C3, z = 1 + 0.03 * u; g.save(); g.translate(540, 1000); g.scale(z, z); g.translate(-540, -1000);
+  const clic = ss(T.buckled + 0.05, T.buckled + 0.25, t), serre = ss(T.in1 - 0.05, T.in1 + 0.35, t), couv = cl((t - T.coat1 + 0.15) / 0.55);
+  siege(t, { fond: 'jour', e: 0, s: 0.35 * (1 - serre), boucle: clic, tendu: serre * (1 - ss(T.over1, T.straps1F, t)), couv, couvCol: MENTHE, tete: { lookY: -6, lookX: 4, mouth: 'smile' } });
+  // les pattes de la mère : elle clipse la pince de poitrine, puis tire la sangle de réglage vers le bas
+  const pa = 1 - ss(T.laid - 0.35, T.laid - 0.05, t);
+  if (pa > 0.01) { g.save(); g.globalAlpha = pa;
+    if (serre < 0.02) { const xa = 480 + 30 * clic, xb = 600 - 30 * clic;
+      bras([-140, 1500], [xa - 30, 1000], MANTEAU_M, [200, 1150], 104); bras([1220, 1500], [xb + 30, 1000], MANTEAU_M, [880, 1150], 104);
+      g.fillStyle = '#e9dcc0'; for (const [xx, r] of [[xa - 40, -0.6], [xb + 40, 0.6]]) { g.save(); g.translate(xx, 1008); g.rotate(r); g.beginPath(); g.roundRect(-58, -22, 116, 44, 20); g.fill(); g.restore(); }
+      patte(xa, 975, 1.1, 0.5); patte(xb, 975, 1.1, -0.5); }
+    else { const yP = lerp(1380, 1600, serre); g.strokeStyle = '#2a2e35'; g.lineWidth = 34; g.beginPath(); g.moveTo(540, 1340); g.lineTo(540, yP); g.stroke(); bras([600, 1980], [548, yP], MANTEAU_M, [640, 1800], 84); patte(548, yP, 1.0, 0); }
+    g.restore(); }
+  g.restore();
+  if (t > T.buckled + 0.05 && t < T.buckled + 0.3) glow(540, 950, 160, 'rgba(255,255,255,1)', 0.25 * (1 - (t - T.buckled - 0.05) / 0.25));
+}
+// plan 4 : « Then I thought of my son's puffy coat, straps pulled tight. » : le même siège, mon fils dans sa doudoune rouge ; je serre fort
+function plan4(t) {
+  const u = t - C4, z = 1.02 + 0.03 * u; g.save(); g.translate(540, 1000); g.scale(z, z); g.translate(-540, -1000);
+  const tire = ss(T.pulled - 0.1, T.tight + 0.1, t);
+  siege(t, { fond: 'jour', e: 1, s: 1 + 0.12 * (1 - tire), boucle: 1, tendu: ss(T.tight, T.tight + 0.15, t), pull: PULL, coatCol: ROUGE, bonnet: 1, tete: { lookY: -4, lookX: -3, mouth: 'smile' } });
+  const yP = lerp(1380, 1600, tire); g.strokeStyle = '#2a2e35'; g.lineWidth = 34; g.beginPath(); g.moveTo(540, 1340); g.lineTo(540, yP); g.stroke();
+  bras([620, 1990], [548, yP], HOOD, [660, 1800], 84); patte(548, yP, 1.0, 0);
+  g.restore();
+  // le souvenir : une lumière chaude, un peu dorée
+  g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(255,190,110,0.45)'; g.fillRect(0, 0, 1080, 1920); g.restore();
+  const f = 1 - ss(C4, C4 + 0.35, t); if (f > 0) { g.fillStyle = `rgba(255,255,255,${0.8 * f})`; g.fillRect(0, 0, 1080, 1920); }
+}
+// plan 5 : « Puffy coats are mostly air. In a crash, they crush flat and the straps go loose. »
+function plan5(t) {
+  const xr = ss(T.puffy2, T.airF, t), ch = ss(T.crush - 0.05, T.flat + 0.25, t), fige = t > TCHOC;
+  const jx = jolt(t, TCHOC, 34, 46, 7), z = 1.04 + 0.10 * ss(T.puffy2, T.crash, t);
+  g.save(); g.translate(540 + jx, 980); g.scale(z, z); g.translate(-540, -980);
+  siege(t, { fond: 'jour', e: 1 - ch, s: 1, boucle: 1, xray: xr * (1 - 0.4 * ch), air: 1 - ch, vapeur: { t0: T.crush - 0.05, e0: 1 }, pull: PULL, coatCol: ROUGE, lueur: ss(T.straps3, T.loose + 0.2, t), dy: -46 * ss(T.straps3, T.looseF, t),
+    bonnet: 1, tete: { lookY: -4, lookX: 0, mouth: 'flat', eyes: 'open' } });
+  g.restore();
+  if (fige) { const a = ss(TCHOC, TCHOC + 0.15, t); g.save(); g.globalCompositeOperation = 'saturation'; g.fillStyle = `rgba(128,128,128,${0.55 * a})`; g.fillRect(0, 0, 1080, 1920); g.restore(); g.fillStyle = `rgba(150,200,255,${0.08 * a})`; g.fillRect(0, 0, 1080, 1920); }
+  const fl = coupSec(t, TCHOC, 0.18); if (fl > 0) { g.fillStyle = `rgba(255,255,255,${0.55 * fl})`; g.fillRect(0, 0, 1080, 1920); }
+}
+// plan 6 : « I tested it that night, his coat on, then off. Look at that gap. » : le garage, une ampoule ; manteau mis et serré ; enlevé ; l'écart
+function plan6(t) {
+  const enl = ss(T.off - 0.1, T.off + 0.35, t), reb = ss(T.off + 0.35, T.off + 0.6, t), pin = ss(T.look - 0.1, T.gap + 0.1, t);
+  const zk = ss(T.look - 0.25, T.gap + 0.2, t), zz = 1 + 0.45 * zk, cx = lerp(540, 470, zk), cy = lerp(980, 880, zk);
+  g.save(); g.translate(540, 980); g.scale(zz, zz); g.translate(-cx, -cy);
+  const e = 1 - enl;
+  siege(t, { fond: 'nuit', e: enl > 0.02 ? 0 : 1, s: 1, boucle: enl < 0.02 ? 1 : reb, pull: PULL, coatCol: ROUGE, bonnet: 1, tendu: ss(T.on - 0.1, T.on + 0.1, t) * (1 - enl), lueur: pin, main: ss(T.look - 0.15, T.gap, t), tete: { lookY: -2, lookX: pin > 0.3 ? -10 : 0, mouth: 'smile', eyes: 'open' } });
+  if (enl > 0.02 && enl < 0.999) { g.save(); g.translate(0, -900 * enl); g.rotate(-0.1 * enl); doudoune(1, ROUGE, 1 - enl * 0.3); brasEnfant(1, ROUGE); g.restore(); }
+  g.restore();
+  // l'ampoule du garage : une lumière chaude d'en haut à gauche, le noir autour
+  g.fillStyle = rad(420, 700, 300, 1500, [[0, 'rgba(10,8,14,0)'], [1, 'rgba(10,8,14,0.82)']]); g.fillRect(0, 0, 1080, 1920);
+  g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(255,190,120,0.35)'; g.fillRect(0, 0, 1080, 1920); g.restore();
+  const f = 1 - ss(C6, C6 + 0.25, t); if (f > 0) { g.fillStyle = `rgba(0,0,0,${f})`; g.fillRect(0, 0, 1080, 1920); }
+}
+// plan 7 : « She should've been the one walking over to me. » : elle s'en va ; je reste là ; à « me », je vous regarde
+function plan7(t) {
+  const u = t - C7, part = ss(C7, C7 + 2.6, t);
+  const dep = { [cleV(SA.k, SA.sd, SA.j)]: { x: XR - 4.2 * ss(0, 0.35, part), z: 4 * SP + 30 * Math.pow(part, 1.6), psi: -90 + 90 * ss(0, 0.4, part) } };
+  fondMonde(t, [-3.2, 1.55, -6.0], [lerp(5.0, 2.5, part), 1.0, lerp(12, 24, part)], 1250, 980, 2.0, { deplace: dep });
+  const regard = ss(T.me - 0.25, T.me + 0.15, t);
+  g.save(); g.translate(0, 18 * Math.sin(u * 0.9));
+  moi(t, 250, 860, { s: 1.7, lookX: lerp(10, 0, regard), lookY: lerp(-2, 0, regard), brow: 0, worry: 0.25 * (1 - regard), mouth: 'flat' });
+  g.restore();
+  flocons(t, 100, 1);
+}
+let SOUSY = 1480;
+function sousTitres(t) {
+  if (window.NOTXT || t > FINV) return;
+  const lignes = []; let cur = [];
+  MOTS.forEach(w => { cur.push(w); if (/[.,?!…:]$/.test(w[2]) || cur.length >= 4) { lignes.push(cur); cur = []; } }); if (cur.length) lignes.push(cur);
+  const fins = lignes.map((l, k) => lignes[k + 1] ? Math.min(lignes[k + 1][0][0] - 0.12, l[l.length - 1][1] + 0.6) : l[l.length - 1][1] + 0.5);
+  const k0 = lignes.findIndex((l, k) => t >= l[0][0] - 0.12 && t < fins[k]); if (k0 < 0) return;
+  const L = lignes[k0], fin = fins[k0], lo = 1 - ss(fin - 0.16, fin, t), li = ss(L[0][0] - 0.12, L[0][0] + 0.06, t);
+  g.save(); g.font = '900 84px Inter, Arial, sans-serif'; g.textBaseline = 'middle';
+  const tx = L.map(w => w[2]), esp = 24, larg = tx.map(s => g.measureText(s).width), tot = larg.reduce((a, b) => a + b, 0) + esp * (tx.length - 1), sc = Math.min(1, 960 / tot);
+  g.translate(540, SOUSY); g.scale(sc, sc); let px = -tot / 2;
+  L.forEach((w, k) => { const dit = t >= w[0] - 0.02, cle_ = /sweater|something|straps\.|tight|air|crash|flat|loose|gap|me\./i.test(w[2]), pop = 1 + 0.08 * (1 - ss(w[0], w[0] + 0.12, t)) * (dit ? 1 : 0);
+    g.save(); g.translate(px + larg[k] / 2, 0); g.scale(pop, pop); g.globalAlpha = (dit ? 1 : 0.35) * lo * li; g.textAlign = 'center';
+    g.lineWidth = 14; g.strokeStyle = 'rgba(10,14,26,0.92)'; g.lineJoin = 'round'; g.strokeText(tx[k], 0, 0); g.fillStyle = cle_ && dit ? '#ffa62b' : '#f8f4e8'; g.fillText(tx[k], 0, 0); g.restore(); px += larg[k] + esp; });
+  g.restore();
+}
+function carton(t) {      // h 14/12/2026 00:50 : fond noir, la tête du raton qui fait un clin d'œil dans un rond, « Follow for more! »
+  if (t < TCART) return; const a = ss(TCART, TCART + 0.36, t);
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.fillStyle = `rgba(3,4,8,${a})`; g.fillRect(0, 0, 1080, 1920);
+  if (window.NOTXT) { g.restore(); return; }
+  const b = ss(TCART + 0.26, TCART + 0.5, t), sc = rebond((t - TCART - 0.26) / 0.50), cx = 540, cy = 850, R = 250, bat = 0.5 + 0.5 * Math.sin((t - TCART) * 5.2);
+  if (b > 0.01) {
+    const u = t - TCLIN, clin = u >= 0 && u < 0.42, kc = ss(0, 0.10, u) * (1 - ss(0.34, 0.50, u));
+    g.globalAlpha = b; g.save(); g.translate(cx, cy); g.scale(sc, sc);
+    glow(0, 0, R * 1.9, 'rgba(255,107,26,1)', 0.10 + 0.12 * bat);
+    g.fillStyle = rad(0, -60, 20, R * 1.1, [[0, '#1c2a40'], [1, '#0E1621']]); g.beginPath(); g.arc(0, 0, R, 0, TAU); g.fill();
+    g.save(); g.beginPath(); g.arc(0, 0, R - 6, 0, TAU); g.clip(); g.translate(0, 28 + 5 * Math.sin(t * 2.2)); g.scale(2.05, 2.05);
+    raccoon(t, { baseX: 0, headDy: 175, mouth: 'smile', eyes: 'open', wink: clin ? 1 : 0, eyeO: 1.08, pupil: 1.05, lookX: 0, lookY: 0, ears: -0.08 - 0.10 * kc, tilt: 0.09 * kc, browUp: 0.6 * kc });
+    g.restore();
+    g.lineWidth = 16; g.strokeStyle = '#FF6B1A'; g.beginPath(); g.arc(0, 0, R, 0, TAU); g.stroke(); g.lineWidth = 5; g.strokeStyle = `rgba(255,214,170,${0.25 + 0.5 * bat})`; g.beginPath(); g.arc(0, 0, R, 0, TAU); g.stroke();
+    g.restore(); }
+  const c2 = ss(TCART + 0.62, TCART + 0.9, t); if (c2 > 0.01) { g.globalAlpha = c2; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '900 92px Inter, Arial, sans-serif'; g.fillStyle = '#f4efe2'; g.fillText('Follow for more!', 540, 1238 + 22 * (1 - c2)); }
+  g.restore();
+}
+window.draw = function (t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none'; noShadow();
+  g.fillStyle = '#10141c'; g.fillRect(0, 0, 1080, 1920);
+  if (t < C2) plan1(t); else if (t < C3) plan2(t); else if (t < C4) plan3(t); else if (t < C5) plan4(t); else if (t < C6) plan5(t); else if (t < C7) plan6(t); else plan7(t);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.filter = 'none';
+  vignette(0.22); grain(t);
+  sousTitres(t); carton(t);
+};
+window.timeline = () => ({ dur: window.DUR, prise: V.prise, events: [
+  { t: 0, name: 'debut' }, { t: T.sweater, name: 'pull' }, { t: C2, name: 'plan_moi' }, { t: T.say, name: 'souffle' }, { t: C3, name: 'plan_siege' }, { t: T.buckled + 0.1, name: 'clic' }, { t: T.in1, name: 'serre' }, { t: T.coat1 - 0.1, name: 'manteau_tombe' },
+  { t: C4, name: 'plan_souvenir' }, { t: T.pulled, name: 'tire' }, { t: T.tight, name: 'serre_fort' }, { t: C5, name: 'plan_air' }, { t: T.puffy2, name: 'transparence' }, { t: TCHOC, name: 'choc' }, { t: T.crush - 0.05, name: 'air_sort' }, { t: T.straps3, name: 'sangles_lache' },
+  { t: C6, name: 'plan_soir' }, { t: T.on, name: 'serre_soir' }, { t: T.off - 0.1, name: 'deboucle' }, { t: T.off + 0.4, name: 'reboucle' }, { t: T.look, name: 'pince' }, { t: C7, name: 'plan_depart' }, { t: C7 + 0.2, name: 'voiture_part' }, { t: T.me, name: 'regard' },
+  { t: TCART, name: 'carton' }, { t: ENVOI[0], name: 'envoi' }, { t: TCLIN, name: 'clin' }] });
+</script></body></html>
