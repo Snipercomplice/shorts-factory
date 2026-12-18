@@ -1,0 +1,44 @@
+{
+  "fil": "Juger le texte et la planche des phares ternis (juge séparé)",
+  "date": "2026-12-18T18:29:45Z",
+  "fichiers": {
+    "BlindSpot_Instagram.mp4": "ad8aa1f0149ef1705be7227a48f64435ea5ae69a2dcc95f551776685c7045e18"
+  },
+  "verdicts": {
+    "R02": "au niveau (dessin soigné, net, cohérent d'un plan à l'autre ; ce n'est pas le style raton du projet)",
+    "R29": {
+      "gagnants": [
+        "pince",
+        "garage",
+        "volant"
+      ],
+      "image": "au niveau",
+      "son": "au niveau",
+      "rythme": "au niveau"
+    }
+  },
+  "points_demandes": {
+    "voix_sur_sous_titres": "Oui. Les débuts de phrase relevés par Gemini (à environ 0,5 s près) tombent sur les sous-titres incrustés : hook 0-1,2 s, « Now watch… » à 3,4 s, « He was there… » à 7,5 s, « That's the pillar… » à 9,8 s, « We're both moving… » à 12,8 s, « He stays… » à 15,4 s, « look twice / miss him twice » de 17,6 à 20,3 s, « Before you pull out… » à 20,7 s, « Check both sides… » à 22,7 s, « And if you ride… » de 24,8 à 29,3 s. Aucun décalage visible sur la planche à 2 i/s. Le sous-titre « See him? » (2-3 s) n'est pas dit : il n'est pas dans le script, c'est un texte seul.",
+    "trace_ancienne_voix": "Aucune selon Gemini (aucune seconde voix, aucun écho, aucun murmure) et aucun artefact de séparation (pas de musique « aquatique » ni de pompage). Limite : je ne l'entends pas moi-même ; faster-whisper n'est pas installé dans ce fil.",
+    "exactitude": "Le fait est juste. Deux usagers qui convergent vers le même point à vitesse constante gardent le même angle l'un par rapport à l'autre (« constant bearing, decreasing range »), et le montant peut cacher l'autre pendant toute l'approche. La vue du dessus (13-17 s) le montre correctement : angle fixe, la moto reste dans l'ombre du montant. Le « 45° » est une illustration, comme le dit sources.md. Nuance : l'effet vaut quand les deux ROULENT, alors que « Before you pull out » décrit un départ à l'arrêt. Le conseil (bouger la tête, regarder des deux côtés du montant) reste bon dans les deux cas. Sources relevées, non relues ligne à ligne par moi.",
+    "bloquant_ce_soir": "Aucun défaut de film bloquant."
+  },
+  "defauts": {
+    "graves": [],
+    "mineurs": [
+      "« We're both moving » (vue du dessus, voiture en mouvement) contre « Before you pull out » (départ à l'arrêt) : léger écart de situation, sans erreur sur le conseil.",
+      "10-20 s : étiquettes « A-PILLAR », « SAME ANGLE », « 45° », « LOOK 01/02 » petites, à peine lisibles au téléphone.",
+      "Aucun frôlement ni conséquence montré : l'enjeu reste implicite.",
+      "Le film porte le bandeau « /// UNDER THE HOOD » d'une autre marque que la nôtre et n'a pas le repère de série."
+    ]
+  },
+  "hors_grille": "Ce n'est pas un défaut de film, mais je le signale. Le fichier d'origine s'appelle « Under_The_Hood_Blind_Spot.mp4 » et porte le bandeau « /// UNDER THE HOOD » en haut de chaque plan. Si c'est le Reel d'un autre créateur, le publier sur notre compte avec seulement la voix changée revient à reprendre son œuvre et sa marque ; c'est un risque de droits et de signalement. CONTROLE.md dit que h a été prévenu à 19:24. La décision est à h, qui connaît l'origine du fichier ; le bandeau, lui, se voit à l'écran.",
+  "controle": {
+    "lien": "SHA-256 de l'export du dépôt donné par le fil fabricant, non recalculé sur la copie partagée",
+    "copie_jugee": "/mnt/project-files/relectures/en_ep155/BlindSpot_Instagram.mp4 (octets ec99a7ba…). Flux décodés : MD5 vidéo 19c24015b7d0406d4e3b23710b181892, audio 71cac30ddcd0b2d2a15fe1a9a0af201d, égaux aux valeurs annoncées.",
+    "mesures": "30,00 s, 900 images, 1080x1920, 30 i/s, -13,8 LUFS, crête -2,0 dBFS, 0 bord noir ; mouvement par 2 s de 1,6 à 7,4",
+    "revu": "planche à 2 i/s du film entier, script.json, sources.md, CONTROLE.md, écoute Gemini du film entier",
+    "limite": "Pas d'oreille. Gagnants comparés de mémoire. Heure lue à l'horloge."
+  },
+  "gemini_brut": "gemini-3-flash-preview\nVoici l'analyse audio détaillée de l'extrait :\n\n**1) Transcription avec horodatage (secondes, une décimale) :**\n\n*   **0.0 - 1.2 :** \"Tell me when you see the motorcycle.\"\n*   **3.4 - 6.2 :** \"Now watch the exact same shot, but I'll take one thing away.\"\n*   **7.5 - 9.1 :** \"He was there the whole time.\"\n*   **9.8 - 12.3 :** \"That's the pillar at the edge of your windshield.\"\n*   **12.8 - 15.0 :** \"We're both moving, but look at the angle.\"\n*   **15.4 - 17.1 :** \"He stays right behind it.\"\n*   **17.6 - 20.3 :** \"So I can look twice and miss him twice.\"\n*   **20.7 - 22.2 :** \"Before you pull out, move your head.\"\n*   **22.7 - 24.3 :** \"Check both sides of that pillar.\"\n*   **24.8 - 27.2 :** \"And if you ride, just because you can see me...\"\n*   **27.3 - 29.3 :** \"...it doesn't mean I can see you.\"\n\n**2) Présence d'une seconde voix :**\n\n*   **Aucune.** On n'entend qu'une seule voix féminine tout au long de l'enregistrement. Aucun écho, murmure ou résidu de voix masculine n'est détectable.\n\n**3) Artefacts de séparation de source :**\n\n*   **Aucun.** L'audio est extrêmement propre. Il n'y a pas d'effet \"aquatique\" sur la musique, ni de sifflement métallique. Le mixage entre la voix et les effets sonores (moteur, ambiance) est fluide et professionnel, sans pompage anormal du volume.\n\n**4) Caractéristiques de la voix :**\n\n*   La voix est **féminine**, **naturelle** et adopte un ton **conversationnel mais sérieux** (propre aux messages de prévention routière). \n*   Le débit est modéré (ni trop rapide, ni trop lent). \n*   L'accentuation est correcte et aucun mot n'est coupé ou mal articulé.\n\n**5) Mots masqués par la musique ou les effets :**\n\n*   **Aucun.** La clarté vocale est préservée même lors des bruits de moteur ou de l'accompagnement musical.\n\n**6) Note pour une voix-off de Reel viral :**\n\n*   **9/10.** C'est une excellente performance pour ce format. La voix est claire, le ton est engageant et suscite l'attention dès la première seconde, et la qualité technique est irréprochable pour une diffusion sur les réseaux sociaux."
+}
