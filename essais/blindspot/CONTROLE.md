@@ -1,6 +1,6 @@
 # Contrôle · « l'angle mort du montant » (en_ep155_blindspot) · 18/12/2026
 
-Fil fabricant de la voix : Créer un reel carte blanche
+Fil fabricant : Créer un reel carte blanche (ce fil n'a fabriqué que la voix ; le film vient de h)
 
 Film apporté par h le 18/12/2026 à 00:33 Bruxelles (`Under_The_Hood_Blind_Spot.mp4`, 30,0 s, 1080×1920, 30 i/s), fait hors de ce dépôt : il n'y a ici ni `film.html`, ni timeline, ni sources de l'image et du son. h : « change la voix stp et dis moi ce que tu en penses », puis le 18/12 à 19:22 « publie! » et 19:23 « mainternant ».
 
