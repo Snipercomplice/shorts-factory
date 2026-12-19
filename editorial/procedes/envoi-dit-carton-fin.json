@@ -7,19 +7,20 @@
   7
  ],
  "fonction": "Le spectateur entend à qui envoyer le film au moment où il a fini de comprendre ; l'image ne porte pas de consigne écrite.",
- "quand": "Sur les films faits main, depuis la demande de h du 14/12 : la voix dit « Send this to someone who… » dans la même prise que le récit, sans sous-titre, sur un fond noir avec la tête du raton dans un rond et « Follow for more! » dessous.",
+ "quand": "Sur les films faits main, depuis la demande de h du 14/12 : la voix dit « Send this to someone who… » dans la même prise que le récit, sans sous-titre, sur un fond noir avec la tête du raton dans un rond et « Follow for more! » dessous. Compter dessus seulement quand le sujet donne une raison d'envoyer le film à quelqu'un de précis.",
  "eviter": "Compter sur le carton pour faire envoyer un film dont le sujet ne donne pas de raison de l'envoyer ; écrire la phrase à l'écran (h : « sans l'écrire »).",
  "exemples": [
   "roues droites (ép. 149) : 15 partages pour 1 886 vues à H+24 (8,0 pour 1 000 vues), le taux le plus haut des films faits main",
-  "tirette (ép. 150), même carton : 0 partage pour 4 846 vues à H+24"
+  "tirette (ép. 150), même carton : 0 partage pour 4 846 vues à H+24",
+  "clé sans serrure (ép. 151), même carton : 19 partages pour 3 486 vues à H+24 (5,5 pour 1 000 vues), 16 enregistrements"
  ],
  "sujets_pour": [],
  "sujets_contre": [],
  "preuve": {
   "niveau": "nous",
-  "effet": "neutre",
+  "effet": "positif",
   "confiance": 0.3,
-  "resume": "Deux films avec le carton, à H+24 : 8,0 partages pour 1 000 vues (ép. 149) et 0 (ép. 150). Sans le carton : sapin 1,8, cadeaux 0,6, farine 0,1. Le carton ne fait pas envoyer un film par lui-même ; ce qui sépare les deux films est le sujet (un danger qu'on signale à un proche contre une règle de circulation). L'ancienne mesure (fiche piege-destinataire-nomme) ne trouvait aucun effet de la phrase écrite. À relire sur les films suivants.",
+  "resume": "Trois films avec le carton, à H+24 : 8,0 partages pour 1 000 vues (ép. 149), 0 (ép. 150), 5,5 (ép. 151). Sans le carton : sapin 1,8, cadeaux 0,6, farine 0,1. Le carton ne fait pas envoyer un film par lui-même (la tirette : 0) ; les deux films qui s'envoient montrent une chose à signaler à un proche (un danger au carrefour, une serrure cachée), la tirette une règle de circulation. Le sujet et le carton ne sont pas séparés : il faudrait un film « à signaler » sans le carton. L'ancienne mesure (fiche piege-destinataire-nomme) ne trouvait aucun effet de la phrase écrite.",
   "sources": [
    "mesures/journal_lot.md",
    "mesures/stats_reels.csv"
@@ -28,7 +29,8 @@
  "reels": {
   "avec": [
    "en_ep149_leftwait",
-   "en_ep150_zippermerge"
+   "en_ep150_zippermerge",
+   "en_ep151_nokeyhole"
   ],
   "sans": [
    "en_ep146_treetrunk",
@@ -39,5 +41,5 @@
  },
  "decision_h": "h 14/12 00:50 « tu dois dire avec la vois le \"send this...\" sans l'écrire , et tu dois écrire follow for more! en dessous du logo sous fond noir »",
  "statut": "en_test",
- "maj": "2026-12-16"
+ "maj": "2026-12-19"
 }
