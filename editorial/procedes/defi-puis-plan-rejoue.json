@@ -1,0 +1,39 @@
+{
+ "id": "defi-puis-plan-rejoue",
+ "nom": "Un défi lancé au spectateur dès la première phrase, puis le même plan rejoué avec un élément retiré",
+ "type": "procede",
+ "etapes": [
+  2,
+  4
+ ],
+ "fonction": "Le spectateur passe l'épreuve lui-même et la rate ; le plan rejoué lui montre ce qu'il a manqué, il reste pour comprendre pourquoi et revoit le début pour vérifier.",
+ "quand": "Quand le sujet est une chose qu'on ne voit pas alors qu'elle est devant soi (angle mort, illusion, détail caché). Le défi tient en une phrase entière dite à 0 s, l'épreuve dure 2 à 3 s, la révélation tombe avant 9 s sur le même cadre.",
+ "eviter": "Une épreuve que le spectateur ne peut pas perdre ou ne peut pas vérifier en revoyant ; une révélation où l'objet caché reste minuscule ; enchaîner sur une leçon à étiquettes (10 à 20 s du film de l'ép. 155, le passage le plus faible selon Claude et le juge).",
+ "exemples": [
+  "ép. 155 (film apporté par h) : « Tell me when you see the motorcycle. », vue du conducteur 3 s, « See him? », puis le même plan sans le montant du pare-brise : la moto était là tout le temps (8 s)."
+ ],
+ "sujets_pour": [
+  "mecanisme_cache",
+  "geste_quotidien"
+ ],
+ "sujets_contre": [],
+ "preuve": {
+  "niveau": "nous",
+  "effet": "positif",
+  "confiance": 0.35,
+  "resume": "Un seul film : ép. 155, 39 616 vues Instagram à H+24 (percée, la plus forte du lot V2), abandon à 3 s 23,3 %, 69 % regardé, 3 943 vues à H+1,9 (meilleur démarrage du lot). Le film a aussi un dessin plus fini que notre Canvas et n'a pas été fait par le dépôt : les causes ne se séparent pas. Facebook 433 vues.",
+  "sources": [
+   "mesures/journal_lot.csv",
+   "essais/blindspot/CONTROLE.md"
+  ]
+ },
+ "reels": {
+  "avec": [
+   "en_ep155_blindspot"
+  ],
+  "sans": [],
+  "complet": true
+ },
+ "statut": "en_test",
+ "maj": "2026-12-19"
+}
