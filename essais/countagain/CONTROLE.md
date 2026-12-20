@@ -13,5 +13,5 @@ Procédés : défi lancé au spectateur dès la première phrase (« How many ki
 ## Limites connues
 - **Droits non vérifiés par ce dépôt** : image, musique et bruitages viennent du fichier de h ; origine et licence inconnues ici.
 - Verrou d'export passé outre en entier (aucun pitch, aucune planche, aucun juge images ni voix, pas de reçu de film Canvas).
-- La dernière phrase s'arrête sur « Now ask whoever drives your kids... » comme le sous-titre ; proposé à h d'ajouter « to count again », sans réponse avant son « publie ».
+- La voix finit sur « Now ask whoever drives your kids... to count again. » alors que le sous-titre s'arrête aux points de suspension : ajout accepté par h le 20/12 à 13:26 (« vasy »), prise séparée accélérée de 15 % pour tenir avant 29,0 s.
 - Le film ne porte pas le repère de série dessiné. Claude n'entend pas le mix.
