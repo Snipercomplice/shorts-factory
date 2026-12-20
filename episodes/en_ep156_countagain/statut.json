@@ -20,8 +20,15 @@
  "export": "20/12/2026 13:40 Bruxelles : exports/en_ep156_countagain/CountAgain_Instagram.mp4 (29,0 s, SHA-256 04c7c163…, −14,2 LUFS, −2,8 dBTP), fin « to count again » ; exports précédents 47a5dfde… (écrêté) et 1cad702c… (ancienne fin)",
  "exports": "branche tmp/export-en_ep156_countagain, exports/en_ep156_countagain/CountAgain_Instagram.mp4 (SHA-256 04c7c163…)",
  "juge_film": "en attente du verdict du fil séparé sur 04c7c163… (le verdict de 12:54 portait sur 1cad702c…, ancienne fin)",
- "plateformes": {
-  "facebook": "programmé 2026-12-20T13:00+00:00"
- },
- "facebook_id": "1189296683495541"
+ "plateformes": {},
+ "facebook_ancien": [
+  "1189296683495541"
+ ],
+ "verrou_sortie": {
+  "etat": "refusé",
+  "motifs": [
+   "R02 : verdict_film.json absent (verdict d'un fil séparé, gabarit en tête de tools/verrou_regles.py)",
+   "R29 : verdict_film.json absent (verdict d'un fil séparé, gabarit en tête de tools/verrou_regles.py)"
+  ]
+ }
 }
