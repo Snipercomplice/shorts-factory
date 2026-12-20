@@ -1,0 +1,44 @@
+{
+ "fil": "Juger le texte et la planche des phares ternis (juge séparé)",
+ "date": "2026-12-20T11:54:28Z",
+ "fichiers": {
+  "CountAgain_Instagram.mp4": "1cad702ca6169f194e609740750c97c3b5172ce4fde64d5d56b21bee1a858931"
+ },
+ "verdicts": {
+  "R02": "au niveau",
+  "R29": {
+   "gagnants": [
+    "pince",
+    "garage",
+    "volant"
+   ],
+   "image": "au niveau",
+   "son": "au niveau",
+   "rythme": "au niveau"
+  }
+ },
+ "defauts": {
+  "graves": [],
+  "mineurs": [
+   "Dernière phrase en suspens (« Now ask whoever drives your kids... ») : il manque l'objet, la fin peut sembler coupée.",
+   "Bandeau « /// UNDER THE HOOD » d'une autre marque sur chaque plan, sans notre repère de série ; droits du film non vérifiés (comme l'ép. 155).",
+   "Six enfants : chiffre de la scène dessinée, pas une mesure."
+  ],
+  "leve": [
+   "Écrêtage de l'export (+2,8 dBTP, export 47a5dfde…) : levé. Nouvel export à -2,7 dBTP, aucun échantillon à 0 dBFS sur les canaux d'origine (maximum 0,73, soit -2,7 dBFS)."
+  ]
+ },
+ "points_demandes": {
+  "voix_sur_sous_titres": "Oui. Les 14 débuts de phrase relevés par Gemini (à environ 0,5 s près) et ceux de pose.py tombent sur les sous-titres de la planche à 2 i/s. Pas d'ancienne voix : le film reçu était sans voix.",
+  "exactitude": "Juste. Les « frontovers » sont documentés (Kids and Car Safety ; Consumer Reports via NBC et 6abc) : devant un SUV ou un pick-up à capot haut, des enfants assis ou petits restent invisibles depuis le siège, et la ligne des yeux passe au-dessus du capot puis de la tête d'un enfant debout près de l'avant, comme le montre la vue de côté (16-21 s). Le conseil (faire le tour, un adulte par enfant) est juste. Sources relevées, non relues ligne à ligne par moi.",
+  "bloquant_ce_soir": "Non. Aucun défaut de film bloquant."
+ },
+ "controle": {
+  "lien": "SHA-256 de l'export du dépôt donné par le fil fabricant, non recalculé sur la copie partagée",
+  "copie_jugee": "/mnt/project-files/videos/count_again/export/CountAgain_Instagram.mp4 (octets 1eb36b1b…). Flux décodés : MD5 vidéo 4e5d8be0bf225d2ccc9fc84022ec548e, audio 10bab409a6d79aa7719a0e48be79ac93, égaux aux valeurs annoncées.",
+  "mesures": "29,00 s, 870 images, 1080x1920, -14,2 LUFS, crête vraie -2,7 dBTP, 0 bord noir",
+  "comparaison_export_precedent": "Image : même nombre d'images, écart moyen 0,46 niveau de gris (0,84 au plus), c'est du réencodage. Son : corrélation 0,994 avec l'export précédent, décalé de 1 ms (latence du limiteur) ; même mix, même voix, même calage.",
+  "jugement_appuye": "verdict du 20/12 11:50:32Z sur l'export 47a5dfde… (planche du film entier, écoute Gemini, sources)",
+  "limite": "Pas d'oreille. Heure lue à l'horloge."
+ }
+}
