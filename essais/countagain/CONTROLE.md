@@ -1,0 +1,17 @@
+# Contrôle · « les enfants devant le capot » (en_ep156_countagain) · 20/12/2026
+
+Fil fabricant : Poser la voix sur Count Again (ce fil n'a fabriqué que la voix ; le film vient de h)
+
+Film apporté par h le 20/12/2026 à 11:49 Bruxelles (`Count_Again_No_VO.mp4`, 29,0 s, 1080×1920, 30 i/s, sans voix), fait hors de ce dépôt : il n'y a ici ni `film.html`, ni timeline, ni sources de l'image et du son. h : « la voix s'il te plait », puis le 20/12 à 12:44 « publie ».
+
+- Ce que ce dépôt a fait : la voix. Texte = sous-titres incrustés mot pour mot (14 phrases, 80 mots), une prise Kore (gemini-3.8-flash-tts, 26,3 s), chaque phrase posée au début de son sous-titre (écart ≤ 0,3 s, vérifié par faster-whisper sur le mix). Scripts : `/mnt/project-files/videos/count_again/` (pose.py, req.py).
+- Mix : −14,3 LUFS, crête −1,5 dBFS ; fond d'origine (−24,7 LUFS) gardé, comprimé sous la voix.
+- Sources du fait : `sources.md`.
+
+Procédés : défi lancé au spectateur dès la première phrase (« How many kids ») ; révélation par un changement de point de vue (vue du dessus, six enfants) ; preuve par la ligne des yeux ; fin qui renvoie la question au spectateur et revient au plan du début.
+
+## Limites connues
+- **Droits non vérifiés par ce dépôt** : image, musique et bruitages viennent du fichier de h ; origine et licence inconnues ici.
+- Verrou d'export passé outre en entier (aucun pitch, aucune planche, aucun juge images ni voix, pas de reçu de film Canvas).
+- La dernière phrase s'arrête sur « Now ask whoever drives your kids... » comme le sous-titre ; proposé à h d'ajouter « to count again », sans réponse avant son « publie ».
+- Le film ne porte pas le repère de série dessiné. Claude n'entend pas le mix.
