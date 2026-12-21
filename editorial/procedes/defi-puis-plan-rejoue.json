@@ -1,16 +1,18 @@
 {
  "id": "defi-puis-plan-rejoue",
- "nom": "Un défi lancé au spectateur dès la première phrase, puis le même plan rejoué avec un élément retiré",
+ "nom": "Un défi lancé au spectateur dès la première phrase, puis le même objet remontré sous un autre angle qui lui donne tort",
  "type": "procede",
  "etapes": [
   2,
   4
  ],
  "fonction": "Le spectateur passe l'épreuve lui-même et la rate ; le plan rejoué lui montre ce qu'il a manqué, il reste pour comprendre pourquoi et revoit le début pour vérifier.",
- "quand": "Quand le sujet est une chose qu'on ne voit pas alors qu'elle est devant soi (angle mort, illusion, détail caché). Le défi tient en une phrase entière dite à 0 s, l'épreuve dure 2 à 3 s, la révélation tombe avant 9 s sur le même cadre.",
- "eviter": "Une épreuve que le spectateur ne peut pas perdre ou ne peut pas vérifier en revoyant ; une révélation où l'objet caché reste minuscule ; enchaîner sur une leçon à étiquettes (10 à 20 s du film de l'ép. 155, le passage le plus faible selon Claude et le juge).",
+ "quand": "Quand le sujet est une chose qu'on ne voit pas alors qu'elle est devant soi (angle mort, illusion, détail caché, autre face d'un objet). Le défi tient en une phrase entière dite à 0 s, l'épreuve dure 2 à 3 s, la révélation tombe avant 9 s sur le même objet, avec un repère qui prouve que c'est le même (la croix jaune de l'ép. 157).",
+ "eviter": "Une épreuve que le spectateur ne peut pas perdre ou ne peut pas vérifier en revoyant ; une révélation où l'objet caché reste minuscule ; enchaîner sur une leçon à étiquettes (10 à 20 s du film de l'ép. 155, le passage le plus faible selon Claude et le juge). Une révélation qui montre autre chose que ce que le spectateur vient de juger (ép. 156 : vue du dessus et enfants numérotés, la surprise est plus faible).",
  "exemples": [
-  "ép. 155 (film apporté par h) : « Tell me when you see the motorcycle. », vue du conducteur 3 s, « See him? », puis le même plan sans le montant du pare-brise : la moto était là tout le temps (8 s)."
+  "ép. 155 (film apporté par h) : « Tell me when you see the motorcycle. », vue du conducteur 3 s, « See him? », puis le même plan sans le montant du pare-brise : la moto était là tout le temps (8 s).",
+  "ép. 157 (film apporté par h) : « Would you pay to replace this tire? », KEEP / REPLACE, jauge à 8 mm qui donne raison au spectateur, « Watch the yellow X. Same tire. », puis le bord intérieur usé jusqu'aux fils d'acier (9 s).",
+  "ép. 156 (film apporté par h) : « How many kids are in front of this SUV? », puis la vue du dessus, six enfants (6 s). Même forme, pas de percée."
  ],
  "sujets_pour": [
   "mecanisme_cache",
@@ -20,20 +22,24 @@
  "preuve": {
   "niveau": "nous",
   "effet": "positif",
-  "confiance": 0.35,
-  "resume": "Un seul film : ép. 155, 39 616 vues Instagram à H+24 (percée, la plus forte du lot V2), abandon à 3 s 23,3 %, 69 % regardé, 3 943 vues à H+1,9 (meilleur démarrage du lot). Le film a aussi un dessin plus fini que notre Canvas et n'a pas été fait par le dépôt : les causes ne se séparent pas. Facebook 433 vues.",
+  "confiance": 0.45,
+  "resume": "Trois films de la même série, apportés par h : ép. 155, 39 616 vues Instagram à H+24 (percée), 69 % regardé, Facebook 433 ; ép. 157, 52 502 vues Instagram et 27 841 Facebook à H+24 (percée sur les deux, la plus forte du lot V2), 76 % regardé, abandon à 3 s 21 % ; ép. 156, 3 521 Instagram et 2 697 Facebook (pas de percée), 61 % regardé. Deux percées sur trois. Les deux qui percent remontrent le même objet et donnent tort au spectateur sur son propre jugement ; celui qui ne perce pas change de vue sans le contredire autant (lecture de Claude, trois films). Ces films ont un dessin plus fini que notre Canvas et n'ont pas été faits par le dépôt, et les deux percées sont sorties le soir en deuxième sortie du jour : les causes ne se séparent pas.",
   "sources": [
    "mesures/journal_lot.csv",
-   "essais/blindspot/CONTROLE.md"
+   "essais/blindspot/CONTROLE.md",
+   "essais/secondopinion/CONTROLE.md",
+   "essais/countagain/CONTROLE.md"
   ]
  },
  "reels": {
   "avec": [
-   "en_ep155_blindspot"
+   "en_ep155_blindspot",
+   "en_ep156_countagain",
+   "en_ep157_secondopinion"
   ],
   "sans": [],
   "complet": true
  },
  "statut": "en_test",
- "maj": "2026-12-19"
+ "maj": "2026-12-21"
 }

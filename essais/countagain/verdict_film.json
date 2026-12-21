@@ -1,0 +1,52 @@
+{
+  "fil": "Juger le texte et la planche des phares ternis (juge séparé)",
+  "date": "2026-12-20T12:31:43Z",
+  "fichiers": {
+    "CountAgain_Instagram.mp4": "04c7c16318ad34a908a2a49cd4ded0def81bd1df2d3cf7a5d6458fb621a67944"
+  },
+  "verdicts": {
+    "R02": "au niveau",
+    "R29": {
+      "gagnants": [
+        "pince",
+        "garage",
+        "volant"
+      ],
+      "image": "au niveau",
+      "son": "au niveau",
+      "rythme": "au niveau"
+    }
+  },
+  "defauts": {
+    "graves": [],
+    "mineurs": [
+      "Bandeau « /// UNDER THE HOOD » d'une autre marque sur chaque plan, sans notre repère de série ; droits du film non vérifiés (comme l'ép. 155).",
+      "Six enfants : chiffre de la scène dessinée, pas une mesure.",
+      "28,80-28,95 s : un élément du fond à -13 dB est coupé net à la dernière image (-49 dB à 28,95 s), sans fondu ; possible petit clic à la boucle. Correction facultative : fondu de sortie de 0,1 s.",
+      "Dernière phrase plus rapide et plus impérative que le reste (Gemini), sans artefact d'accélération entendu."
+    ],
+    "leve": [
+      "Écrêtage de l'export (+2,8 dBTP, export 47a5dfde…) : levé. Nouvel export à -2,7 dBTP, aucun échantillon à 0 dBFS sur les canaux d'origine (maximum 0,73, soit -2,7 dBFS).",
+      "Phrase finale en suspens : levé, la phrase dit maintenant « Now ask whoever drives your kids... to count again. » (accord de h à 13:26 Bruxelles)."
+    ]
+  },
+  "points_demandes": {
+    "voix_sur_sous_titres": "Oui. Les 14 débuts de phrase relevés par Gemini (à environ 0,5 s près) et ceux de pose.py tombent sur les sous-titres de la planche à 2 i/s. Pas d'ancienne voix : le film reçu était sans voix.",
+    "exactitude": "Juste. Les « frontovers » sont documentés (Kids and Car Safety ; Consumer Reports via NBC et 6abc) : devant un SUV ou un pick-up à capot haut, des enfants assis ou petits restent invisibles depuis le siège, et la ligne des yeux passe au-dessus du capot puis de la tête d'un enfant debout près de l'avant, comme le montre la vue de côté (16-21 s). Le conseil (faire le tour, un adulte par enfant) est juste. Sources relevées, non relues ligne à ligne par moi.",
+    "bloquant_ce_soir": "Non. Aucun défaut de film bloquant.",
+    "fin_v2": {
+      "coupee": "Non. « again » est complet (Gemini) ; la voix finit vers 28,6-28,7 s, avant 29,0 s. Seul le fond est coupé net à la toute fin (mineur).",
+      "meme_voix": "Oui, même voix, même acoustique, même niveau (Gemini). Le débit est plus rapide et le ton plus impératif.",
+      "acceleration": "Pas d'artefact entendu par Gemini (hauteur naturelle, pas d'effet « chipmunk », pas de gargouillis) ; il croit à un débit naturel plus rapide."
+    }
+  },
+  "controle": {
+    "lien": "SHA-256 de l'export du dépôt donné par le fil fabricant, non recalculé sur la copie partagée",
+    "copie_jugee": "/mnt/project-files/videos/count_again/export/CountAgain_Instagram_v2.mp4 (octets 15635116…). Flux décodés : MD5 vidéo 862cf68e50dbba3f051edce9142a1b49, audio 6cdd769367e4671de3ddca780cecb2c7, égaux aux valeurs annoncées.",
+    "mesures": "29,00 s, 870 images, -14,2 LUFS, crête vraie -2,8 dBTP",
+    "comparaison_export_1cad702c": "Image : 870 images, écart moyen 0,46 niveau de gris (0,84 au plus), réencodage. Son : corrélation 1,0 seconde par seconde de 0 à 26 s, la différence ne porte que sur 26-29 s.",
+    "jugements_appuyes": "verdicts du 20/12 à 11:50:32Z et 11:54:28Z",
+    "limite": "Pas d'oreille. Heure lue à l'horloge."
+  },
+  "note_fabricant": "Clé renommée de CountAgain_Instagram_v2.mp4 (nom de la copie dans le dossier partagé) en CountAgain_Instagram.mp4 (nom de l'export du dépôt) ; SHA-256 inchangé."
+}

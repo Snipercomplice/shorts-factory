@@ -1,0 +1,43 @@
+{
+ "fil": "Juger le texte et la planche des phares ternis (juge séparé)",
+ "date": "2026-12-20T18:47:38Z",
+ "fichiers": {
+  "SecondOpinion_Instagram.mp4": "83bc43d8b8176b3dd377adc2697ed6323cd67cd24be6f64612f538f0a3f35225"
+ },
+ "verdicts": {
+  "R02": "au niveau (rendu soigné, croix jaune qui sert de repère d'un plan à l'autre)",
+  "R29": {
+   "gagnants": [
+    "pince",
+    "garage",
+    "volant"
+   ],
+   "image": "au niveau",
+   "son": "au niveau",
+   "rythme": "au niveau"
+  }
+ },
+ "defauts": {
+  "graves": [],
+  "mineurs": [
+   "« 8 mm » : c'est le chiffre de la scène dessinée ; une gorge extérieure à 8 mm sur un pneu dont l'intérieur est aux fils d'acier est un cas extrême, mais plausible avec un carrossage très négatif.",
+   "16-20 s : « Bad alignment » est montré par le seul carrossage négatif (« ONE POSSIBLE CAUSE ») ; d'autres causes existent (pincement, pièces de suspension usées). Le film dit « can », donc il n'affirme rien de faux.",
+   "Petites étiquettes (OUTER GROOVE, INSIDE EDGE, STEEL CORDS, TOO MUCH TILT) peu lisibles au téléphone ; la croix jaune et les sous-titres portent le sens.",
+   "Pas de repère de série dessiné ; droits du film non vérifiés par le dépôt (CONTROLE.md)."
+  ]
+ },
+ "points_demandes": {
+  "voix": "Naturelle, même signature d'une phrase à l'autre, sans étirement, ralentissement ni découpe entre les mots selon Gemini (qui la reconnaît comme une voix de synthèse de bonne qualité). Calage : les débuts de phrase tombent sur les sous-titres de la planche à 2 i/s, à la précision de Gemini (environ 0,5 s) ; CONTROLE.md annonce un écart d'au plus 0,2 s mesuré par faster-whisper, que je n'ai pas refait.",
+  "trace_ancienne_voix": "Aucune seconde voix, aucun écho, aucun mot résiduel, aucun artefact de séparation (Gemini). Le seul son en tête est un buzzer du fond (0,05-0,30 s), voulu.",
+  "boucle": "La phrase « Now show a friend this angle and ask... » finit en suspens ; la dernière image (roue de face sur son socle) reprend le cadre de la première (écart moyen de 5,7 niveaux de gris). Le son finit calme (-40 dB sur les 0,5 dernières seconde) puis repart sur le buzzer. Gemini : « …and ask: Would you pay to replace this tire? » sonne naturel. La boucle marche.",
+  "exactitude": "Juste. L'usure d'un seul bord (ici l'intérieur) vient d'un réglage du train hors tolérance, carrossage ou parallélisme (Tire Review, Blackcircles, TireGrades, AA1Car) ; une gorge extérieure profonde ne dit rien du bord intérieur. Des fils d'acier visibles = ne plus rouler, remplacer. Le dessin du carrossage négatif est dans le bon sens : le haut de la roue penche vers la suspension, donc vers l'intérieur, et c'est le bord intérieur qui s'allume. Sources relevées, non relues ligne à ligne par moi."
+ },
+ "controle": {
+  "lien": "SHA-256 de l'export du dépôt donné par le fil fabricant, non recalculé sur la copie partagée",
+  "copie_jugee": "/mnt/project-files/relectures/en_ep157/SecondOpinion_Instagram.mp4 (octets 072bb33f…). Flux décodés : MD5 vidéo fe204f6535a0afabe7b49c1cbaa05fd9, son 9b7e1aed3c522a76747cc0483eff5789, égaux aux valeurs annoncées.",
+  "mesures": "23,00 s, 690 images, 1080x1920, -14,2 LUFS, crête vraie -2,7 dBTP (échantillon maximal -2,72 dBFS), 0 bord noir",
+  "revu": "planche à 2 i/s du film entier, script_v2.json, sources.md, CONTROLE.md, écoute Gemini du film entier",
+  "limite": "Pas d'oreille. Gagnants comparés de mémoire. Heure lue à l'horloge."
+ },
+ "gemini_brut": "gemini-3-flash-preview\nVoici le rapport d'édition sonore pour cet audio :\n\n**1) Transcription avec horodatage :**\n*   **0:00.0 - 0:02.5 :** \"Would you pay to replace this tire?\"\n*   **0:02.5 - 0:05.1 :** \"My mechanic says I should, but this groove is eight millimeters deep.\"\n*   **0:05.1 - 0:06.3 :** \"Watch the yellow X.\"\n*   **0:06.3 - 0:08.1 :** \"Same tire.\"\n*   **0:08.1 - 0:11.2 :** \"Those are steel cords on the inside edge.\"\n*   **0:11.2 - 0:13.2 :** \"Don't drive on it. Replace it.\"\n*   **0:13.2 - 0:15.5 :** \"Ask your mechanic to show you the full width.\"\n*   **0:15.5 - 0:17.5 :** \"Then ask, why did it wear like that?\"\n*   **0:17.5 - 0:20.2 :** \"Bad alignment can ruin the next tire, too.\"\n*   **0:20.2 - 0:23.0 :** \"Now show a friend this angle and ask...\"\n\n**2) Présence d'une seconde voix :**\nAucune. On entend un effet sonore (buzzer) au tout début, mais il n'y a pas d'autre locuteur, d'écho ou de mots résiduels.\n\n**3) Artefacts de séparation de source :**\nAucun. La musique de fond et la voix sont claires, sans effet de pompage, de sonorité métallique ou de distorsion \"aquatique\".\n\n**4) Qualité et naturel de la voix :**\nLa voix est une synthèse vocale (TTS) de haute qualité, très commune sur les réseaux sociaux. Elle ne présente pas de signes d'étirement ou de ralentissement artificiel. Le rythme est fluide et constant sur l'ensemble de l'enregistrement. Toutes les phrases ont la même signature sonore et le même niveau de clarté.\n\n**5) Fin et bouclage (Loop) :**\nLa dernière phrase se termine brusquement sur \"...and ask...\". C'est une technique de montage intentionnelle pour les vidéos courtes (Shorts/Reels). Si l'audio revenait au début (\"Would you pay...\"), la jonction serait parfaitement naturelle et créerait une boucle logique : \"...and ask: Would you pay to replace this tire?\".\n\n**6) Mot masqué :**\nAucun mot n'est masqué par la musique ou les effets sonores.\n\n**7) Note globale :**\n10/10 (Le montage est propre, l'équilibre voix/musique est excellent et la boucle est parfaitement exécutée)."
+}
