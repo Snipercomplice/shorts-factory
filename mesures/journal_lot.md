@@ -1,6 +1,6 @@
 # Journal du lot de la V2 (généré par tools/lot.py --ecrire, ne pas éditer)
 
-Mis à jour 2026-12-23T10:28+00:00. Films V2 : sortis après 2026-12-08T22:17:00+00:00 (config/publication.json → verrou_sortie.depuis), pilotes à part. Ce qui s'écrit à la main passe par `python3 tools/lot.py --noter` (mesures/journal_lot.csv). Colonnes et sources : en-tête de tools/lot.py.
+Mis à jour 2026-12-23T16:32+00:00. Films V2 : sortis après 2026-12-08T22:17:00+00:00 (config/publication.json → verrou_sortie.depuis), pilotes à part. Ce qui s'écrit à la main passe par `python3 tools/lot.py --noter` (mesures/journal_lot.csv). Colonnes et sources : en-tête de tools/lot.py.
 
 **État du verdict.** En cours : 10 film(s) sorti(s) sur 20, 10 jugé(s) à H+24, 3 percée(s) ; confirmée à 9, aucun gain montré à 5 ou moins, arrêt si 1 ou moins sur les 10 premiers.
 
