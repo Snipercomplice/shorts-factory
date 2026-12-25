@@ -1,0 +1,42 @@
+{
+ "fil": "Juger le texte et la planche des phares ternis (juge séparé)",
+ "date": "2026-12-25T18:46:16Z",
+ "fichiers": {
+  "TurnItDown_Instagram.mp4": "e1befc187afc8bd1827e1a6098535a2b4bd7cb1780ad8afa8cc07544227af7a6"
+ },
+ "verdicts": {
+  "R02": "au niveau (personnages expressifs, décor de rue cohérent, numéros lisibles)",
+  "R29": {
+   "gagnants": [
+    "pince",
+    "garage",
+    "volant"
+   ],
+   "image": "au niveau",
+   "son": "au niveau",
+   "rythme": "au niveau"
+  }
+ },
+ "defauts": {
+  "graves": [],
+  "mineurs": [
+   "Netteté : source en 720×1280 agrandie. À 100 % les contours sont un peu mous (visage à 9 s, texte à 18,5 s), mais au téléphone c'est net et lisible. Moins fin que les ép. 155 à 157, sans défaut visible.",
+   "Logique : le chien à vélo passe (5,5-6,5 s) alors que le volume vient d'être baissé à 06. La scène démontre la cécité d'inattention due à la recherche du numéro, pas l'effet de la musique ; la phrase sur la musique forte vient en plus, avec « can ». Pas faux, mais le lien entre la preuve et la phrase est indirect.",
+   "Pas de repère de série dessiné ; droits du film non vérifiés par le dépôt (CONTROLE.md)."
+  ]
+ },
+ "points_demandes": {
+  "nettete": "Suffisante au téléphone ; douce à 100 % (agrandissement lanczos d'une source 720p). Pas d'artefact de bloc ni de halo.",
+  "voix": "Deux voix (une femme, un homme), naturelles et bien jouées selon Gemini (9,5/10) ; chaque mot est compréhensible, aucun masquage, la musique baisse sous les répliques. Ce sont les voix du fichier de h, avec leurs sous-titres d'origine : les répliques tombent sur leurs sous-titres sur la planche à 2 i/s. Les rôles s'inversent bien : main d'homme qui baisse le son à 0 s, main de femme aux ongles rouges à 21 s, puis « Did you just… » / « Don't say it. ».",
+  "boucle": "La dernière image (volume 28) reprend la première (écart moyen de 10,5 niveaux de gris). Au son, « Don't say it. » s'enchaîne avec « Did you just turn the music down… » sans saut de niveau (Gemini). La boucle marche, dans l'image comme dans le sens.",
+  "exactitude": "Juste dans sa forme prudente. La charge auditive réduit ce qu'un conducteur remarque (Murphy et Greene, « The Elephant in the Road » ; « High perceptual load causes inattentional blindness and deafness ») ; la cécité d'inattention pendant une recherche visuelle est bien établie ; l'article de Melbourne explique pourquoi on baisse la radio pour se garer. « Loud music can give your brain one more thing to filter out » reste dans ce que disent ces sources. Sources relevées, non relues ligne à ligne par moi."
+ },
+ "controle": {
+  "lien": "SHA-256 de l'export du dépôt donné par le fil fabricant, non recalculé sur la copie partagée",
+  "copie_jugee": "/mnt/project-files/relectures/en_ep158/TurnItDown_Instagram.mp4 (octets c6051992…) ; MD5 des flux décodés vidéo f2556b3af03bf4f719861aa6ab018350, son 765e7830348957f7b780d8927017eec5 (aucune valeur annoncée pour comparer)",
+  "mesures": "24,40 s, 732 images, 1080x1920, 30 i/s, vidéo 7,9 Mbit/s, -14,2 LUFS, crête vraie -2,0 dBTP, 0 bord noir",
+  "revu": "planche à 2 i/s du film entier, deux images à pleine taille (9 s, 18,5 s), script.json, sources.md, CONTROLE.md, écoute Gemini du film entier",
+  "limite": "Pas d'oreille. MD5 des flux non annoncés par le fil, donc identité avec l'export du dépôt non vérifiée par les flux. Gagnants comparés de mémoire. Heure lue à l'horloge."
+ },
+ "gemini_brut": "gemini-3-flash-preview\nVoici une analyse technique de la piste sonore réalisée selon vos critères :\n\n### 1) Transcription des dialogues\n\n*   **0,0s – Voix A (Femme) :** « Did you just turn the music down... to see better? » *(Tu viens de baisser la musique... pour mieux voir ?)*\n*   **2,3s – Voix B (Homme) :** « Okay, you find number 42. » *(D'accord, trouve le numéro 42.)*\n*   **5,4s – Voix A (Femme) :** « Found it! » *(Trouvé !)*\n*   **6,7s – Voix B (Homme) :** « Did you see the dog? » *(Tu as vu le chien ?)*\n*   **8,1s – Voix A (Femme) :** « What dog? » *(Quel chien ?)*\n*   **8,9s – Voix B (Homme) :** « The one on the bike. » *(Celui sur le vélo.)*\n*   **10,5s – Voix A (Femme) :** « Wait, what bike? » *(Attends, quel vélo ?)*\n*   **12,3s – Voix B (Homme) :** « Your eyes were fine. Your attention was on that number. » *(Tes yeux allaient bien. Ton attention était sur ce numéro.)*\n*   **15,6s – Voix B (Homme) :** « Loud music can give your brain one more thing to filter out. » *(La musique forte donne à ton cerveau une chose de plus à filtrer.)*\n*   **19,2s – Voix B (Homme) :** « Try again. Number 50. » *(Réessaie. Numéro 50.)*\n*   **21,4s – Voix B (Homme) :** « Did you just... » *(Est-ce que tu viens de...)*\n*   **22,4s – Voix A (Femme) :** « Don't say it. » *(Ne le dis pas.)*\n\n### 2) Intelligibilité et mixage\nChaque mot est parfaitement compréhensible. Bien que la musique soit un élément central du récit (représentant la distraction), elle est intelligemment mixée : le volume baisse légèrement (side-chain) lors des interventions vocales pour garantir la clarté. Aucun effet sonore ou bruit de fond ne masque les dialogues.\n\n### 3) Qualité des voix et jeu d'acteur\nLes voix sont **naturelles (humaines)**. Le jeu d'acteur est de très bonne qualité :\n*   **Voix A :** Ton sceptique au début, puis confus et légèrement agacé à la fin.\n*   **Voix B :** Ton calme, didactique et légèrement moqueur. Le débit est fluide et les intonations sont réalistes pour une conversation en voiture.\n\n### 4) Analyse de la boucle (Loop)\nLa fin du clip (« Don't say it ») s'enchaîne de manière fluide et logique avec le début (« Did you just turn the music down... »). La structure narrative est cyclique : l'homme s'apprête à faire remarquer qu'elle a encore baissé le son, ce qui nous ramène à la question initiale. Le raccord sonore est propre, sans saut brusque de niveau.\n\n### 5) Technique : Distorsion et artefacts\nAucune distorsion audible. Le traitement sonore simule bien l'acoustique d'un habitacle de voiture. Il n'y a aucun artefact numérique, souffle excessif ou clic de montage.\n\n### 6) Note globale : 9.5/10\nLe montage audio est excellent. Il sert parfaitement le propos pédagogique de la vidéo (la distraction cognitive) tout en maintenant une qualité de production professionnelle. Le demi-point manquant serait pour le léger décalage spatial si l'on voulait un mixage 3D plus immersif, mais pour ce format, c'est impeccable."
+}
