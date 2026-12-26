@@ -1,11 +1,11 @@
 # Journal du lot de la V2 (généré par tools/lot.py --ecrire, ne pas éditer)
 
-Mis à jour 2026-12-26T19:06+00:00. Films V2 : sortis après 2026-12-08T22:17:00+00:00 (config/publication.json → verrou_sortie.depuis), pilotes à part. Ce qui s'écrit à la main passe par `python3 tools/lot.py --noter` (mesures/journal_lot.csv). Colonnes et sources : en-tête de tools/lot.py.
+Mis à jour 2026-12-26T23:38+00:00. Films V2 : sortis après 2026-12-08T22:17:00+00:00 (config/publication.json → verrou_sortie.depuis), pilotes à part. Ce qui s'écrit à la main passe par `python3 tools/lot.py --noter` (mesures/journal_lot.csv). Colonnes et sources : en-tête de tools/lot.py.
 
 **État du verdict.** En cours : 11 film(s) sorti(s) sur 20, 11 jugé(s) à H+24, 4 percée(s) ; confirmée à 9, aucun gain montré à 5 ou moins, arrêt si 1 ou moins sur les 10 premiers.
 
 - Films du lot sortis : 11 sur 20 ; jugés à H+24 : 11 ; percées : 4.
-- Rétention tenue (abandon à 3 s sous 28 %, plus de 58 % regardé) : 5 film(s) ; rétention tenue sans percée (frein = sujet ou promesse) : 1.
+- Rétention tenue (abandon à 3 s sous 28 %, plus de 58 % regardé) : 6 film(s) ; rétention tenue sans percée (frein = sujet ou promesse) : 1.
 - Médianes du compte à battre (au 2026-12-08) : 55 % regardé, 32 % d'abandon, 1 partage pour 1 000 vues.
 - Pronostics justes : Claude 4 sur 11, h 0 sur 0.
 - Passages outre du verrou depuis l'entrée de la V2 : 17 (mesures/passages_outre.csv).
@@ -25,7 +25,7 @@ Mis à jour 2026-12-26T19:06+00:00. Films V2 : sortis après 2026-12-08T22:17:00
 | 8 | en_ep155_blindspot | 18/12 19:34 | type_fin : boucle ; type_hook : prediction | > 10 k (juste) | non donné (demandé le 18/12/2026 à 19:30 | 3 943 | 342 | 433 | 39 616 | oui | 23.3 % | 69.3 % | 0.78 | 0.17 / 188 | 1 | non relevée | non notés | à écrire |
 | 9 | en_ep156_countagain | 20/12 14:33 | type_fin : boucle ; type_hook : prediction | 3-10 k (juste) | non donné (demandé le 20/12/2026 13:00 B | 2 539 | 2 130 | 2 698 | 3 521 | non | 26.3 % | 61 % | 1.14 | 0.29 / 6.35 | 3 | non relevée | non notés | H+24 : 3 521 vues Instagram (portée 2 446), 2 697 Facebook encore en hausse ; pas de percée ; pronostic de Claude « 3-10 k » juste. 17,7 s regardées sur 29,0 (61 %), abandon à 3 s 26,3 %, 4 partages (1,1 pour 1 000 vues), 1 enregistrement. Même forme et même dessin que le Blind Spot (42 k), un dixième des vues : la forme (défi au spectateur, révélation par changement de vue) ne suffit pas, la révélation vue du dessus (six enfants numérotés) surprend moins que la moto qui sort de derrière le montant, et le sujet parle aux parents plus qu'à tous les conducteurs. Facebook bien meilleur que pour le Blind Spot (2 697 contre 433). |
 | 10 | en_ep157_secondopinion | 20/12 19:51 | type_fin : boucle ; type_hook : prediction | 3-10 k (faux) | non donné (demandé le 20/12/2026 20:05 B | 4 586 | 7 794 | 27 664 | 52 502 | oui | 21 % | 75.7 % | 0.11 | 0.16 / 2.57 | 1 | non relevée | non notés | à écrire |
-| 11 | en_ep158_turnitdown | 25/12 19:59 | type_fin : boucle ; type_hook : prediction | 3-10 k (faux) | non donné (demandé le 25/12/2026 20:00 B | 4 137 | 2 784 | 4 582 | 178 734 | oui | non relevé | 74.2 % | 0.35 | 0.07 / 4 | 1 | non relevée | non notés | à écrire |
+| 11 | en_ep158_turnitdown | 25/12 19:59 | type_fin : boucle ; type_hook : prediction | 3-10 k (faux) | non donné (demandé le 25/12/2026 20:00 B | 4 137 | 2 784 | 4 582 | 178 734 | oui | 23.9 % | 74.2 % | 0.35 | 0.08 / 4.85 | 1 | non relevée | non notés | à écrire |
 
 ## Les pilotes (hors lot)
 
