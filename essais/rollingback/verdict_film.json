@@ -1,0 +1,44 @@
+{
+ "fil": "Juger le texte et la planche des phares ternis (juge séparé)",
+ "date": "2026-12-27T09:27:40Z",
+ "fichiers": {
+  "RollingBack_Instagram.mp4": "7b6d3e22b615c448851c68dd0820e3422046eea59ae8da829d688752846ba0b9"
+ },
+ "verdicts": {
+  "R02": "au niveau (mêmes personnages et même rendu que l'ép. 158, plans variés, chute dessinée par les pieds)",
+  "R29": {
+   "gagnants": [
+    "pince",
+    "garage",
+    "volant"
+   ],
+   "image": "au niveau",
+   "son": "au niveau",
+   "rythme": "au niveau"
+  }
+ },
+ "defauts": {
+  "graves": [],
+  "mineurs": [
+   "Netteté : source 720×1280 agrandie, un peu molle à 100 %, nette au téléphone (comme l'ép. 158).",
+   "Géographie : de l'intérieur, le bus est du côté du conducteur (à gauche) ; dans la vue de côté (6,5-11 s), il passe derrière la voiture vue de son flanc gauche, donc à sa droite. Personne ne le remarquera en regardant, mais c'est incohérent.",
+   "17,5-18 s : on comprend que la passagère a écrasé un frein imaginaire grâce aux pieds et au son ; « Which pedal did YOU hit? » suffit, mais la blague demande une demi-seconde.",
+   "Pas de repère de série dessiné ; droits du film non vérifiés par le dépôt (CONTROLE.md)."
+  ]
+ },
+ "points_demandes": {
+  "nettete": "Suffisante au téléphone ; douce à 100 %. Pas d'artefact.",
+  "voix": "Deux voix naturelles et bien jouées (Gemini, 9,5/10), tous les mots compréhensibles, aucun masquage, pas de saturation (échantillon maximal -2,67 dBFS). Les répliques tombent sur leurs sous-titres sur la planche à 2 i/s. Les horodatages de Gemini sont faux pour ce film (tout le début entre 0 et 0,9 s) et il attribue « You're welcome » à l'homme : je ne m'appuie que sur son jugement d'intelligibilité. À l'image, « You're welcome » est dit sur le visage de la femme, ce qui colle avec la chute.",
+  "sens_du_bus": "Juste. Par la vitre du conducteur (3-6 s), le chien et les fenêtres du bus glissent vers la droite de l'image : vu vers la gauche depuis une voiture tournée vers l'avant, c'est le bus qui AVANCE, et on croit reculer. Dans la vue de côté (9,5-11 s), les flèches et le bus vont vers la droite, dans le sens où pointe la voiture, avec « SAME GAP » sur la ligne au sol et 0 mph au compteur (12-13 s).",
+  "boucle": "La dernière image (le bus par le pare-brise, feu rouge) reprend la première (écart moyen 5,4) ; « You're welcome. » s'enchaîne avec « Babe, BRAKE! » (Gemini). Elle marche.",
+  "exactitude": "Juste. C'est la vection (illusion de mouvement propre) : quand un grand objet voisin avance et occupe une bonne part du champ de vision, le cerveau peut l'interpréter comme un recul de soi-même (illusion du train en gare). « Your brain figured we were rolling back » le dit sans exagérer. Sources relevées, non relues ligne à ligne par moi."
+ },
+ "controle": {
+  "lien": "SHA-256 de l'export du dépôt donné par le fil fabricant, non recalculé sur la copie partagée",
+  "copie_jugee": "/mnt/project-files/relectures/en_ep160/RollingBack_Instagram.mp4 (octets adb01663…). Flux décodés : MD5 vidéo 8121259f0d7d7b192c3fc84b07955314, son e5acaafe05ff99e809c5270c25d502c6, égaux aux valeurs annoncées.",
+  "mesures": "22,50 s, 675 images, 1080x1920, -14,1 LUFS, crête vraie -2,7 dBTP, 0 bord noir",
+  "revu": "planche à 2 i/s du film entier, script.json, sources.md, CONTROLE.md, écoute Gemini du film entier",
+  "limite": "Pas d'oreille. Gagnants comparés de mémoire. Heure lue à l'horloge."
+ },
+ "gemini_brut": "gemini-3-flash-preview\nVoici une analyse détaillée de l'audio du court-métrage en tant qu'ingénieur du son :\n\n### 1) Transcription des dialogues\n\n*   **0.0s - Femme :** \"Babe, BRAKE!\"\n*   **0.1s - Homme :** \"I'm on the brake!\"\n*   **0.2s - Femme :** \"Then why are we rolling backwards?\"\n*   **0.4s - Homme :** \"Tell me when we stop.\"\n*   **0.6s - Femme :** \"Now.\"\n*   **0.7s - Homme :** \"We never moved.\"\n*   **0.8s - Femme :** \"What?\"\n*   **0.9s - Homme :** \"Watch the line by our tire. The bus moved forward, your brain figured we were rolling back.\"\n*   **13.0s - Femme :** \"I swear I felt us move.\"\n*   **15.5s - Homme :** \"Wait, which pedal did you hit?\"\n*   **17.5s - [Effet sonore] :** Bruit de choc/collision.\n*   **18.1s - Femme :** \"Did we crash?\"\n*   **19.5s - Homme :** \"No.\"\n*   **21.2s - Homme :** \"You're welcome.\"\n\n### 2) Clarté et intelligibilité\nChaque mot est parfaitement intelligible. Le mixage est propre : la musique d'ambiance (un tapis sonore léger et intrigant) reste bien en dessous des fréquences vocales. L'effet de collision à 17.5s est percutant mais ne masque pas la réplique suivante.\n\n### 3) Qualité du jeu d'acteur\nLe jeu d'acteur est très naturel et convaincant. \n*   La femme transmet bien l'urgence initiale et la confusion. \n*   L'homme adopte un ton calme, presque condescendant, qui renforce l'ironie de la chute finale. \n*   Le \"No\" à 19.5s est parfaitement délivré avec un timing comique impeccable (deadpan).\n\n### 4) Analyse de la boucle (Loop)\nL'audio est conçu pour une lecture en boucle (format réseaux sociaux). Le \"You're welcome\" final (21.2s) s'enchaîne de manière fluide avec le cri \"Babe, BRAKE!\" du début. La fin du dialogue suggère que l'homme a pris le contrôle ou que la situation recommence, créant un cycle narratif absurde qui fonctionne très bien.\n\n### 5) Distorsions ou artefacts\nTechniquement, le signal est impeccable. Il n'y a pas de saturation (clipping) malgré les pics de volume sur les cris du début ou sur le bruit du crash. Le bruit de fond est maîtrisé, simulant bien l'acoustique intérieure d'un véhicule sans pollution sonore parasite.\n\n### 6) Note globale\n**9.5/10**\nC'est un excellent travail de conception sonore pour un format court. Le timing comique repose entièrement sur le montage audio et les silences, ce qui est ici parfaitement maîtrisé. Seul un léger manque de spatialisation (réverbération de l'habitacle) pourrait être noté pour plus de réalisme, mais cela nuirait peut-être à la clarté du dialogue."
+}
