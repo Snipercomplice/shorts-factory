@@ -1,0 +1,45 @@
+{
+ "fil": "Juger le texte et la planche des phares ternis (juge séparé)",
+ "date": "2026-12-29T14:27:09Z",
+ "fichiers": {
+  "LittleJog_Instagram.mp4": "affe0a48fc7a8ef5db620d5e525665a1773b2619d8a3a9a59e34c6aad95cfa55"
+ },
+ "verdicts": {
+  "R02": "au niveau (personnage expressif, vue du dessus claire, chute dessinée)",
+  "R29": {
+   "gagnants": [
+    "pince",
+    "garage",
+    "volant"
+   ],
+   "image": "au niveau",
+   "son": "au niveau",
+   "rythme": "au niveau"
+  }
+ },
+ "defauts": {
+  "graves": [],
+  "mineurs": [
+   "Raccord 4,5-6 s : dans la vue du conducteur rouge, la voiture arrêtée est à SA GAUCHE et le piéton surgit vers la droite. Dans la vue du dessus (10-16 s), elle est à sa droite (voie du trottoir) et le piéton vient de la droite. Le plan est en miroir. Personne ne le relève en regardant, mais ce n'est pas cohérent.",
+   "Netteté : source 720×1280 agrandie, douce à 100 %, nette au téléphone.",
+   "Boucle : la dernière image (le piéton en gros plan qui rit) n'est pas celle du début (traversée devant la voiture turquoise, écart moyen 13,8). La boucle marche par le sens (« WHY did I apologize?! » → « You know that little jog… »), pas par l'image, et Gemini entend une coupure nette.",
+   "Pas de repère de série dessiné ; droits du film non vérifiés par le dépôt (CONTROLE.md)."
+  ]
+ },
+ "points_demandes": {
+  "nettete": "Suffisante au téléphone ; douce à 100 %. Pas d'artefact.",
+  "voix": "Naturelles et bien jouées (Gemini, 9/10), tous les mots compréhensibles. Le klaxon et le freinage (3-5 s) s'arrêtent avant la reprise de la voix, aucun masquage, pas de saturation (échantillon maximal -1,6 dBFS). Les répliques tombent sur leurs sous-titres sur la planche à 2 i/s. Les horodatages de Gemini sont tassés et faux, je ne retiens que l'intelligibilité.",
+  "vue_du_dessus_10_16s": "Juste. Deux voies dans le même sens (flèches vers le bas). La voiture turquoise est arrêtée avant le passage dans la voie du trottoir, phares vers le bas ; la rouge arrive dans la voie d'à côté, dans le même sens. Le piéton part du trottoir de gauche. La ligne de vue rouge, du conducteur rouge au piéton, est coupée par la voiture arrêtée (croix, « BLOCKED VIEW »). C'est la disposition « multiple threat » de la FHWA, avec circulation à droite.",
+  "raccord_entre_vues": "Vue de face (0-3 s) et vue du dessus cohérentes : conducteur à droite du pare-brise vu de face, piéton qui part vers la voie de gauche de la voiture. La vue du piéton (16,5-18 s : voiture turquoise à gauche, rouge qui arrive dans la voie suivante) colle aussi. Seule la vue du conducteur rouge (4,5-6 s) est en miroir (mineur).",
+  "boucle": "Par le sens, oui ; par l'image, non (mineur).",
+  "exactitude_et_securite": "Juste et sûr. La FHWA décrit l'accident « multiple threat » : un véhicule arrêté pour laisser passer cache le piéton au conducteur de la voie voisine. Le remède montré, s'arrêter au bord du véhicule arrêté et regarder la voie suivante avant d'y entrer, est le bon geste. Le film ne dit pas de courir, et la « petite course » est montrée comme le geste dangereux. Sources relevées, non relues ligne à ligne par moi."
+ },
+ "controle": {
+  "lien": "SHA-256 de l'export du dépôt donné par le fil fabricant, non recalculé sur la copie partagée",
+  "copie_jugee": "/mnt/project-files/relectures/en_ep161/LittleJog_Instagram.mp4 (octets 3711405d…). Flux décodés : MD5 vidéo 29b9607750e955c31f491ed90703fe5d, son 2b2fbde147f3f71c1cd6043d66075794, égaux aux valeurs annoncées.",
+  "mesures": "25,50 s, 765 images, 1080x1920, -14,3 LUFS, crête vraie -1,6 dBTP, 0 bord noir",
+  "revu": "planche à 2 i/s du film entier, script.json, sources.md, CONTROLE.md, écoute Gemini du film entier",
+  "limite": "Pas d'oreille. Gagnants comparés de mémoire. Heure lue à l'horloge."
+ },
+ "gemini_brut": "gemini-3-flash-preview\nVoici une analyse technique détaillée de la bande-son, réalisée avec la rigueur d'un monteur son.\n\n### 1) Transcription des dialogues\n\n*   **0.2 - 1.2s (Narrateur) :** \"You know that little jog you do when someone lets you cross?\"\n*   **1.3 - 1.6s (Ami) :** \"Yeah.\"\n*   **1.7 - 2.8s (Narrateur) :** \"I almost died doing that.\"\n*   **5.2 - 7.5s (Narrateur - Voix off) :** \"He waved me across, but he could only stop his car.\"\n*   **8.1 - 9.4s (Narrateur - Voix off) :** \"That driver couldn't see me.\"\n*   **11.0 - 12.3s (Narrateur - Voix off) :** \"Now I check the next lane first.\"\n*   **14.0 - 15.3s (Narrateur - Voix off) :** \"And for some reason, I apologized.\"\n*   **16.1 - 16.6s (Narrateur - In-situ) :** \"Sorry!\"\n*   **17.5 - 19.3s (Narrateur - Retour conversation) :** \"Why did I apologize?\"\n\n---\n\n### 2) Clarté et Mixage\nChaque mot est parfaitement compréhensible. Le mixage est excellent :\n*   Les **effets sonores** (freinage, klaxon entre 3.0s et 5.0s) sont puissants pour marquer l'impact dramatique, mais s'arrêtent avant la reprise de la narration.\n*   La **musique** reste en retrait (sous-mixée) par rapport à la voix, agissant comme un tapis sonore sans jamais masquer les fréquences vocales.\n*   Le \"Sorry!\" à 16.1s possède un traitement acoustique différent (plus de réverbération spatiale) pour indiquer qu'il se passe dans le souvenir, ce qui facilite la compréhension narrative.\n\n### 3) Qualité du jeu et naturel\nLe jeu d'acteur est très convaincant et naturel. \n*   Le ton est celui d'une conversation décontractée entre amis. \n*   Le rythme des pauses entre les phrases de narration laisse le temps à l'auditeur d'assimiler l'histoire. \n*   L'inflexion sur le \"Sorry!\" et le rire final ajoutent une authenticité \"vécue\".\n\n### 4) Boucle (Loop)\nLa fin de la vidéo (rires et légère traîne sonore) ne se joint pas de manière \"invisible\" ou \"infinie\" au début. Il y a une coupure nette qui marque la fin du sketch. Cependant, le retour au silence relatif du début permet une répétition fluide sur les réseaux sociaux sans choc auditif majeur.\n\n### 5) Distorsion et Artefacts\n*   **Aucune distorsion** notable, même sur les pics du klaxon.\n*   Le signal est propre, sans souffle (hiss) ni bruits de fond indésirables. \n*   Une légère compression dynamique est présente (typique pour le web), mais elle ne dégrade pas la qualité du timbre.\n\n### 6) Note globale : 9/10\nC'est un travail professionnel. Le design sonore sert parfaitement le récit : les silences sont aussi importants que les sons, et l'alternance entre la \"conversation présente\" et la \"narration du souvenir\" est gérée avec une grande clarté technique.se professionnelle. Le design sonore sert parfaitement le récit : les silences sont aussi importants que les sons, et l'alternance entre la \"conversation présente\" et la \"narration du souvenir\" est gérée avec une grande clarté technique."
+}
