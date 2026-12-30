@@ -1,6 +1,6 @@
 # Journal du lot de la V2 (généré par tools/lot.py --ecrire, ne pas éditer)
 
-Mis à jour 2026-12-30T07:45+00:00. Films V2 : sortis après 2026-12-08T22:17:00+00:00 (config/publication.json → verrou_sortie.depuis), pilotes à part. Ce qui s'écrit à la main passe par `python3 tools/lot.py --noter` (mesures/journal_lot.csv). Colonnes et sources : en-tête de tools/lot.py.
+Mis à jour 2026-12-30T09:34+00:00. Films V2 : sortis après 2026-12-08T22:17:00+00:00 (config/publication.json → verrou_sortie.depuis), pilotes à part. Ce qui s'écrit à la main passe par `python3 tools/lot.py --noter` (mesures/journal_lot.csv). Colonnes et sources : en-tête de tools/lot.py.
 
 **État du verdict.** En cours : 13 film(s) sorti(s) sur 20, 11 jugé(s) à H+24, 4 percée(s) ; confirmée à 9, aucun gain montré à 5 ou moins, arrêt si 1 ou moins sur les 10 premiers.
 
@@ -27,7 +27,7 @@ Mis à jour 2026-12-30T07:45+00:00. Films V2 : sortis après 2026-12-08T22:17:00
 | 10 | en_ep157_secondopinion | 20/12 19:51 | type_fin : boucle ; type_hook : prediction | 3-10 k (faux) | non donné (demandé le 20/12/2026 20:05 B | 4 586 | 7 794 | 27 664 | 52 502 | oui | 21 % | 75.7 % | 0.11 | 0.16 / 2.58 | 1 | non relevée | non notés | à écrire |
 | 11 | en_ep158_turnitdown | 25/12 19:59 | type_fin : boucle ; type_hook : prediction | 3-10 k (faux) | non donné (demandé le 25/12/2026 20:00 B | 4 137 | 2 784 | 4 582 | 178 734 | oui | 23.9 % | 74.2 % | 0.35 | 0.08 / 5.1 | 1 | non relevée | non notés | à écrire |
 | 12 | en_ep160_rollingback | 27/12 10:28 | type_fin : boucle ; type_hook : prediction | > 10 k | non donné (demandé le 27/12/2026 10:30 B | non relevé | 6 592 | 9 342 | non relevé | trop tôt | 24.4 % | 72.4 % (provisoire) | 0 | 0 / 11.79 | 1 | non relevée | non notés | à écrire |
-| 13 | en_ep161_littlejog | 29/12 15:29 | type_fin : boucle ; type_hook : affirmation | > 10 k | non donné (demandé le 29/12/2026 15:40 B | non relevé | 993 | non relevé | non relevé | trop tôt | non relevé | non relevé | non relevé | non relevé / 6.77 | 1 | non relevée | non notés | à écrire |
+| 13 | en_ep161_littlejog | 29/12 15:29 | type_fin : boucle ; type_hook : affirmation | > 10 k | non donné (demandé le 29/12/2026 15:40 B | non relevé | 993 | non relevé | non relevé | trop tôt | non relevé | non relevé | non relevé | non relevé / 7.35 | 1 | non relevée | non notés | à écrire |
 
 ## Les pilotes (hors lot)
 
