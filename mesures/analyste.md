@@ -1,5 +1,5 @@
 <!-- analyste:debut -->
-## Mesuré par l'analyste (29/12 06:41Z, Instagram, relevé le plus proche de H+24, admis dans ± 8 h)
+## Mesuré par l'analyste (30/12 06:41Z, Instagram, relevé le plus proche de H+24, admis dans ± 8 h)
 
 Médianes : % regardé 55 %, partages 0.9 ‰ (n = 98).
 Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 4 pas encore à l'âge (ep118_frozensoda, ep124_coatharness, ep160_rollingback, hn02_eyes) ; données brutes intactes dans mesures/stats_reels.csv.
