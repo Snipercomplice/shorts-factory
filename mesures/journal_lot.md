@@ -1,13 +1,13 @@
 # Journal du lot de la V2 (généré par tools/lot.py --ecrire, ne pas éditer)
 
-Mis à jour 2026-12-30T09:34+00:00. Films V2 : sortis après 2026-12-08T22:17:00+00:00 (config/publication.json → verrou_sortie.depuis), pilotes à part. Ce qui s'écrit à la main passe par `python3 tools/lot.py --noter` (mesures/journal_lot.csv). Colonnes et sources : en-tête de tools/lot.py.
+Mis à jour 2026-12-30T14:41+00:00. Films V2 : sortis après 2026-12-08T22:17:00+00:00 (config/publication.json → verrou_sortie.depuis), pilotes à part. Ce qui s'écrit à la main passe par `python3 tools/lot.py --noter` (mesures/journal_lot.csv). Colonnes et sources : en-tête de tools/lot.py.
 
-**État du verdict.** En cours : 13 film(s) sorti(s) sur 20, 11 jugé(s) à H+24, 4 percée(s) ; confirmée à 9, aucun gain montré à 5 ou moins, arrêt si 1 ou moins sur les 10 premiers.
+**État du verdict.** En cours : 13 film(s) sorti(s) sur 20, 12 jugé(s) à H+24, 4 percée(s) ; confirmée à 9, aucun gain montré à 5 ou moins, arrêt si 1 ou moins sur les 10 premiers.
 
-- Films du lot sortis : 13 sur 20 ; jugés à H+24 : 11 ; percées : 4.
+- Films du lot sortis : 13 sur 20 ; jugés à H+24 : 12 ; percées : 4.
 - Rétention tenue (abandon à 3 s sous 28 %, plus de 58 % regardé) : 7 film(s) ; rétention tenue sans percée (frein = sujet ou promesse) : 1.
 - Médianes du compte à battre (au 2026-12-08) : 55 % regardé, 32 % d'abandon, 1 partage pour 1 000 vues.
-- Pronostics justes : Claude 4 sur 11, h 0 sur 0.
+- Pronostics justes : Claude 4 sur 12, h 0 sur 0.
 - Passages outre du verrou depuis l'entrée de la V2 : 19 (mesures/passages_outre.csv).
 - Rythme : baisse non calculée : 11 film(s) V2 relevé(s) à 24 h sur les 14 qu'il faut.
 
@@ -26,8 +26,8 @@ Mis à jour 2026-12-30T09:34+00:00. Films V2 : sortis après 2026-12-08T22:17:00
 | 9 | en_ep156_countagain | 20/12 14:33 | type_fin : boucle ; type_hook : prediction | 3-10 k (juste) | non donné (demandé le 20/12/2026 13:00 B | 2 539 | 2 130 | 2 698 | 3 521 | non | 26.3 % | 61 % | 1.14 | 0.28 / 6.39 | 3 | non relevée | non notés | H+24 : 3 521 vues Instagram (portée 2 446), 2 697 Facebook encore en hausse ; pas de percée ; pronostic de Claude « 3-10 k » juste. 17,7 s regardées sur 29,0 (61 %), abandon à 3 s 26,3 %, 4 partages (1,1 pour 1 000 vues), 1 enregistrement. Même forme et même dessin que le Blind Spot (42 k), un dixième des vues : la forme (défi au spectateur, révélation par changement de vue) ne suffit pas, la révélation vue du dessus (six enfants numérotés) surprend moins que la moto qui sort de derrière le montant, et le sujet parle aux parents plus qu'à tous les conducteurs. Facebook bien meilleur que pour le Blind Spot (2 697 contre 433). |
 | 10 | en_ep157_secondopinion | 20/12 19:51 | type_fin : boucle ; type_hook : prediction | 3-10 k (faux) | non donné (demandé le 20/12/2026 20:05 B | 4 586 | 7 794 | 27 664 | 52 502 | oui | 21 % | 75.7 % | 0.11 | 0.16 / 2.58 | 1 | non relevée | non notés | à écrire |
 | 11 | en_ep158_turnitdown | 25/12 19:59 | type_fin : boucle ; type_hook : prediction | 3-10 k (faux) | non donné (demandé le 25/12/2026 20:00 B | 4 137 | 2 784 | 4 582 | 178 734 | oui | 23.9 % | 74.2 % | 0.35 | 0.08 / 5.1 | 1 | non relevée | non notés | à écrire |
-| 12 | en_ep160_rollingback | 27/12 10:28 | type_fin : boucle ; type_hook : prediction | > 10 k | non donné (demandé le 27/12/2026 10:30 B | non relevé | 6 592 | 9 342 | non relevé | trop tôt | 24.4 % | 72.4 % (provisoire) | 0 | 0 / 11.79 | 1 | non relevée | non notés | à écrire |
-| 13 | en_ep161_littlejog | 29/12 15:29 | type_fin : boucle ; type_hook : affirmation | > 10 k | non donné (demandé le 29/12/2026 15:40 B | non relevé | 993 | non relevé | non relevé | trop tôt | non relevé | non relevé | non relevé | non relevé / 7.35 | 1 | non relevée | non notés | à écrire |
+| 12 | en_ep160_rollingback | 27/12 10:28 | type_fin : boucle ; type_hook : prediction | > 10 k | non donné (demandé le 27/12/2026 10:30 B | non relevé | 6 592 | 9 342 | non relevé | trop tôt | 24.4 % | 72.4 % (provisoire) | 0 | 0 / 11.78 | 1 | non relevée | non notés | à écrire |
+| 13 | en_ep161_littlejog | 29/12 15:29 | type_fin : boucle ; type_hook : affirmation | > 10 k (faux) | non donné (demandé le 29/12/2026 15:40 B | non relevé | 993 | 1 261 | non relevé | non | non relevé | non relevé | non relevé | non relevé / 7.3 | 1 | non relevée | non notés | à écrire |
 
 ## Les pilotes (hors lot)
 
