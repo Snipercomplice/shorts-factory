@@ -1,0 +1,318 @@
+<!doctype html>
+<!-- Reel « la portière et le cycliste » (en_ep124_dutchreach), 6/12/2026. h 18:50 : « refais en un avec une recette comme ça mais un
+     sujet aussi fort, pas forcément sur l'hiver ». Même recette que le pot (phrases parlées liées, une phrase = une image, source à l'écran,
+     récapitulatif de quatre mots puis phrase coupée qui reboucle). Univers neuf : une rue de ville au crépuscule (briques, vitrines,
+     réverbères, piste cyclable verte), en perspective ; angles neufs : la vue du conducteur (volant, rétroviseur, portière qui s'ouvre),
+     la vue du cycliste qui fonce vers la portière, l'écran partagé des deux issues, la page du Highway Code, le geste de la main opposée vu
+     du siège passager, le regard qui pivote par-dessus l'épaule.
+     Source : UK Highway Code, rule 239. Calcul : 15 mph = 22 ft/s ; une berline ≈ 15 ft.
+     Rendu : node tools/rendu_html.mjs essais/portiere_velo/film.html muet.mp4 --timeline essais/portiere_velo/timeline.json -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>const cv = document.getElementById('c'); let g = cv.getContext('2d'); const TAU = Math.PI * 2;</script>
+<script src="../../tools/univers_canvas.js"></script>
+<script src="voix.js"></script>
+<script>
+const MOTS = VOIX.mots, W = i => MOTS[i][0], E = i => MOTS[i][1];
+window.DUR = VOIX.dur;
+const NOTXT = !!window.NOTXT;
+const K = {
+  glance: W(3), mirror: W(6), empty: W(8), swing: W(11), open: W(14), but: W(15), bike: W(17), fifteen: W(19), n22: W(24), second: W(27),
+  car: W(30), half: W(33), so: W(34), empty2: W(39), anymore: W(44), now: W(45), steel: W(52), lane: W(56), notime: W(60), brake: W(63),
+  they: W(64), hit: W(65), or: W(70), swerve: W(72), traffic: W(75), worse: W(79), and: W(80), one: W(85), look: W(87), two: W(90),
+  so2: W(91), code: W(95), open2: W(104), hand: W(109), farthest: W(110), your: W(113), reaches: W(116), shoulders: W(121), head: W(125),
+  suddenly: W(129), looking: W(131), shoulder: W(135), bikelane: W(139), remember: W(144), far: W(146), turn: W(148), look2: W(149), open3: W(150),
+  because: W(151), mirror3: W(153), ago: W(163),
+};
+const AMBER = '#FFB21A', GREEN_LANE = '#3E8F5A';
+
+// ================================================================== perspective : sol vu depuis une caméra (x latéral, z profondeur, en mètres)
+let CAM = { x: 0, h: 1.3, f: 950, hz: 760, cx: 540 };
+const P = (x, y, z) => [CAM.cx + (x - CAM.x) * CAM.f / z, CAM.hz + (CAM.h - y) * CAM.f / z];
+function quad(pts, fill) { g.beginPath(); pts.forEach((p, i) => { const q = P(...p); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); }); g.closePath(); g.fillStyle = fill; g.fill(); }
+const ZN = 0.7, ZF = 90;
+// la rue : voie de circulation x ∈ [-6, -1.6], piste cyclable [-1.6, 0], voitures garées [0.2, 2.1], trottoir [2.3, 5], façades à 5 et à -9
+function sky() { g.fillStyle = lin(0, 0, 0, CAM.hz, [[0, '#1B1A3A'], [0.55, '#5B3A6A'], [0.85, '#E07A5F'], [1, '#F6B26B']]); g.fillRect(-200, -200, 1480, CAM.hz + 200); }
+function facades(t, side) {                        // façades de briques, vitrines éclairées, réverbères
+  const X = side > 0 ? 5 : -9;
+  for (let k = 0; k < 14; k++) { const z0 = 3 + k * 6.5, z1 = z0 + 6.2; if (z0 > ZF) break;
+    const hgt = 9 + 4 * rnd(k * 3 + (side > 0 ? 1 : 7)), col = ['#7A3B2E', '#8C4A36', '#5E3A3A', '#6B4A3A'][Math.floor(rnd(k + side * 11) * 4)];
+    quad([[X, 0, z0], [X, hgt, z0], [X, hgt, z1], [X, 0, z1]], col);
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) { const y = 3.4 + r * 2.4, za = z0 + 0.8 + c * 3, lit = rnd(k * 9 + r * 3 + c + side) > 0.35;
+      quad([[X - side * 0.01, y, za], [X - side * 0.01, y + 1.4, za], [X - side * 0.01, y + 1.4, za + 1.8], [X - side * 0.01, y, za + 1.8]], lit ? '#FFC776' : '#2B2238'); }
+    quad([[X - side * 0.01, 0.3, z0 + 0.6], [X - side * 0.01, 2.5, z0 + 0.6], [X - side * 0.01, 2.5, z1 - 0.6], [X - side * 0.01, 0.3, z1 - 0.6]], rnd(k + 40 * side) > 0.5 ? '#FFD9A0' : '#3A2C3E');
+  }
+}
+function lamps(t) {
+  for (let k = 0; k < 9; k++) { const z = 6 + k * 11; const b = P(2.6, 0, z), tp = P(2.6, 5, z), hd = P(2.0, 5, z);
+    g.strokeStyle = '#1E1A2A'; g.lineWidth = Math.max(1, 0.16 * CAM.f / z); g.beginPath(); g.moveTo(b[0], b[1]); g.lineTo(tp[0], tp[1]); g.lineTo(hd[0], hd[1]); g.stroke();
+    const r = 2.2 * CAM.f / z; g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(hd[0], hd[1], 0, r, [[0, 'rgba(255,200,120,0.9)'], [0.2, 'rgba(255,180,100,0.35)'], [1, 'rgba(255,180,100,0)']]); g.fillRect(hd[0] - r, hd[1] - r, 2 * r, 2 * r); g.restore(); }
+}
+function trees(t) {
+  for (let k = 0; k < 8; k++) { const z = 9 + k * 11; const b = P(3.4, 0, z), tp = P(3.4, 3.2, z), s = CAM.f / z;
+    g.strokeStyle = '#2A1E1A'; g.lineWidth = 0.25 * s; g.beginPath(); g.moveTo(b[0], b[1]); g.lineTo(tp[0], tp[1]); g.stroke();
+    for (let q = 0; q < 6; q++) { g.fillStyle = ['#C2702E', '#D98E3A', '#A8552A'][q % 3]; g.beginPath(); g.arc(tp[0] + (rnd(k * 7 + q) - 0.5) * 2.4 * s, tp[1] - (0.6 + rnd(k + q * 3)) * s, (0.9 + 0.5 * rnd(q + k)) * s, 0, TAU); g.fill(); } }
+}
+function road(t) {
+  quad([[-9, 0, ZN], [-9, 0, ZF], [-1.6, 0, ZF], [-1.6, 0, ZN]], '#3A3640');
+  quad([[-1.6, 0, ZN], [-1.6, 0, ZF], [0.15, 0, ZF], [0.15, 0, ZN]], GREEN_LANE);
+  quad([[0.15, 0, ZN], [0.15, 0, ZF], [2.3, 0, ZF], [2.3, 0, ZN]], '#34303A');
+  quad([[2.3, 0, ZN], [2.3, 0.15, ZF], [5, 0.15, ZF], [5, 0.15, ZN]], '#8A8090');
+  quad([[2.3, 0, ZN], [2.3, 0, ZF], [2.3, 0.15, ZF], [2.3, 0.15, ZN]], '#B0A6B6');
+  for (let k = 0; k < 30; k++) { const z = 2 + k * 3 - (t * 0) % 3; quad([[-1.62, 0, z], [-1.62, 0, z + 1.5], [-1.5, 0, z + 1.5], [-1.5, 0, z]], '#F2F2F2'); }   // ligne de la piste
+  for (let k = 0; k < 8; k++) { const z = 5 + k * 12, s = CAM.f / z, p = P(-0.75, 0, z); g.save(); g.translate(p[0], p[1]); g.scale(s / 100, s / 100 * 0.35); g.strokeStyle = 'rgba(255,255,255,0.75)'; g.lineWidth = 9; g.beginPath(); g.arc(-35, 0, 22, 0, TAU); g.arc(35, 0, 22, 0, TAU); g.moveTo(-35, 0); g.lineTo(0, -30); g.lineTo(35, 0); g.stroke(); g.restore(); }   // pictos vélo
+  g.fillStyle = lin(0, CAM.hz, 0, CAM.hz + 60, [[0, 'rgba(246,178,107,0.5)'], [1, 'rgba(246,178,107,0)']]); g.fillRect(-200, CAM.hz, 1480, 60);
+}
+const CARC = ['#2F4A7A', '#8A2E2E', '#3E5A3E', '#C9C2B4', '#2A2A30', '#6A4A8A'];
+function parkedCar(z0, col, opts = {}) {           // voiture garée en perspective : flanc gauche (côté piste) et arrière
+  const x0 = 0.25, x1 = 2.05, L = 4.5, z1 = z0 + L, h1 = 0.75, h2 = 1.45;
+  quad([[x0, 0.25, z0], [x0, h1, z0], [x1, h1, z0], [x1, 0.25, z0]], col);                     // arrière bas
+  quad([[x0 + 0.15, h1, z0 + 0.6], [x0 + 0.15, h2, z0 + 1.1], [x1 - 0.15, h2, z0 + 1.1], [x1 - 0.15, h1, z0 + 0.6]], '#1E2430');   // lunette
+  quad([[x0, 0.25, z0], [x0, h1, z0], [x0, h1, z1], [x0, 0.25, z1]], col);                     // flanc
+  quad([[x0, 0.25, z0], [x0, h1, z0], [x0, h1, z1], [x0, 0.25, z1]], 'rgba(0,0,0,0.18)');
+  quad([[x0 + 0.1, h1, z0 + 0.6], [x0 + 0.1, h2, z0 + 1.1], [x0 + 0.1, h2, z1 - 1.3], [x0 + 0.1, h1, z1 - 0.8]], '#2A3242');   // vitres du flanc
+  quad([[x0 + 0.15, h2, z0 + 1.1], [x0 + 0.15, h2, z1 - 1.3], [x1 - 0.15, h2, z1 - 1.3], [x1 - 0.15, h2, z0 + 1.1]], col);
+  for (const zz of [z0 + 0.9, z1 - 0.9]) { const c = P(x0 - 0.02, 0.32, zz), r = 0.33 * CAM.f / zz; g.fillStyle = '#111'; g.beginPath(); g.ellipse(c[0], c[1], r * 0.25, r, 0, 0, TAU); g.fill(); }
+  const tl = P(x0 + 0.1, 0.62, z0), tr = P(x1 - 0.1, 0.62, z0), s = 0.12 * CAM.f / z0; rr(tl[0], tl[1] - s, s * 1.6, s, s * 0.3, '#C8302A'); rr(tr[0] - s * 1.6, tr[1] - s, s * 1.6, s, s * 0.3, '#C8302A');
+}
+function door(z, ang, col) {                       // la portière conducteur, charnière à l'avant (z), elle s'ouvre vers la piste
+  const L = 1.1, hx = 0.25, fx = hx - L * Math.sin(ang), fz = z - L * Math.cos(ang);
+  quad([[hx, 0.3, z], [hx, 0.78, z], [fx, 0.78, fz], [fx, 0.3, fz]], col);
+  quad([[hx, 0.78, z], [hx, 1.38, z - 0.2], [fx + 0.05 * Math.sin(ang), 1.38, fz + 0.35], [fx, 0.78, fz]], 'rgba(40,52,70,0.85)');
+  quad([[hx, 0.3, z], [hx, 0.78, z], [fx, 0.78, fz], [fx, 0.3, fz]], `rgba(255,190,120,${0.15 + 0.2 * Math.sin(ang)})`);
+  const e1 = P(fx, 0.3, fz), e2 = P(fx, 1.38, fz + 0.35); g.strokeStyle = '#E8E4EC'; g.lineWidth = Math.max(2, 0.06 * CAM.f / fz); g.beginPath(); g.moveTo(e1[0], e1[1]); g.lineTo(e2[0], e2[1]); g.stroke();
+}
+function cyclistFront(x, z, t, o = {}) {           // le cycliste qui arrive vers la caméra (raton, casque, phare)
+  const p = P(x, 0, z), s = CAM.f / z / 100;
+  g.save(); g.translate(p[0], p[1]); g.scale(s, s);
+  g.fillStyle = '#111'; g.beginPath(); g.ellipse(0, -35, 9, 36, 0, 0, TAU); g.fill();       // roue avant vue de face
+  g.strokeStyle = '#9AA'; g.lineWidth = 5; g.beginPath(); g.moveTo(0, -70); g.lineTo(0, -110); g.moveTo(-34, -112); g.lineTo(34, -112); g.stroke();
+  g.fillStyle = '#2E6FB0'; g.beginPath(); g.moveTo(-30, -112); g.quadraticCurveTo(-36, -170, -24, -190); g.lineTo(24, -190); g.quadraticCurveTo(36, -170, 30, -112); g.fill();   // torse
+  g.save(); g.translate(0, -215 + 175 * 0.3); raccoon(0, { baseX: 0, headS: 0.3, eyes: o.eyes || 'open', mouth: o.mouth || 'flat', brow: o.brow || 0 }); g.restore();
+  g.fillStyle = '#F2C230'; g.beginPath(); g.ellipse(0, -232, 30, 20, 0, Math.PI, TAU); g.fill(); g.fillStyle = '#1A1A1A'; g.fillRect(-30, -234, 60, 5);
+  g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(0, -96, 0, 60, [[0, 'rgba(255,250,220,1)'], [1, 'rgba(255,250,220,0)']]); g.fillRect(-60, -156, 120, 120); g.restore();
+  g.restore();
+}
+function street(t, cam, o = {}) {                  // la rue complète vue depuis une caméra au sol
+  CAM = { ...CAM, ...cam };
+  sky(); facades(t, -1); facades(t, 1); road(t); trees(t); lamps(t);
+  const cars = o.cars || [[6, 0], [12.5, 1], [19, 2], [25.5, 3], [32, 4], [38.5, 5], [45, 0], [51.5, 2]];
+  for (let i = cars.length - 1; i >= 0; i--) { const [z, c] = cars[i]; if (z > ZN + 0.3) parkedCar(z, CARC[c]);
+    if (o.door && Math.abs(z - o.door[0]) < 0.01) door(z + 3.0, o.door[1], CARC[c]);
+    if (o.bike && o.bike[1] < z + 4.5 && o.bike[1] > (i ? cars[i - 1][0] + 4.5 : 0)) cyclistFront(o.bike[0], o.bike[1], t, o.bikeO); }
+  if (o.bike && o.bike[1] < cars[0][0]) cyclistFront(o.bike[0], o.bike[1], t, o.bikeO);
+}
+
+// ================================================================== l'habitacle (vue du conducteur), le rétroviseur
+function mirrorView(t, cx, cy, w, h, bikeZ, o = {}) {   // le rétroviseur extérieur gauche : la rue derrière, inversée
+  g.save(); g.beginPath(); g.ellipse(cx, cy, w, h, -0.05, 0, TAU); g.fillStyle = '#111'; g.fill(); g.clip();
+  g.translate(cx, cy); g.scale(-w / 540 * 1.1, h / 960 * 1.9); g.translate(-540, -760);
+  street(t, { x: -0.8, h: 1.1, f: 950, hz: 760, cx: 540 }, { bike: bikeZ ? [-0.8, bikeZ] : null, cars: [[3.5, 3], [10, 1], [16.5, 2], [23, 4], [29.5, 0]] });
+  g.restore();
+  g.save(); g.strokeStyle = '#1A1A1E'; g.lineWidth = w * 0.12; g.beginPath(); g.ellipse(cx, cy, w, h, -0.05, 0, TAU); g.stroke(); g.restore();
+  g.fillStyle = 'rgba(255,255,255,0.08)'; g.beginPath(); g.ellipse(cx - w * 0.3, cy - h * 0.3, w * 0.4, h * 0.2, -0.4, 0, TAU); g.fill();
+  if (o.label && !NOTXT) pill(o.label, cx, cy + h + 70, o.la ?? 1, o.lc || CREAM);
+}
+function cockpit(t, o = {}) {                      // vue du conducteur : pare-brise sur la rue, montant, rétroviseur, volant, poignée
+  street(t, { x: 1.15, h: 1.15, f: 900, hz: 780, cx: 560 }, { cars: [[4, 1], [10.5, 2], [17, 3], [23.5, 4], [30, 5]] });
+  g.fillStyle = '#121014'; g.fillRect(0, 0, 1080, 300); g.beginPath(); g.moveTo(0, 300); g.quadraticCurveTo(540, 250, 1080, 300); g.lineTo(1080, 0); g.lineTo(0, 0); g.fill();
+  g.fillStyle = '#18151A'; g.beginPath(); g.moveTo(0, 0); g.lineTo(230, 0); g.lineTo(90, 1250); g.lineTo(0, 1250); g.fill();   // montant A gauche
+  g.fillStyle = lin(0, 1150, 0, 1920, [[0, '#2A2428'], [1, '#141014']]); g.beginPath(); g.moveTo(0, 1250); g.quadraticCurveTo(540, 1130, 1080, 1220); g.lineTo(1080, 1920); g.lineTo(0, 1920); g.fill();   // tableau de bord
+  g.fillStyle = 'rgba(255,170,90,0.6)'; rr(640, 1270, 160, 50, 10, 'rgba(255,170,90,0.35)');
+  g.strokeStyle = '#0E0C10'; g.lineWidth = 56; g.beginPath(); g.ellipse(420, 1560, 330, 300, 0, Math.PI * 1.05, Math.PI * 1.95); g.stroke();   // volant
+  g.lineWidth = 46; g.beginPath(); g.moveTo(140, 1600); g.lineTo(420, 1640); g.lineTo(700, 1600); g.stroke();
+  mirrorView(t, 190, 980, 150, 105, o.mirrorBike, {});
+}
+
+// ================================================================== plans
+function shotA(t) {                                // la vue du conducteur : coup d'œil au rétro, vide, la portière s'ouvre
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const zm = 1 + 0.9 * ss(K.glance - 0.2, K.glance + 0.4, t) * (1 - ss(K.empty + 0.3, K.swing - 0.1, t));
+  g.translate(190, 980); g.scale(zm, zm); g.translate(-190, -980);
+  cockpit(t, {});
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  if (!NOTXT) pill('EMPTY', 540, 520, ss(K.empty - 0.1, K.empty + 0.2, t) * (1 - ss(K.swing - 0.2, K.swing, t)), '#9EF0B0');
+  const op = ss(K.swing, K.open + 0.5, t);         // la portière qui s'ouvre : le cadre gauche pivote et dégage la rue
+  if (op > 0) {                                  // le panneau intérieur de la portière pivote vers l'extérieur et découvre la piste
+    g.save(); g.beginPath(); g.rect(0, 0, 420 * op + 60, 1920); g.clip();
+    g.translate(-220, 0); g.scale(0.9, 1); street(t, { x: -0.2, h: 1.1, f: 900, hz: 760, cx: 900 }, {}); g.restore();
+    const w = lerp(330, 70, op), x0 = 420 * op;
+    g.fillStyle = '#2B2530'; g.beginPath(); g.moveTo(x0, 330 + 60 * op); g.lineTo(x0 + w, 300); g.lineTo(x0 + w, 1600); g.lineTo(x0, 1500 - 60 * op); g.closePath(); g.fill();
+    g.fillStyle = 'rgba(40,52,70,0.9)'; g.beginPath(); g.moveTo(x0 + w * 0.1, 360 + 60 * op); g.lineTo(x0 + w * 0.9, 340); g.lineTo(x0 + w * 0.9, 860); g.lineTo(x0 + w * 0.1, 860); g.fill();
+    rr(x0 + w * 0.3, 1000, w * 0.5, 40, 10, '#B9B4BE'); handPaw(x0 + w * 0.5, 1020, 2.2);
+    g.fillStyle = `rgba(255,200,140,${0.12 * op})`; g.fillRect(0, 0, 1080, 1920); }
+}
+function shotB(t) {                                // dehors, regard vers l'arrière : le vélo arrive, 22 ft par seconde
+  const k = (t - K.but);
+  const bz = Math.max(4.5, 40 - k * 6.7);
+  street(t, { x: -0.4, h: 1.25, f: 950, hz: 760, cx: 600 }, { bike: [-0.8, bz] });
+  const r = ss(K.n22 - 0.2, K.n22 + 0.3, t);
+  if (r > 0) { const z0 = bz - 0.2, z1 = z0 + 6.7; const a = P(-1.45, 0.01, z0), b = P(-1.45, 0.01, z1), c = P(-0.1, 0.01, z1), d = P(-0.1, 0.01, z0);
+    g.globalAlpha = r; g.fillStyle = 'rgba(255,178,26,0.35)'; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(c[0], c[1]); g.lineTo(d[0], d[1]); g.fill();
+    g.strokeStyle = AMBER; g.lineWidth = 6; g.stroke(); g.globalAlpha = 1;
+    if (!NOTXT) pill('22 FT IN 1 SECOND', 540, 470, r, AMBER); }
+  const cc = ss(K.car - 0.1, K.half + 0.2, t);      // une voiture et demie en fantôme sur la piste
+  if (cc > 0) { g.globalAlpha = 0.55 * cc; for (let i = 0; i < 2; i++) { const z0 = bz + 0.1 + i * 4.5, z1 = z0 + (i ? 2.2 : 4.5);
+      const a = P(-1.4, 0.02, z0), b = P(-1.4, 0.02, z1), c = P(-0.15, 0.02, z1), d = P(-0.15, 0.02, z0);
+      g.strokeStyle = '#FFFFFF'; g.lineWidth = 4; g.setLineDash([12, 10]); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(c[0], c[1]); g.lineTo(d[0], d[1]); g.closePath(); g.stroke(); g.setLineDash([]); }
+    g.globalAlpha = 1; if (!NOTXT) pill('≈ 1½ CARS', 540, 560, cc, CREAM); }
+  const sp = 10 + 4 * Math.sin(t * 3); if (!NOTXT && t > K.fifteen - 0.1) txt('15 MPH', 880, 300, 64, CREAM, ss(K.fifteen - 0.1, K.fifteen + 0.2, t));
+}
+function shotB2(t) {                               // le rétroviseur, plein cadre : il n'est plus vide
+  g.fillStyle = '#121014'; g.fillRect(0, 0, 1080, 1920);
+  const bz = lerp(16, 5.5, ss(K.so, K.anymore + 0.6, t));
+  const z = 1 + 0.06 * ss(K.so, K.now, t);
+  g.save(); g.translate(540, 900); g.scale(z, z); g.translate(-540, -900);
+  g.fillStyle = BODY2; g.beginPath(); g.moveTo(840, 700); g.lineTo(1080, 640); g.lineTo(1080, 1180); g.lineTo(840, 1100); g.fill();
+  mirrorView(t, 520, 900, 440, 310, t > K.empty2 - 0.4 ? bz : null, { label: t > K.empty2 ? 'NOT EMPTY' : 'EMPTY?', lc: t > K.empty2 ? '#FF8A6A' : '#9EF0B0', la: 1 });
+  g.restore();
+}
+const BODY2 = '#8A2E2E';
+function shotC(t) {                                // la vue du cycliste : la portière s'ouvre devant, un mur d'acier
+  const k = t - K.now, speed = 6.7, travel = k * speed;
+  const dz = 12.5 - k * 2.3;                         // la portière se rapproche
+  const ang = 1.25 * ss(K.now + 0.2, K.now + 0.9, t);
+  const shake = Math.sin(t * 40) * 3 * ss(K.notime, K.brake, t);
+  g.save(); g.translate(shake, 0);
+  street(t, { x: -1.25, h: 1.4, f: 820, hz: 820, cx: 540 }, { cars: [[dz - 3.0, 1], [dz + 3.5, 3], [dz + 10, 0], [dz + 16.5, 4], [dz + 23, 2]], door: [dz - 3.0, ang] });
+  // guidon et mains au premier plan
+  g.strokeStyle = '#1A1A1E'; g.lineWidth = 34; g.lineCap = 'round'; g.beginPath(); g.moveTo(200, 1720); g.quadraticCurveTo(540, 1640, 880, 1720); g.stroke();
+  handPaw(230, 1700, 2.4); handPaw(850, 1700, 2.4);
+  g.restore();
+  // vitesse : traits filés
+  g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 3; for (let i = 0; i < 24; i++) { const a = rnd(i) * TAU, r0 = 300 + ((t * 900 + rnd(i + 5) * 900) % 900); g.beginPath(); g.moveTo(540 + Math.cos(a) * r0, 820 + Math.sin(a) * r0 * 1.4); g.lineTo(540 + Math.cos(a) * (r0 + 120), 820 + Math.sin(a) * (r0 + 120) * 1.4); g.stroke(); }
+  if (!NOTXT) { pill('SHEET OF STEEL', 540, 420, ss(K.steel - 0.1, K.steel + 0.2, t) * (1 - ss(K.notime - 0.2, K.notime, t)), CREAM); pill('NO TIME TO BRAKE', 540, 420, ss(K.notime, K.notime + 0.2, t), '#FF8A6A'); }
+  const fl = ss(K.brake - 0.2, K.brake + 0.15, t); if (fl > 0) { g.fillStyle = `rgba(255,255,255,${0.7 * fl * (1 - ss(K.brake + 0.1, K.they, t))})`; g.fillRect(0, 0, 1080, 1920); }
+}
+function shotD(t) {                                // deux issues : il heurte le bord, ou il se jette dans la circulation
+  const split = 960;
+  for (const side of [0, 1]) {
+    g.save(); g.beginPath(); g.rect(0, side * split, 1080, split); g.clip(); g.translate(0, side * split - 380);
+    const on = side === 0 ? ss(K.hit - 0.1, K.hit + 0.2, t) : ss(K.or, K.swerve + 0.2, t);
+    street(t, { x: side ? -2.6 : -0.8, h: 2.6, f: 900, hz: 640, cx: 540 }, { cars: [[3.5, 1], [10, 3], [16.5, 0], [23, 2]], door: [3.5, 1.2] });
+    // le vélo vu de dos, qui file vers la portière ou s'écarte
+    const u = side === 0 ? ss(K.they, K.hit + 0.15, t) : ss(K.or, K.traffic, t), bx = side ? lerp(-0.8, -3.2, u) : -0.75, bz = lerp(2.2, side ? 7 : 5.6, u);
+    const p = P(bx, 0, bz), s = CAM.f / bz / 100; g.save(); g.translate(p[0], p[1]); g.scale(s, s); g.rotate(side ? -0.25 * u : 0);
+    g.fillStyle = '#111'; g.beginPath(); g.ellipse(0, -35, 8, 36, 0, 0, TAU); g.fill(); g.fillStyle = '#2E6FB0'; g.beginPath(); g.moveTo(-32, -100); g.quadraticCurveTo(-38, -170, -24, -195); g.lineTo(24, -195); g.quadraticCurveTo(38, -170, 32, -100); g.fill();
+    g.fillStyle = '#8E939C'; g.beginPath(); g.arc(0, -215, 26, 0, TAU); g.fill(); g.fillStyle = '#F2C230'; g.beginPath(); g.ellipse(0, -228, 30, 20, 0, Math.PI, TAU); g.fill(); g.restore();
+    if (side === 1) { const tz = lerp(40, 11, ss(K.or, K.worse, t)), q = P(-3.6, 0.8, tz), r = 2.2 * CAM.f / tz; g.save(); g.globalCompositeOperation = 'lighter';
+      for (const dx of [-0.8, 0.8]) { const h = P(-3.6 + dx, 0.8, tz); g.fillStyle = rad(h[0], h[1], 0, r, [[0, 'rgba(255,250,220,0.95)'], [1, 'rgba(255,250,220,0)']]); g.fillRect(h[0] - r, h[1] - r, 2 * r, 2 * r); } g.restore(); }
+    if (side === 0 && t > K.hit + 0.1) { const a = 1 - ss(K.hit + 0.1, K.or, t); g.fillStyle = `rgba(255,255,255,${0.6 * a})`; g.fillRect(0, 0, 1080, 1920); }
+    g.restore();
+    if (!NOTXT) pill(side ? 'OR SWERVE INTO TRAFFIC' : 'HIT THE DOOR', 540, side * split + 120, on, side ? '#FF8A6A' : CREAM);
+  }
+  g.fillStyle = '#0A0A10'; g.fillRect(0, split - 5, 1080, 10);
+}
+function shotE(t) {                                // un coup d'œil au lieu de deux
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  cockpit(t, {});
+  g.fillStyle = 'rgba(8,8,16,0.55)'; g.fillRect(0, 0, 1080, 1920);
+  const a1 = ss(K.one - 0.2, K.one + 0.1, t), a2 = ss(K.two - 0.3, K.two, t);
+  g.lineWidth = 10; g.lineCap = 'round';
+  // 1 : le rétroviseur
+  g.globalAlpha = a1; g.strokeStyle = '#9EF0B0'; g.beginPath(); g.moveTo(540, 760); g.quadraticCurveTo(360, 860, 250, 960); g.stroke(); g.globalAlpha = 1;
+  if (a1 > 0) { txt('1 · MIRROR', 600, 700, 64, '#9EF0B0', a1); }
+  // 2 : par-dessus l'épaule (manquant)
+  g.globalAlpha = a2; g.strokeStyle = '#FF8A6A'; g.setLineDash([22, 18]); g.beginPath(); g.moveTo(560, 820); g.quadraticCurveTo(300, 600, 60, 520); g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
+  if (a2 > 0) txt('2 · SHOULDER ?', 560, 470, 64, '#FF8A6A', a2);
+}
+function shotF(t) {                                // la page du Highway Code à l'écran
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#1B1A3A'], [1, '#4A2A4A']]); g.fillRect(0, 0, 1080, 1920);
+  const drop = 1 - ss(K.so2 - 0.05, K.so2 + 0.35, t);
+  g.save(); g.translate(0, -900 * drop * drop);
+  shadow(40, 'rgba(0,0,0,0.6)', 0, 16); rr(90, 300, 900, 900, 18, '#F4F1EA'); noShadow();
+  g.fillStyle = '#1D1D1B'; g.fillRect(90, 300, 900, 96);
+  g.font = '800 44px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = '#FFFFFF'; g.fillText('THE HIGHWAY CODE · RULE 239', 130, 349);
+  g.font = '700 40px Georgia, serif'; g.fillStyle = '#1A1E26';
+  const L = ['…where you are able to do so,', 'you should open the door using', 'your hand on the opposite side', 'to the door you are opening.', '', 'This will make you turn your head', 'to look over your shoulder.'];
+  const hl = ss(K.open2 - 0.2, K.farthest + 0.4, t), hl2 = ss(K.your - 0.6, K.your, t);
+  L.forEach((l, i) => { const y = 470 + i * 62; if (i >= 1 && i <= 3 && hl > 0) { g.fillStyle = `rgba(255,214,0,${0.5 * hl})`; g.fillRect(122, y - 28, g.measureText(l).width * Math.min(1, hl * 3 - (i - 1)) + 16, 56); }
+    if (i >= 5 && hl2 > 0) { g.fillStyle = `rgba(255,214,0,${0.5 * hl2})`; g.fillRect(122, y - 28, g.measureText(l).width + 16, 56); }
+    g.fillStyle = '#1A1E26'; g.fillText(l, 130, y); });
+  g.font = 'italic 30px Georgia, serif'; g.fillStyle = '#5A5F68'; g.fillText('gov.uk/guidance/the-highway-code', 130, 1140);
+  g.restore();
+}
+function driverSeat(t, turn, reach) {               // le conducteur vu du siège passager : la main droite croise le corps vers la poignée
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#2A2028'], [1, '#120E12']]); g.fillRect(0, 0, 1080, 1920);
+  // vitre conducteur derrière lui : la rue au crépuscule (fond), le montant
+  g.save(); g.beginPath(); g.roundRect(60, 360, 760, 520, 40); g.clip();
+  g.translate(60, 360); g.scale(0.7, 0.55); street(t, { x: -0.6, h: 1.3, f: 900, hz: 700, cx: 540 + 700 * turn }, { bike: turn > 0.5 ? [-0.8, lerp(30, 9, ss(K.shoulder - 0.6, K.remember, t))] : null }); g.restore();
+  g.fillStyle = '#18141A'; g.fillRect(40, 340, 40, 560); g.fillRect(800, 340, 60, 560);
+  rr(160, 820, 740, 1100, 80, '#2E2630');          // dossier
+  g.save(); g.translate(540 - 60 * turn, 960); g.scale(0.9, 0.9);
+  standing(0, 0, { s: 1.5, eyes: 'open', mouth: 'flat', lookX: -1 * turn, tilt: -0.18 * turn, headDx: -50 * turn });
+  g.restore();
+  // la main droite (côté caméra) traverse vers la poignée à gauche
+  const hx = lerp(820, 180, reach), hy = lerp(1500, 1180, reach);
+  sleeve([700 - 80 * turn, 1260], [hx + 40, hy], HOOD); handPaw(hx, hy, 2.2);
+  rr(110, 1150, 120, 44, 14, '#B9B4BE');           // poignée de porte
+}
+function shotG(t) {
+  const reach = ss(K.reaches - 0.2, K.shoulders, t), turn = ss(K.shoulders - 0.1, K.head + 0.4, t);
+  g.setTransform(1, 0, 0, 1, 0, 0); const z = 1 + 0.06 * ss(K.your, K.suddenly, t); g.translate(540, 960); g.scale(z, z); g.translate(-540, -960);
+  driverSeat(t, turn, reach);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  if (!NOTXT) { pill('FAR HAND', 540, 240, ss(K.reaches - 0.1, K.reaches + 0.2, t), AMBER); }
+}
+function shotH(t) {                                // le regard pivote par-dessus l'épaule : la piste, le vélo ; il passe ; on ouvre
+  const u = ss(K.suddenly - 0.1, K.looking + 0.5, t);
+  g.save(); g.translate(1300 * u, 0); cockpit(t, {}); g.restore();
+  g.save(); g.translate(-1300 * (1 - u), 0);
+  const bz = lerp(26, 2.0, ss(K.shoulder - 0.4, K.remember + 0.4, t));
+  street(t, { x: 0.9, h: 1.2, f: 900, hz: 760, cx: 620 }, { bike: [-0.8, bz], cars: [[5, 3], [11.5, 1], [18, 2], [24.5, 4]] });
+  g.fillStyle = '#18151A'; g.fillRect(860, 0, 220, 1920); g.fillRect(0, 0, 1080, 220); g.fillRect(0, 1500, 1080, 420);   // cadre de la lunette / vitre arrière
+  g.restore();
+  if (!NOTXT) { pill('BIKE LANE', 540, 330, ss(K.bikelane - 0.2, K.bikelane + 0.1, t) * (1 - ss(K.remember, K.remember + 0.3, t)), '#9EF0B0'); pill('WAIT… THEN OPEN', 540, 330, ss(K.remember + 0.2, K.remember + 0.5, t), AMBER); }
+}
+function shotI(t) {                                // Far hand · turn · look · open
+  g.fillStyle = lin(0, 0, 0, 1920, [[0, '#1B1A3A'], [1, '#5B3A6A']]); g.fillRect(0, 0, 1080, 1920);
+  const items = [['FAR HAND', K.far], ['TURN', K.turn], ['LOOK', K.look2], ['OPEN', K.open3]];
+  items.forEach(([s, tk], i) => { const y = 520 + i * 210, a = ss(tk - 0.2, tk + 0.05, t), x = 260;
+    g.globalAlpha = 0.3 + 0.7 * a; g.strokeStyle = CREAM; g.lineWidth = 6; g.beginPath(); g.roundRect(x - 60, y - 60, 120, 120, 24); g.stroke(); g.globalAlpha = 1;
+    if (a > 0) { g.strokeStyle = AMBER; g.lineWidth = 18; g.lineCap = 'round'; g.beginPath(); const p = cl(a * 1.4); g.moveTo(x - 34, y); g.lineTo(x - 34 + 26 * cl(p * 2), y + 30 * cl(p * 2)); if (p > 0.5) g.lineTo(x - 8 + 52 * (p - 0.5) * 2, y + 30 - 72 * (p - 0.5) * 2); g.stroke(); }
+    g.save(); g.globalAlpha = 0.35 + 0.65 * a; g.font = '900 96px Inter, Arial, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = CREAM; g.fillText(s, x + 110, y + 4); g.restore(); });
+}
+function shotJ(t) {                                // le rétroviseur montre où était le vélo : dans le miroir il est loin, dehors il est déjà là
+  g.fillStyle = '#121014'; g.fillRect(0, 0, 1080, 1920);
+  const k = t - K.because;
+  g.save(); g.translate(0, -120); mirrorView(t, 540, 860, 420, 300, lerp(30, 14, cl(k / 3)), { label: 'A SECOND AGO', lc: '#FF8A6A', la: ss(K.because + 0.3, K.because + 0.6, t) }); g.restore();
+  // le vrai vélo passe au premier plan, flou de vitesse
+  const px = lerp(-400, 1500, ss(K.ago - 1.6, K.ago + 0.2, t));
+  g.save(); g.globalAlpha = 0.9; g.translate(px, 1500); g.scale(2.4, 2.4); g.fillStyle = '#2E6FB0'; g.beginPath(); g.ellipse(0, -60, 70, 40, 0, 0, TAU); g.fill();
+  g.strokeStyle = '#111'; g.lineWidth = 10; g.beginPath(); g.arc(-60, 0, 40, 0, TAU); g.arc(60, 0, 40, 0, TAU); g.stroke(); g.restore();
+  g.fillStyle = 'rgba(255,255,255,0.15)'; for (let i = 0; i < 8; i++) g.fillRect(px - 500 - i * 60, 1300 + i * 40, 400, 6);
+}
+
+const SHOTS = [[0, shotA], [K.but, shotB], [K.so, shotB2], [K.now, shotC], [K.they, shotD], [K.and, shotE], [K.so2, shotF], [K.your, shotG], [K.suddenly, shotH], [K.far, shotI], [K.because, shotJ]];
+function captions(t) {
+  if (NOTXT) return;
+  const groups = []; let cur = [];
+  MOTS.forEach((m, i) => { cur.push(i); if (/[.,?!:]$/.test(m[2]) || cur.length >= 3) { groups.push(cur); cur = []; } });
+  if (cur.length) groups.push(cur);
+  const gi = groups.findIndex((gr, k) => t >= W(gr[0]) - 0.05 && (k + 1 >= groups.length || t < W(groups[k + 1][0]) - 0.05));
+  if (gi < 0 || t > E(MOTS.length - 1) + 0.6) return;
+  const gr = groups[gi];
+  g.setTransform(1, 0, 0, 1, 0, 0); g.font = '800 66px Inter, Arial, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'left';
+  const words = gr.map(i => MOTS[i][2]), widths = words.map(s => g.measureText(s).width), sp = 20, tot = widths.reduce((a, b) => a + b, 0) + sp * (words.length - 1);
+  let x = 540 - tot / 2; const y = 1560;
+  rr(x - 34, y - 62, tot + 68, 124, 30, 'rgba(10,14,26,0.66)');
+  words.forEach((s, k) => { const i = gr[k], on = t >= W(i) - 0.03 && t < E(i) + 0.08;
+    if (on) rr(x - 14, y - 46, widths[k] + 28, 92, 18, '#FFC21A');
+    g.shadowColor = 'rgba(0,0,0,0.8)'; g.shadowBlur = on ? 0 : 16; g.fillStyle = on ? '#141A28' : '#FFFFFF'; g.fillText(s, x, y); noShadow();
+    x += widths[k] + sp; });
+}
+window.draw = function (t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = '#000'; g.fillRect(0, 0, 1080, 1920);
+  let k = 0; for (let i = 0; i < SHOTS.length; i++) if (t >= SHOTS[i][0]) k = i;
+  const t0 = SHOTS[k][0], pz = 1 + 0.05 * (1 - ss(t0, t0 + 0.4, t));
+  g.save(); g.translate(540, 960); g.scale(pz, pz); g.translate(-540, -960); SHOTS[k][1](t); g.restore();
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = rad(540, 960, 600, 1250, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,10,0.45)']]); g.fillRect(0, 0, 1080, 1920);
+  captions(t);
+};
+window.timeline = function () {
+  return { cut: SHOTS.slice(1).map(s => s[0]), glance: [K.glance], swing: [K.swing], bike: [K.bike], n22: [K.n22], half: [K.half], empty2: [K.empty2], now: [K.now],
+    notime: [K.notime], brake: [K.brake], hit: [K.hit], swerve: [K.swerve], traffic: [K.traffic], one: [K.one], two: [K.two], so2: [K.so2], reaches: [K.reaches],
+    shoulders: [K.shoulders], head: [K.head], bikelane: [K.bikelane], pass: [K.remember], far: [K.far], turn: [K.turn], look2: [K.look2], open3: [K.open3], ago: [K.ago - 0.7], end: [VOIX.dur] };
+};
+{ const brut = window.timeline; window.timeline = () => ({ events: Object.entries(brut()).flatMap(([name, ts]) => ts.map(t => ({ name, t }))) }); }
+</script></body></html>
