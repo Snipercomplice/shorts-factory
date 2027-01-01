@@ -1,5 +1,5 @@
 <!-- analyste:debut -->
-## Mesuré par l'analyste (28/12 06:41Z, Instagram, relevé le plus proche de H+24, admis dans ± 8 h)
+## Mesuré par l'analyste (30/12 06:41Z, Instagram, relevé le plus proche de H+24, admis dans ± 8 h)
 
 Médianes : % regardé 55 %, partages 0.9 ‰ (n = 98).
 Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 4 pas encore à l'âge (ep118_frozensoda, ep124_coatharness, ep160_rollingback, hn02_eyes) ; données brutes intactes dans mesures/stats_reels.csv.
@@ -27,18 +27,18 @@ Hors fenêtre : 2 exclu(s) (ep04_braking H+143, ep06_ac_windows H+44), 4 pas enc
 | ep12_startstop | 24 | 2,292 | 46 % | 1.3 | 3.5 | sta 4.6 |
 | ep13_tirelight | 24 | 1,836 | 34 % | 0.5 | 1.1 | sta 3.4 vid 6 |
 | ep140_warmuptheft | 24 | 1,315 | 42 % | 0.8 | 0.8 | sta 4.2 |
-| ep145_chipfrost | 24 | 970 | 31 % | 0.0 | 0.0 |  |
-| ep146_treetrunk | 24 | 4,893 | 55 % | 1.8 | 0.8 |  |
-| ep147_giftsbrake | 24 | 1,606 | 30 % | 0.6 | 0.6 |  |
-| ep148_flourskid | 24 | 23,536 | 65 % | 0.1 | 0.2 |  |
-| ep149_leftwait | 24 | 1,886 | 45 % | 8.0 | 3.2 |  |
+| ep145_chipfrost | 24 | 970 | 31 % | 0.0 | 0.0 | sta 3.1 |
+| ep146_treetrunk | 24 | 4,893 | 55 % | 1.8 | 0.8 | sta 5.5 |
+| ep147_giftsbrake | 24 | 1,606 | 30 % | 0.6 | 0.6 | sta 3 |
+| ep148_flourskid | 24 | 23,536 | 65 % | 0.1 | 0.2 | sta 6.5 |
+| ep149_leftwait | 24 | 1,886 | 45 % | 8.0 | 3.2 | sta 4.5 |
 | ep14_coasting | 24 | 1,820 | 44 % | 3.3 | 2.2 | sta 4.4 |
-| ep150_zippermerge | 24 | 4,846 | 61 % | 0.0 | 0.8 |  |
-| ep151_nokeyhole | 24 | 3,486 | 55 % | 5.5 | 4.6 |  |
-| ep155_blindspot | 24 | 39,616 | 85 % | 0.8 | 0.3 |  |
-| ep156_countagain | 24 | 3,521 | 61 % | 1.1 | 0.3 |  |
-| ep157_secondopinion | 24 | 52,502 | 77 % | 0.1 | 0.2 |  |
-| ep158_turnitdown | 24 | 179,082 | 74 % | 0.4 | 0.3 |  |
+| ep150_zippermerge | 24 | 4,846 | 61 % | 0.0 | 0.8 | sta 6.1 |
+| ep151_nokeyhole | 24 | 3,486 | 55 % | 5.5 | 4.6 | sta 5.5 |
+| ep155_blindspot | 24 | 39,616 | 85 % | 0.8 | 0.3 | sta 8.5 |
+| ep156_countagain | 24 | 3,521 | 61 % | 1.1 | 0.3 | sta 6.1 |
+| ep157_secondopinion | 24 | 52,502 | 77 % | 0.1 | 0.2 | sta 7.7 |
+| ep158_turnitdown | 24 | 179,082 | 74 % | 0.4 | 0.3 | sta 7.4 |
 | ep15_battery | 24 | 1,932 | 44 % | 1.0 | 1.0 | sta 4.4 |
 | ep16_morningfuel | 24 | 833 | 30 % | 0.0 | 0.0 | sta 3 pla 6 vid 6 |
 | ep17_brakefade | 24 | 2,273 | 47 % | 0.0 | 0.4 | sta 4.7 pla 5 vid 6.5 |
